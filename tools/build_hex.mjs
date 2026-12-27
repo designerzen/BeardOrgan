@@ -69,9 +69,9 @@ async function fetchLatestHexFromRelease(repo, cacheFilename) {
 function buildOneTarget({ name, fullPy, compactPy, v1Hex, v2Hex }) {
   const fullSrc = fs.readFileSync(fullPy, "utf8");
   const compactSrc = fs.existsSync(compactPy) ? fs.readFileSync(compactPy, "utf8") : fullSrc;
-  // micro:bit MicroPython flash filesystem is ~28-30 KB on both V1 and V2;
-  // use full commented source when it fits (<24 KB), otherwise compact source.
-  const v2Src = Buffer.byteLength(fullSrc, "utf8") < 24_000 ? fullSrc : compactSrc;
+  // micro:bit V2 / Universal MicroPython flash filesystem max is 20,480 bytes;
+  // use full commented source only when it fits comfortably (<18 KB), else compact.
+  const v2Src = Buffer.byteLength(fullSrc, "utf8") < 18_000 ? fullSrc : compactSrc;
 
   // Always build V2 .hex
   const fsV2 = new MicropythonFsHex(v2Hex);

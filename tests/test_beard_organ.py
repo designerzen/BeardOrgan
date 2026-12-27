@@ -528,7 +528,8 @@ class TestEndToEnd(unittest.TestCase):
         for p in sorted((ROOT / "dist" / "compact").glob("*.py")):
             src = p.read_text(encoding="utf-8")
             compile(src, str(p), "exec")
-            self.assertLess(len(src.encode("utf-8")), 26000, f"{p.name} too large for micro:bit FS")
+            # micro:bit V2 / Universal filesystem max is 20,480 bytes (minus chunk metadata)
+            self.assertLess(len(src.encode("utf-8")), 19800, f"{p.name} too large for micro:bit V2/Universal FS")
 
         # Also verify compact hat & receiver load and execute cleanly!
         hat_c = load_module("hat_compact", ROOT / "dist" / "compact" / "hat_compact.py")

@@ -34,7 +34,7 @@ jobs:
           cache: npm
 
       - name: Install Node dependencies (@microbit/microbit-fs)
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Install librsvg2-bin for high-DPI PNG schematic export
         run: |
