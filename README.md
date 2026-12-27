@@ -61,6 +61,7 @@ Turn any hat into a wireless, motion-controlled MIDI musical instrument using **
 | [Troubleshooting & Test Points](docs/TROUBLESHOOTING.md) | Fault isolation tree, multimeter voltage test points, radio/trigger/USB diagnostics |
 | [Radio & MIDI Protocol Spec](docs/PROTOCOL.md) | Binary framing, XOR checksum, deduplication, watchdog failsafe, USB-Serial framing |
 | [All 8 SVG Schematics & Posters](docs/diagrams/) | System Architecture, MIDI Explained, HarmonEasy Integrations, Hat & Receiver Schematics, Ergonomics, 6 Triggers, Enclosure/Harness |
+| [Factory Manufacturing Pack (`manufacturing/`)](manufacturing/README_RFQ.md) | Ready-to-fab KiCad 8 PCBs, JLCPCB RS-274X Gerbers + BOM/CPL (LCSC C-codes), OpenSCAD + Binary STLs, Cable Harness Drawing, EoL QC SOP & Fixture, Compliance/Packaging |
 
 ---
 

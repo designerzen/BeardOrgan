@@ -106,6 +106,18 @@ jobs:
             artifacts/SHA256SUMS.txt
           retention-days: 90
 
+      - name: Upload Artifact — Factory Manufacturing Pack (Gerbers, BOM/CPL, KiCad, STLs, RFQ)
+        uses: actions/upload-artifact@v4
+        with:
+          name: beard-organ-manufacturing-pack
+          path: |
+            artifacts/beard-organ-manufacturing-pack.zip
+            manufacturing/pcb/*/beard-organ-*-gerbers-jlcpcb.zip
+            manufacturing/pcb/*/bom_jlcpcb.csv
+            manufacturing/pcb/*/cpl_jlcpcb.csv
+            manufacturing/mechanical/stl/*.stl
+          retention-days: 90
+
       - name: Publish GitHub Release (on v* tags)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
@@ -113,6 +125,7 @@ jobs:
           generate_release_notes: true
           files: |
             artifacts/beard-organ-complete.zip
+            artifacts/beard-organ-manufacturing-pack.zip
             artifacts/hex/*.hex
             artifacts/python/*.py
             artifacts/schematics/*.png

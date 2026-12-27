@@ -1,0 +1,15 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+U1,30.000mm,28.000mm,Top,0
+C1,22.000mm,28.000mm,Top,90
+R1,44.000mm,32.000mm,Top,0
+R2,44.000mm,26.000mm,Top,0
+R6,56.000mm,24.000mm,Top,0
+LED1,56.000mm,30.000mm,Top,0
+R7,64.000mm,24.000mm,Top,0
+LED2,64.000mm,30.000mm,Top,0
+SW_PANIC,60.000mm,44.000mm,Top,0
+U2,80.000mm,28.000mm,Top,0
+D1,88.000mm,36.000mm,Top,90
+R3,80.000mm,38.000mm,Top,0
+R4,72.000mm,22.000mm,Top,0
+R5,86.000mm,22.000mm,Top,0

@@ -29,6 +29,7 @@ def sha256_file(path: Path) -> str:
 
 def run_bundler() -> None:
     subprocess.run([sys.executable, str(ROOT / "tools" / "bundle.py"), "--all"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "generate_manufacturing.py")], check=True)
 
 
 def stage_artifacts() -> dict:
@@ -77,6 +78,25 @@ def stage_artifacts() -> dict:
             })
             checksum_lines.append(f"{digest}  {rel}")
 
+    # Package dedicated factory manufacturing ZIP (Gerbers, BOM/CPL, KiCad, STLs, SCAD, RFQ, QC SOP)
+    mfg_dir = ROOT / "manufacturing"
+    mfg_zip = ARTIFACTS / "beard-organ-manufacturing-pack.zip"
+    if mfg_dir.exists():
+        with zipfile.ZipFile(mfg_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for p in sorted(mfg_dir.rglob("*")):
+                if p.is_file():
+                    zf.write(p, arcname=p.relative_to(ROOT).as_posix())
+        mfg_digest = sha256_file(mfg_zip)
+        entries.append({
+            "path": mfg_zip.name,
+            "name": mfg_zip.name,
+            "category": "manufacturing",
+            "bytes": mfg_zip.stat().st_size,
+            "sha256": mfg_digest,
+        })
+        checksum_lines.append(f"{mfg_digest}  {mfg_zip.name}")
+        print(f"Packaged {mfg_zip.relative_to(ROOT)} ({mfg_zip.stat().st_size} bytes)")
+
     manifest = {
         "project": "Beard Organ",
         "version": os.environ.get("GITHUB_REF_NAME", "dev"),
@@ -124,6 +144,13 @@ def stage_site(manifest: dict) -> None:
         shutil.copytree(ARTIFACTS / "schematics", assets / "schematics", dirs_exist_ok=True)
     if (ARTIFACTS / "beard-organ-complete.zip").exists():
         shutil.copy2(ARTIFACTS / "beard-organ-complete.zip", assets / "beard-organ-complete.zip")
+    if (ARTIFACTS / "beard-organ-manufacturing-pack.zip").exists():
+        shutil.copy2(ARTIFACTS / "beard-organ-manufacturing-pack.zip", assets / "beard-organ-manufacturing-pack.zip")
+    if (ROOT / "manufacturing" / "harness" / "harness-drawing.svg").exists():
+        shutil.copy2(
+            ROOT / "manufacturing" / "harness" / "harness-drawing.svg",
+            assets / "diagrams" / "harness-drawing.svg",
+        )
     shutil.copy2(ARTIFACTS / "manifest.json", assets / "manifest.json")
     shutil.copy2(ARTIFACTS / "SHA256SUMS.txt", assets / "SHA256SUMS.txt")
 

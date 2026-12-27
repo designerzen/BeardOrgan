@@ -540,6 +540,63 @@ class TestEndToEnd(unittest.TestCase):
         self.assertIsNotNone(hc)
         self.assertIsNotNone(rc)
 
+    def test_manufacturing_pack_gerbers_bom_cpl_stls_and_qc_fixture(self):
+        import csv
+        import struct
+        import subprocess
+        import xml.etree.ElementTree as ET
+        import zipfile
+
+        subprocess.run([sys.executable, str(ROOT / "tools" / "generate_manufacturing.py")], check=True)
+        subprocess.run([sys.executable, str(ROOT / "manufacturing" / "qa" / "factory_test_fixture.py"), "--self-test"], check=True)
+
+        mfg = ROOT / "manufacturing"
+        for board in ("hat-carrier", "receiver-midi"):
+            bdir = mfg / "pcb" / board
+            # Verify BOM and CPL parity (every CPL designator exists in BOM with valid LCSC C-code)
+            with (bdir / "bom_jlcpcb.csv").open(encoding="utf-8") as f:
+                bom = list(csv.DictReader(f))
+            with (bdir / "cpl_jlcpcb.csv").open(encoding="utf-8") as f:
+                cpl = list(csv.DictReader(f))
+            bom_refs = {r["Designator"]: r["LCSC Part #"] for r in bom}
+            self.assertGreaterEqual(len(bom), 10)
+            for row in cpl:
+                self.assertIn(row["Designator"], bom_refs)
+                self.assertTrue(bom_refs[row["Designator"]].startswith("C"))
+
+            # Verify RS-274X Gerbers & Excellon drill inside JLCPCB zip
+            gzip = bdir / f"beard-organ-{board}-gerbers-jlcpcb.zip"
+            self.assertTrue(gzip.exists())
+            with zipfile.ZipFile(gzip) as zf:
+                names = set(zf.namelist())
+                self.assertEqual(len(names), 7)
+                for n in names:
+                    txt = zf.read(n).decode("utf-8")
+                    if n.endswith(".drl"):
+                        self.assertIn("M48", txt)
+                        self.assertIn("M30", txt)
+                        self.assertIn("C4.000", txt)  # 4.0mm micro:bit ring holes
+                    else:
+                        self.assertIn("%FSLAX46Y46*%", txt)
+                        self.assertIn("M02*", txt)
+
+            # Verify KiCad 8 PCB S-expression parentheses balance
+            ktxt = (bdir / f"beard-organ-{board}.kicad_pcb").read_text(encoding="utf-8")
+            self.assertEqual(ktxt.count("("), ktxt.count(")"))
+            self.assertIn("kicad_pcb", ktxt)
+
+        # Verify all 4 binary STL meshes have exact 84 + 50*tri_count byte layout
+        stls = sorted((mfg / "mechanical" / "stl").glob("*.stl"))
+        self.assertEqual(len(stls), 4)
+        for stl in stls:
+            raw = stl.read_bytes()
+            tri_count = struct.unpack("<I", raw[80:84])[0]
+            self.assertGreater(tri_count, 40)
+            self.assertEqual(len(raw), 84 + 50 * tri_count)
+
+        # Verify dimensioned harness SVG drawing parses cleanly
+        ET.parse(str(mfg / "harness" / "harness-drawing.svg"))
+
 
 if __name__ == "__main__":
     unittest.main()

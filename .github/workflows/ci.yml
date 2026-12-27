@@ -39,8 +39,11 @@ jobs:
       - name: Build all standalone & preset Python bundles
         run: python tools/bundle.py --all
 
-      - name: Run full unit & end-to-end firmware test suite
-        run: python -m unittest discover -s tests -v
+      - name: Run full unit, manufacturing & QC fixture test suites
+        run: |
+          python tools/generate_manufacturing.py
+          python manufacturing/qa/factory_test_fixture.py --self-test
+          python -m unittest discover -s tests -v
 
       - name: Validate SVGs, JSON presets, Python & JS syntax
         run: |
