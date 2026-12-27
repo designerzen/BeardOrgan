@@ -604,14 +604,17 @@ class TestEndToEnd(unittest.TestCase):
         stray = actual_root_files - allowed_root_files
         self.assertEqual(stray, set(), f"Stray files in repo root: {stray}")
 
-        # Every non-ignored directory in the repository must have a non-empty README.md
+        # .github/README.md MUST NOT exist because GitHub prioritizes it over root README.md!
+        self.assertFalse((ROOT / ".github" / "README.md").exists(), ".github/README.md overrides root README.md on GitHub!")
+
+        # Every non-ignored directory (except .github itself) must have a non-empty README.md
         skip = {".git", "node_modules", "_site", "artifacts", "__pycache__", ".cache"}
         missing = []
         for d in sorted(ROOT.rglob("*")):
             if not d.is_dir():
                 continue
             rel = d.relative_to(ROOT)
-            if any(part in skip for part in rel.parts):
+            if any(part in skip for part in rel.parts) or rel.as_posix() == ".github":
                 continue
             readme = d / "README.md"
             if not readme.exists() or readme.stat().st_size == 0:
