@@ -1,0 +1,16 @@
+{
+  "name": "beard-organ",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Beard Organ — Dual BBC micro:bit wireless musical hat MIDI instrument (firmware, hex builder, schematics, interactive web simulator)",
+  "type": "module",
+  "scripts": {
+    "bundle": "python tools/bundle.py --all",
+    "build:hex": "node tools/build_hex.mjs",
+    "build:artifacts": "python tools/build_artifacts.py",
+    "test": "python -m unittest discover -s tests -v"
+  },
+  "dependencies": {
+    "@microbit/microbit-fs": "^0.11.0"
+  }
+}

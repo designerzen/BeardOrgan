@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="card" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1120" height="680" rx="12" fill="#fafaf9" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1120" height="60" rx="12" fill="#0c4a6e"/>
+  <rect x="0" y="40" width="1120" height="20" fill="#0c4a6e"/>
+  <text x="26" y="32" fill="#ffffff" font-size="20" font-weight="700">SCHEMATIC 1 — HAT TRANSMITTER UNIT (BBC micro:bit #1)</text>
+  <text x="26" y="50" fill="#bae6fd" font-size="12">Inside-Hat Wiring  •  3V Battery Power  •  4 Selectable Pin 0 Trigger Mechanisms  •  Optional Brim Status NeoPixel (Pin 1)</text>
+
+  <!-- LEFT: BBC MICRO:BIT BOARD REPRESENTATION -->
+  <g filter="url(#card)">
+    <rect x="34" y="92" width="330" height="410" rx="16" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+    <!-- Top JST & USB -->
+    <rect x="74" y="84" width="54" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+    <text x="101" y="96" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="700">JST 3V</text>
+    <rect x="172" y="84" width="56" height="16" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+    <text x="200" y="96" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="700">USB</text>
+
+    <text x="199" y="128" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">BBC micro:bit (V1 / V2)</text>
+    <text x="199" y="144" text-anchor="middle" fill="#94a3b8" font-size="10.5">Mounted in Hat Crown (LEDs UP)</text>
+
+    <!-- 5x5 LED Matrix graphic -->
+    <rect x="139" y="162" width="120" height="120" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <g fill="#475569">
+      <circle cx="159" cy="182" r="4"/><circle cx="179" cy="182" r="4"/><circle cx="199" cy="182" r="4"/><circle cx="219" cy="182" r="4"/><circle cx="239" cy="182" r="4"/>
+      <circle cx="159" cy="202" r="4"/><circle cx="179" cy="202" r="4"/><circle cx="199" cy="202" r="4"/><circle cx="219" cy="202" r="4"/><circle cx="239" cy="202" r="4"/>
+      <circle cx="159" cy="222" r="4"/><circle cx="179" cy="222" r="4"/><circle cx="199" cy="222" r="4"/><circle cx="219" cy="222" r="4"/><circle cx="239" cy="222" r="4"/>
+      <circle cx="159" cy="242" r="4"/><circle cx="179" cy="242" r="4"/><circle cx="199" cy="242" r="4"/><circle cx="219" cy="242" r="4"/><circle cx="239" cy="242" r="4"/>
+      <circle cx="159" cy="262" r="4"/><circle cx="179" cy="262" r="4"/><circle cx="199" cy="262" r="4"/><circle cx="219" cy="262" r="4"/><circle cx="239" cy="262" r="4"/>
+    </g>
+    <!-- Active HUD dot -->
+    <circle cx="219" cy="202" r="5.5" fill="#ef4444"/>
+    <circle cx="159" cy="182" r="4.5" fill="#f97316"/>
+    <text x="199" y="298" text-anchor="middle" fill="#cbd5e1" font-size="9.5">5×5 HUD: X=Note, Y=Octave</text>
+
+    <!-- Buttons A & B -->
+    <rect x="64" y="200" width="38" height="38" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="83" cy="219" r="9" fill="#0f172a"/>
+    <text x="83" y="254" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">BTN A</text>
+    <text x="83" y="267" text-anchor="middle" fill="#94a3b8" font-size="9">Mode/Trig</text>
+
+    <rect x="296" y="200" width="38" height="38" rx="6" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="315" cy="219" r="9" fill="#0f172a"/>
+    <text x="315" y="254" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">BTN B</text>
+    <text x="315" y="267" text-anchor="middle" fill="#94a3b8" font-size="9">Scale/Ch</text>
+
+    <!-- Internal sensors box -->
+    <rect x="64" y="314" width="270" height="72" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="199" y="332" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700">ONBOARD SENSORS (NO WIRING NEEDED)</text>
+    <text x="76" y="349" fill="#e2e8f0" font-size="10">• 3-Axis Accelerometer (Pitch, Roll, Inertia)</text>
+    <text x="76" y="364" fill="#e2e8f0" font-size="10">• 2.4 GHz Radio TX  •  LED Light Sensor (OPT)</text>
+    <text x="76" y="379" fill="#e2e8f0" font-size="10">• V2 Bonus: Built-in Mic (MIC) &amp; Touch Logo</text>
+
+    <!-- Gold Edge Connector Pads -->
+    <g>
+      <rect x="52" y="424" width="44" height="68" rx="8" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>
+      <circle cx="74" cy="468" r="10" fill="#fafaf9" stroke="#a16207" stroke-width="1.5"/>
+      <text x="74" y="446" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">P0</text>
+
+      <rect x="114" y="424" width="44" height="68" rx="8" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>
+      <circle cx="136" cy="468" r="10" fill="#fafaf9" stroke="#a16207" stroke-width="1.5"/>
+      <text x="136" y="446" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">P1</text>
+
+      <rect x="176" y="424" width="44" height="68" rx="8" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>
+      <circle cx="198" cy="468" r="10" fill="#fafaf9" stroke="#a16207" stroke-width="1.5"/>
+      <text x="198" y="446" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">P2</text>
+
+      <rect x="238" y="424" width="44" height="68" rx="8" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>
+      <circle cx="260" cy="468" r="10" fill="#fafaf9" stroke="#a16207" stroke-width="1.5"/>
+      <text x="260" y="446" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="700">3V</text>
+
+      <rect x="300" y="424" width="44" height="68" rx="8" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>
+      <circle cx="322" cy="468" r="10" fill="#fafaf9" stroke="#a16207" stroke-width="1.5"/>
+      <text x="322" y="446" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">GND</text>
+    </g>
+  </g>
+
+  <!-- BATTERY PACK (BOTTOM LEFT) -->
+  <g filter="url(#card)">
+    <rect x="34" y="544" width="330" height="106" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <text x="50" y="567" fill="#b45309" font-size="12.5" font-weight="700">POWER SUPPLY — 2×AAA BATTERY HOLDER</text>
+    <text x="50" y="586" fill="#1e293b" font-size="11">• Plugs directly into top <tspan font-weight="700">JST-PH 2-pin</tspan> socket (3.0V DC)</text>
+    <text x="50" y="603" fill="#1e293b" font-size="11">• Built-in slide switch on battery box = Hat Power Switch</text>
+    <text x="50" y="620" fill="#dc2626" font-size="10.5" font-weight="600">⚠ NEVER connect &gt;3.6V (e.g. 3×AA or raw 4.2V LiPo) directly!</text>
+    <text x="50" y="636" fill="#475569" font-size="10.5">Use 2×AAA alkaline (3.0V) or 2×AAA NiMH (2.4V) or 3.3V LDO.</text>
+  </g>
+
+  <!-- BUS LINES FROM EDGE CONNECTOR TO TRIGGER OPTIONS -->
+  <!-- P0 bus (blue), 3V bus (red), GND bus (black), P1 bus (green) -->
+  <path d="M 74 478 L 74 522 L 408 522 L 408 156" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+  <path d="M 260 478 L 260 512 L 422 512 L 422 288" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <path d="M 322 478 L 322 502 L 436 502 L 436 156" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <path d="M 136 478 L 136 532 L 450 532 L 450 598" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+
+  <!-- Bus labels -->
+  <text x="386" y="518" fill="#0284c7" font-size="10" font-weight="700">P0</text>
+  <text x="386" y="508" fill="#dc2626" font-size="10" font-weight="700">3V</text>
+  <text x="380" y="498" fill="#1e293b" font-size="10" font-weight="700">GND</text>
+  <text x="386" y="538" fill="#16a34a" font-size="10" font-weight="700">P1</text>
+
+  <!-- RIGHT PANEL: SELECT ONE PIN-0 TRIGGER CIRCUIT -->
+  <text x="472" y="88" fill="#0f172a" font-size="13.5" font-weight="700">PIN 0 TRIGGER OPTIONS (Wire ONE option, or NONE for Hands-Free)</text>
+
+  <!-- OPTION A: DIGITAL CHIN SWITCH -->
+  <g filter="url(#card)">
+    <rect x="470" y="98" width="620" height="122" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+    <rect x="470" y="98" width="620" height="24" rx="9" fill="#e0f2fe"/>
+    <text x="484" y="114" fill="#0369a1" font-size="12" font-weight="700">OPTION A (Classic): Digital Chin Switch / Conductive Strap / Magnetic Reed  [TRIG: SW]</text>
+
+    <!-- Schematic drawing -->
+    <circle cx="408" cy="156" r="4" fill="#0284c7"/>
+    <line x1="408" y1="156" x2="565" y2="156" stroke="#0284c7" stroke-width="2.2"/>
+    <text x="488" y="148" fill="#0284c7" font-size="10.5" font-weight="700">P0 (Internal PULL_UP)</text>
+
+    <!-- Switch symbol -->
+    <circle cx="565" cy="156" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <line x1="569" y1="154" x2="608" y2="138" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="612" cy="156" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <text x="588" y="176" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">SW1 (NO)</text>
+    <text x="588" y="190" text-anchor="middle" fill="#64748b" font-size="9.5">Chin / Beard Switch</text>
+
+    <line x1="616" y1="156" x2="670" y2="156" stroke="#1e293b" stroke-width="2.2"/>
+    <!-- GND symbol -->
+    <line x1="670" y1="156" x2="670" y2="180" stroke="#1e293b" stroke-width="2.2"/>
+    <line x1="656" y1="180" x2="684" y2="180" stroke="#1e293b" stroke-width="2.2"/>
+    <line x1="661" y1="186" x2="679" y2="186" stroke="#1e293b" stroke-width="2"/>
+    <line x1="666" y1="192" x2="674" y2="192" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="670" y="206" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700">GND</text>
+
+    <!-- Notes -->
+    <text x="720" y="146" fill="#1e293b" font-size="11">• Zero external resistors required (firmware enables</text>
+    <text x="728" y="162" fill="#1e293b" font-size="11">internal ~13 kΩ pull-up on Pin 0).</text>
+    <text x="720" y="180" fill="#1e293b" font-size="11">• Works with tactile chin button, sewn conductive</text>
+    <text x="728" y="196" fill="#1e293b" font-size="11">fabric snaps, or magnetic reed switch + chin magnet.</text>
+    <text x="720" y="212" fill="#0369a1" font-size="10.5" font-weight="600">Logic: LOW (0V) = Note Triggered  •  HIGH (3.3V) = Off</text>
+  </g>
+
+  <!-- OPTION B: ANALOG VELOSTAT / FSR CHIN PAD -->
+  <g filter="url(#card)">
+    <rect x="470" y="232" width="620" height="154" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect x="470" y="232" width="620" height="24" rx="9" fill="#ede9fe"/>
+    <text x="484" y="248" fill="#5b21b6" font-size="12" font-weight="700">OPTION B (Expressive): Velostat / FSR Chin Pressure Pad  [TRIG: FSR — Velocity + Aftertouch!]</text>
+
+    <!-- 3V feed -->
+    <circle cx="422" cy="288" r="4" fill="#dc2626"/>
+    <line x1="422" y1="288" x2="520" y2="288" stroke="#dc2626" stroke-width="2.2"/>
+    <text x="488" y="280" fill="#dc2626" font-size="10.5" font-weight="700">+3V</text>
+
+    <!-- 10k pull-up resistor -->
+    <rect x="520" y="279" width="52" height="18" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+    <text x="546" y="292" text-anchor="middle" fill="#78350f" font-size="10" font-weight="700">10 kΩ</text>
+    <text x="546" y="273" text-anchor="middle" fill="#64748b" font-size="9.5">R1 (1/4W)</text>
+
+    <!-- Divider junction -->
+    <line x1="572" y1="288" x2="610" y2="288" stroke="#0284c7" stroke-width="2.2"/>
+    <circle cx="610" cy="288" r="4" fill="#0284c7"/>
+
+    <!-- Branch up/left to P0 -->
+    <circle cx="408" cy="316" r="4" fill="#0284c7"/>
+    <path d="M 408 316 L 590 316 L 590 288" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+    <text x="488" y="330" fill="#0284c7" font-size="10.5" font-weight="700">P0 (Analog Read 0–1023)</text>
+
+    <!-- FSR / Velostat symbol down to GND -->
+    <line x1="610" y1="288" x2="610" y2="306" stroke="#1e293b" stroke-width="2"/>
+    <rect x="596" y="306" width="28" height="44" rx="4" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="610" y="326" text-anchor="middle" fill="#5b21b6" font-size="9.5" font-weight="700">FSR</text>
+    <text x="610" y="340" text-anchor="middle" fill="#5b21b6" font-size="8.5">Velostat</text>
+    <line x1="610" y1="350" x2="610" y2="364" stroke="#1e293b" stroke-width="2"/>
+
+    <!-- Parallel 100nF smoothing cap -->
+    <line x1="610" y1="288" x2="672" y2="288" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="672" y1="288" x2="672" y2="322" stroke="#1e293b" stroke-width="1.8"/>
+    <line x1="660" y1="322" x2="684" y2="322" stroke="#1e293b" stroke-width="2.4"/>
+    <line x1="660" y1="330" x2="684" y2="330" stroke="#1e293b" stroke-width="2.4"/>
+    <line x1="672" y1="330" x2="672" y2="364" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="690" y="329" fill="#475569" font-size="9.5">C1</text>
+    <text x="690" y="341" fill="#475569" font-size="9">100nF</text>
+
+    <!-- Common GND rail for B -->
+    <line x1="610" y1="364" x2="672" y2="364" stroke="#1e293b" stroke-width="2"/>
+    <line x1="641" y1="364" x2="641" y2="372" stroke="#1e293b" stroke-width="2"/>
+    <line x1="629" y1="372" x2="653" y2="372" stroke="#1e293b" stroke-width="2"/>
+    <line x1="634" y1="377" x2="648" y2="377" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="668" y="378" fill="#1e293b" font-size="9.5" font-weight="700">GND</text>
+
+    <!-- Notes -->
+    <text x="734" y="282" fill="#1e293b" font-size="11">• Squeeze chin strap / jaw pad → resistance drops</text>
+    <text x="742" y="298" fill="#1e293b" font-size="11">from &gt;1 MΩ to ~1 kΩ, pulling P0 voltage down.</text>
+    <text x="734" y="316" fill="#1e293b" font-size="11">• Pressure maps continuously to <tspan font-weight="700">MIDI Velocity</tspan>,</text>
+    <text x="742" y="332" fill="#1e293b" font-size="11"><tspan font-weight="700">Channel Aftertouch</tspan>, and <tspan font-weight="700">CC#11 Expression</tspan>.</text>
+    <text x="734" y="350" fill="#1e293b" font-size="11">• DIY pad: copper tape + Velostat sheet + copper tape</text>
+    <text x="742" y="366" fill="#1e293b" font-size="11">sandwiched inside soft chin-strap felt.</text>
+  </g>
+
+  <!-- OPTION C: PIEZO JAW-CLENCH / HAT-TAP SENSOR -->
+  <g filter="url(#card)">
+    <rect x="470" y="398" width="620" height="130" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+    <rect x="470" y="398" width="620" height="24" rx="9" fill="#ccfbf1"/>
+    <text x="484" y="414" fill="#0f766e" font-size="12" font-weight="700">OPTION C (Contactless / Temple Flex): Piezo Disc Sensor on Sweatband  [TRIG: FSR, FSR_ACTIVE_LOW=False]</text>
+
+    <!-- P0 feed -->
+    <circle cx="408" cy="456" r="4" fill="#0284c7"/>
+    <line x1="408" y1="456" x2="670" y2="456" stroke="#0284c7" stroke-width="2.2"/>
+    <text x="482" y="448" fill="#0284c7" font-size="10.5" font-weight="700">P0</text>
+
+    <!-- Piezo disc -->
+    <line x1="538" y1="456" x2="538" y2="470" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="538" cy="484" r="14" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+    <text x="538" y="487" text-anchor="middle" fill="#854d0e" font-size="8.5" font-weight="700">PZ1</text>
+    <line x1="538" y1="498" x2="538" y2="510" stroke="#1e293b" stroke-width="2"/>
+
+    <!-- 1M bleed resistor -->
+    <line x1="600" y1="456" x2="600" y2="466" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="588" y="466" width="24" height="32" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+    <text x="600" y="485" text-anchor="middle" fill="#78350f" font-size="8.5" font-weight="700">1MΩ</text>
+    <line x1="600" y1="498" x2="600" y2="510" stroke="#1e293b" stroke-width="1.8"/>
+
+    <!-- 3.3V Zener clamp -->
+    <line x1="670" y1="456" x2="670" y2="472" stroke="#1e293b" stroke-width="1.8"/>
+    <polygon points="660,492 680,492 670,474" fill="#fca5a5" stroke="#dc2626" stroke-width="1.6"/>
+    <path d="M 658 474 L 662 472 L 678 472 L 682 470" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <line x1="670" y1="492" x2="670" y2="510" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="686" y="482" fill="#dc2626" font-size="9.5" font-weight="700">D1</text>
+    <text x="686" y="494" fill="#dc2626" font-size="9">3.3V Zener</text>
+
+    <!-- Common GND -->
+    <line x1="538" y1="510" x2="670" y2="510" stroke="#1e293b" stroke-width="2"/>
+    <text x="604" y="523" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">GND (Common)</text>
+
+    <text x="742" y="448" fill="#1e293b" font-size="11">• Tape a 20mm brass piezo disc inside the temple</text>
+    <text x="750" y="464" fill="#1e293b" font-size="11">band to trigger via <tspan font-weight="700">jaw clench</tspan> or <tspan font-weight="700">brim tap</tspan>.</text>
+    <text x="742" y="484" fill="#dc2626" font-size="10.5" font-weight="700">⚠ D1 (3.3V Zener, e.g. 1N5226B) is MANDATORY!</text>
+    <text x="750" y="500" fill="#475569" font-size="10.5">Clamps &gt;3.3V piezo spikes so micro:bit P0 stays safe.</text>
+    <text x="742" y="518" fill="#0f766e" font-size="10.5" font-weight="600">Option D (Zero Parts): Leave P0 open → use INR / AUT / MIC / OPT!</text>
+  </g>
+
+  <!-- OPTIONAL BRIM NEOPIXEL ON PIN 1 -->
+  <g filter="url(#card)">
+    <rect x="470" y="544" width="620" height="106" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <rect x="470" y="544" width="620" height="24" rx="9" fill="#dcfce7"/>
+    <text x="484" y="560" fill="#166534" font-size="12" font-weight="700">OPTIONAL VISUAL FEEDBACK — Brim NeoPixel Ring/LEDs on Pin 1 (Max 3 LEDs on 3V Battery)</text>
+
+    <circle cx="450" cy="598" r="4" fill="#16a34a"/>
+    <line x1="450" y1="598" x2="530" y2="598" stroke="#16a34a" stroke-width="2.2"/>
+    <text x="490" y="591" fill="#16a34a" font-size="10" font-weight="700">P1</text>
+
+    <rect x="530" y="589" width="52" height="18" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="556" y="602" text-anchor="middle" fill="#78350f" font-size="9.5" font-weight="700">330 Ω</text>
+    <line x1="582" y1="598" x2="624" y2="598" stroke="#16a34a" stroke-width="2.2"/>
+
+    <rect x="624" y="578" width="96" height="58" rx="6" fill="#0f172a" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="672" y="596" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="700">WS2812B</text>
+    <text x="672" y="611" text-anchor="middle" fill="#f8fafc" font-size="9.5">1–3 LEDs</text>
+    <text x="672" y="625" text-anchor="middle" fill="#94a3b8" font-size="8.5">DIN • 3V • GND</text>
+
+    <text x="742" y="593" fill="#1e293b" font-size="11">• Power 1–3 NeoPixels at low brightness (≤20%) from 3V</text>
+    <text x="750" y="609" fill="#1e293b" font-size="11">rail to glow in sync with pitch/octave color on brim.</text>
+    <text x="742" y="627" fill="#64748b" font-size="10.5">• Keep total LED current &lt;60 mA so 2×AAA voltage never</text>
+    <text x="750" y="641" fill="#64748b" font-size="10.5">sags during 2.4 GHz radio transmit bursts.</text>
+  </g>
+</svg>

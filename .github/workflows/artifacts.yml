@@ -1,0 +1,120 @@
+name: Build Firmware Artifacts & Releases
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artifacts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-artifacts:
+    name: Compile Universal .hex, PNG Schematics & Release Bundle
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install Node dependencies (@microbit/microbit-fs)
+        run: npm install --no-audit --no-fund
+
+      - name: Install librsvg2-bin for high-DPI PNG schematic export
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin
+
+      - name: Cache base MicroPython V1/V2 runtime hex files
+        uses: actions/cache@v4
+        with:
+          path: .cache/micropython-runtimes
+          key: micropython-runtimes-v1-${{ hashFiles('tools/build_hex.mjs') }}
+
+      - name: Bundle standalone, V1-compact & preset Python scripts
+        run: python tools/bundle.py --all
+
+      - name: Run firmware test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Compile Universal (.hex V1+V2) & V2 .hex firmware files
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/build_hex.mjs
+
+      - name: Render 2x High-DPI PNG schematics from SVGs
+        run: |
+          mkdir -p artifacts/schematics
+          for svg in docs/diagrams/*.svg; do
+            base=$(basename "$svg" .svg)
+            rsvg-convert -w 2240 -f png "$svg" -o "artifacts/schematics/${base}.png"
+            echo "Rendered artifacts/schematics/${base}.png"
+          done
+
+      - name: Package release archive, manifest & SHA-256 checksums
+        run: |
+          python tools/build_artifacts.py
+          (cd artifacts && sha256sum -c SHA256SUMS.txt)
+          ls -lh artifacts/hex/ artifacts/schematics/ artifacts/beard-organ-complete.zip
+
+      - name: Upload Artifact — Flashable micro:bit .hex Firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: beard-organ-firmware-hex
+          path: |
+            artifacts/hex/*.hex
+            artifacts/SHA256SUMS.txt
+          retention-days: 90
+
+      - name: Upload Artifact — Standalone MicroPython Bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: beard-organ-firmware-python
+          path: artifacts/python/**
+          retention-days: 90
+
+      - name: Upload Artifact — Schematics & Diagrams (SVG + High-DPI PNG)
+        uses: actions/upload-artifact@v4
+        with:
+          name: beard-organ-schematics
+          path: artifacts/schematics/**
+          retention-days: 90
+
+      - name: Upload Artifact — Complete Release Bundle (.zip)
+        uses: actions/upload-artifact@v4
+        with:
+          name: beard-organ-complete-release
+          path: |
+            artifacts/beard-organ-complete.zip
+            artifacts/manifest.json
+            artifacts/SHA256SUMS.txt
+          retention-days: 90
+
+      - name: Publish GitHub Release (on v* tags)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/beard-organ-complete.zip
+            artifacts/hex/*.hex
+            artifacts/python/*.py
+            artifacts/schematics/*.png
+            artifacts/manifest.json
+            artifacts/SHA256SUMS.txt

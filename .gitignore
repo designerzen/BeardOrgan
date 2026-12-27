@@ -1,0 +1,10 @@
+# Build & CI outputs
+artifacts/
+_site/
+.cache/
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

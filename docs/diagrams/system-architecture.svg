@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="560" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1100" height="62" rx="12" fill="#0f172a"/>
+  <rect x="0" y="42" width="1100" height="20" fill="#0f172a"/>
+  <text x="28" y="34" fill="#f8fafc" font-size="21" font-weight="700">BEARD ORGAN — Dual micro:bit Wireless MIDI System Architecture</text>
+  <text x="28" y="52" fill="#94a3b8" font-size="12">Position &amp; Inertia Hat Instrument  •  2.4 GHz Nordic Radio (2 Mbps, &lt;2 ms latency)  •  MIDI 1.0 (31,250 baud) + USB Bridge</text>
+
+  <!-- UNIT 1: HAT TRANSMITTER -->
+  <g filter="url(#shadow)">
+    <rect x="24" y="84" width="336" height="356" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="24" y="84" width="336" height="34" rx="10" fill="#0284c7"/>
+    <rect x="24" y="106" width="336" height="12" fill="#0284c7"/>
+    <text x="40" y="106" fill="#ffffff" font-size="14" font-weight="700">UNIT 1: HAT TRANSMITTER (micro:bit #1)</text>
+  </g>
+
+  <!-- Sensors sub-box -->
+  <rect x="40" y="132" width="304" height="118" rx="7" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="52" y="150" fill="#0369a1" font-size="12" font-weight="700">ONBOARD IMU &amp; SENSOR INPUTS</text>
+  <text x="52" y="170" fill="#1e293b" font-size="11.5">• <tspan font-weight="600">Pitch (Neck Up/Down):</tspan> Octave C2–C6 + hysteresis</text>
+  <text x="52" y="188" fill="#1e293b" font-size="11.5">• <tspan font-weight="600">Roll (Tilt Left/Right):</tspan> Scale degree (7 scales)</text>
+  <text x="52" y="206" fill="#1e293b" font-size="11.5">• <tspan font-weight="600">Inertia (Jerk &amp; |a|-1g):</tspan> Velocity, Nod, Drums</text>
+  <text x="52" y="224" fill="#1e293b" font-size="11.5">• <tspan font-weight="600">Pin 0 / Onboard Triggers:</tspan> Chin Switch, FSR Pad,</text>
+  <text x="64" y="240" fill="#475569" font-size="11">Inertia Nod, Auto-Deadzone, V2 Mic, Optical Brim</text>
+
+  <!-- Control Engine sub-box -->
+  <rect x="40" y="264" width="304" height="106" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="52" y="282" fill="#334155" font-size="12" font-weight="700">INSTRUMENT ENGINE (firmware/hat/main.py)</text>
+  <text x="52" y="301" fill="#1e293b" font-size="11.5">• EMA low-pass angle filter + HysteresisQuantizer</text>
+  <text x="52" y="319" fill="#1e293b" font-size="11.5">• 7 Modes: GATE, LEGATO, NOD, CHORD, ARP, DRUM, CC</text>
+  <text x="52" y="337" fill="#1e293b" font-size="11.5">• Buttons A/B: Mode, Scale, Trigger, Channel, Calibrate</text>
+  <text x="52" y="355" fill="#1e293b" font-size="11.5">• 5×5 LED HUD: Live (Roll X, Octave Y) dot + gate</text>
+
+  <!-- Power badge -->
+  <rect x="40" y="384" width="304" height="42" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="52" y="402" fill="#92400e" font-size="11.5" font-weight="700">POWER: 2×AAA Battery Pack (3.0V JST-PH)</text>
+  <text x="52" y="418" fill="#78350f" font-size="10.5">Mounted inside sweatband counterweight  •  ~15–20 hr runtime</text>
+
+  <!-- WIRELESS LINK -->
+  <g>
+    <line x1="360" y1="220" x2="466" y2="220" stroke="#0284c7" stroke-width="3" stroke-dasharray="8,5" marker-end="url(#arrow-blue)"/>
+    <rect x="372" y="138" width="90" height="70" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="417" y="157" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="700">2.4 GHz RADIO</text>
+    <text x="417" y="172" text-anchor="middle" fill="#0f172a" font-size="10">Ch 7 • Grp 202</text>
+    <text x="417" y="186" text-anchor="middle" fill="#0f172a" font-size="10">2 Mbps • 15-20m</text>
+    <text x="417" y="200" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="600">XOR Checksum</text>
+
+    <!-- Packet mini-diagram -->
+    <rect x="369" y="240" width="96" height="104" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+    <text x="417" y="255" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">FRAME (5–16 B)</text>
+    <text x="377" y="271" fill="#0f172a" font-size="9.5" font-family="Consolas, monospace">[0] 0xB0 MAGIC</text>
+    <text x="377" y="285" fill="#0f172a" font-size="9.5" font-family="Consolas, monospace">[1] HAT | TYPE</text>
+    <text x="377" y="299" fill="#0f172a" font-size="9.5" font-family="Consolas, monospace">[2] SEQ (0-255)</text>
+    <text x="377" y="313" fill="#0f172a" font-size="9.5" font-family="Consolas, monospace">[3] LEN</text>
+    <text x="377" y="327" fill="#0f172a" font-size="9.5" font-family="Consolas, monospace">[4..] MIDI DATA</text>
+    <text x="377" y="340" fill="#0f172a" font-size="9.5" font-family="Consolas, monospace">[N] XOR CHK</text>
+
+    <text x="417" y="362" text-anchor="middle" fill="#475569" font-size="9.5">600ms Heartbeat</text>
+    <text x="417" y="375" text-anchor="middle" fill="#475569" font-size="9.5">2× Note Off Tx</text>
+  </g>
+
+  <!-- UNIT 2: RECEIVER BASE STATION -->
+  <g filter="url(#shadow)">
+    <rect x="476" y="84" width="320" height="356" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="476" y="84" width="320" height="34" rx="10" fill="#7c3aed"/>
+    <rect x="476" y="106" width="320" height="12" fill="#7c3aed"/>
+    <text x="492" y="106" fill="#ffffff" font-size="14" font-weight="700">UNIT 2: MIDI RECEIVER (micro:bit #2)</text>
+  </g>
+
+  <rect x="492" y="132" width="288" height="122" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="504" y="150" fill="#5b21b6" font-size="12" font-weight="700">RADIO RX &amp; SAFETY ENGINE</text>
+  <text x="504" y="170" fill="#1e293b" font-size="11.5">• Validates MAGIC + XOR checksum + MIDI format</text>
+  <text x="504" y="188" fill="#1e293b" font-size="11.5">• Sequence deduplication (drops 2× Note Off dupes)</text>
+  <text x="504" y="206" fill="#1e293b" font-size="11.5">• Per-Hat Active Note Tracker + <tspan font-weight="700">2.5s Watchdog</tspan></text>
+  <text x="504" y="224" fill="#1e293b" font-size="11.5">• Auto All-Notes-Off if hat loses battery/range</text>
+  <text x="504" y="242" fill="#1e293b" font-size="11.5">• Optional Hat-ID → MIDI Channel routing</text>
+
+  <rect x="492" y="268" width="288" height="102" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="504" y="286" fill="#334155" font-size="12" font-weight="700">HARDWARE INTERFACES</text>
+  <text x="504" y="305" fill="#1e293b" font-size="11.5">• <tspan font-weight="600">Pin 0 (UART TX):</tspan> 31,250 baud 8-N-1 MIDI Out</text>
+  <text x="504" y="323" fill="#1e293b" font-size="11.5">• <tspan font-weight="600">Pin 1:</tspan> External MIDI TX Activity LED</text>
+  <text x="504" y="341" fill="#1e293b" font-size="11.5">• <tspan font-weight="600">Pin 2 / Btn A:</tspan> Instant MIDI Panic Footswitch</text>
+  <text x="504" y="359" fill="#1e293b" font-size="11.5">• <tspan font-weight="600">Btn B / A+B:</tspan> Octave Transpose / Test Chord</text>
+
+  <rect x="492" y="384" width="288" height="42" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+  <text x="504" y="402" fill="#065f46" font-size="11.5" font-weight="700">POWER: USB 5V (regulated to 3.3V) or 3V Pack</text>
+  <text x="504" y="418" fill="#047857" font-size="10.5">5×5 LED HUD: Bottom row = RSSI bar, Top = Active Note</text>
+
+  <!-- OUTPUT TARGETS -->
+  <line x1="796" y1="168" x2="846" y2="168" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <line x1="796" y1="278" x2="846" y2="278" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <line x1="796" y1="382" x2="846" y2="382" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="856" y="114" width="220" height="96" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <text x="870" y="136" fill="#b45309" font-size="12.5" font-weight="700">5-PIN DIN MIDI OUT</text>
+    <text x="870" y="155" fill="#1e293b" font-size="11">CA-033 3.3V (33Ω + 10Ω)</text>
+    <text x="870" y="171" fill="#1e293b" font-size="11">or 74HC14 Buffered Stage</text>
+    <text x="870" y="191" fill="#64748b" font-size="10.5">→ Hardware Synths, Organ,</text>
+    <text x="870" y="203" fill="#64748b" font-size="10.5">   Drum Machines, MIDI Interface</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="856" y="226" width="220" height="96" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <text x="870" y="248" fill="#b45309" font-size="12.5" font-weight="700">3.5mm TRS MIDI (TYPE-A)</text>
+    <text x="870" y="267" fill="#1e293b" font-size="11">Tip = Data (Pin 5, 10Ω)</text>
+    <text x="870" y="283" fill="#1e293b" font-size="11">Ring = +3.3V (Pin 4, 33Ω)</text>
+    <text x="870" y="299" fill="#1e293b" font-size="11">Sleeve = GND (Pin 2)</text>
+    <text x="870" y="314" fill="#64748b" font-size="10">→ Korg, Roland, Eurorack, Pocket</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="856" y="338" width="220" height="102" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+    <text x="870" y="360" fill="#334155" font-size="12.5" font-weight="700">USB-SERIAL BRIDGE</text>
+    <text x="870" y="379" fill="#1e293b" font-size="11">OUTPUT_MODE = "usb"</text>
+    <text x="870" y="395" fill="#1e293b" font-size="11">115,200 baud → usb_midi_bridge.py</text>
+    <text x="870" y="415" fill="#64748b" font-size="10.5">→ Ableton, Logic, GarageBand,</text>
+    <text x="870" y="429" fill="#64748b" font-size="10.5">   VCV Rack, FluidSynth, WebMIDI</text>
+  </g>
+
+  <!-- MULTI-HAT ENSEMBLE FOOTER -->
+  <rect x="24" y="458" width="1052" height="82" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="480" fill="#0f172a" font-size="12.5" font-weight="700">MULTI-HAT ENSEMBLE SUPPORT (Up to 16 Hats → 1 Receiver)</text>
+  <text x="42" y="500" fill="#334155" font-size="11.5">Assign unique <tspan font-family="Consolas, monospace" font-weight="700">HAT_ID = 0..15</tspan> per hat (e.g., Hat 0: Lead Synth Ch 1, Hat 1: Bassline Ch 2, Hat 2: Chord Pad Ch 3, Hat 3: Headbang Drumkit Ch 10).</text>
+  <text x="42" y="520" fill="#334155" font-size="11.5">All hats share Group 202 and stream simultaneously into one Receiver micro:bit with independent sequence tracking and per-hat stuck-note watchdogs.</text>
+</svg>

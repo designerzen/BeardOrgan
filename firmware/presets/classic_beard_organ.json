@@ -1,0 +1,15 @@
+{
+  "name": "classic-beard-organ",
+  "target": "hat",
+  "description": "Classic chin-switch organ with Major scale, C2-C6 octave range, and smooth legato slide.",
+  "overrides": {
+    "HAT_ID": 0,
+    "MIDI_CHANNEL": 0,
+    "MIDI_PROGRAM": 19,
+    "MOUNT_ORIENTATION": "crown_up",
+    "DEFAULT_MODE": 0,
+    "DEFAULT_SCALE": 0,
+    "DEFAULT_TRIGGER": 0,
+    "GATE_ALLOW_SLIDE": true
+  }
+}

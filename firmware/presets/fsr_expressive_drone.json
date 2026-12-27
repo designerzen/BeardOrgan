@@ -1,0 +1,14 @@
+{
+  "name": "fsr-expressive-drone",
+  "target": "hat",
+  "description": "Velostat/FSR chin-pad expressive drone & organ pedal-point build with NeoPixel brim LEDs enabled.",
+  "overrides": {
+    "HAT_ID": 1,
+    "MIDI_CHANNEL": 1,
+    "MOUNT_ORIENTATION": "crown_up",
+    "DEFAULT_MODE": 7,
+    "DEFAULT_SCALE": 5,
+    "DEFAULT_TRIGGER": 1,
+    "ENABLE_NEOPIXEL": true
+  }
+}

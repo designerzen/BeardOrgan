@@ -1,0 +1,3 @@
+
+DRUM_BASS = 0x24
+DRUM_SNARE = 0x26

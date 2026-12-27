@@ -1,0 +1,10 @@
+{
+  "name": "receiver-usb-bridge",
+  "target": "receiver",
+  "description": "Zero-solder Receiver firmware configured for 115,200 baud USB-Serial bridge into DAWs/soft-synths.",
+  "overrides": {
+    "OUTPUT_MODE": "usb",
+    "MAP_HAT_ID_TO_CHANNEL": false,
+    "WATCHDOG_TIMEOUT_MS": 2500
+  }
+}

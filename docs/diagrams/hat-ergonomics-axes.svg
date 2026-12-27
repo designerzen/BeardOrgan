@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+    <filter id="card" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="580" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1100" height="60" rx="12" fill="#1e293b"/>
+  <rect x="0" y="40" width="1100" height="20" fill="#1e293b"/>
+  <text x="26" y="32" fill="#ffffff" font-size="20" font-weight="700">HAT ERGONOMICS, MOUNTING &amp; MOTION AXES</text>
+  <text x="26" y="50" fill="#cbd5e1" font-size="12">Pitch (Craning Neck) = Octave  •  Roll (Tilting Head Left/Right) = Scale Note  •  Inertia = Velocity / Trigger / Drums</text>
+
+  <!-- PANEL 1: SIDE VIEW (PITCH = OCTAVE + MOUNTING) -->
+  <g filter="url(#card)">
+    <rect x="24" y="80" width="380" height="476" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="24" y="80" width="380" height="30" rx="10" fill="#7c3aed"/>
+    <rect x="24" y="98" width="380" height="12" fill="#7c3aed"/>
+    <text x="40" y="100" fill="#ffffff" font-size="13" font-weight="700">1. SIDE VIEW — PITCH AXIS (OCTAVE)</text>
+  </g>
+
+  <!-- Stylized Hat + Head Side Profile -->
+  <g transform="translate(210, 272)">
+    <!-- Head silhouette facing right -->
+    <ellipse cx="-10" cy="48" rx="52" ry="64" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+    <!-- Nose facing right -->
+    <path d="M 41 36 L 54 50 L 40 58" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+    <!-- Beard / Chin area -->
+    <path d="M 38 78 Q 48 112 10 116 Q -24 114 -34 90 Q -12 102 18 98 Z" fill="#78350f" opacity="0.85"/>
+    <!-- Eye -->
+    <circle cx="24" cy="34" r="4" fill="#1e293b"/>
+
+    <!-- Hat (Fedora / Top Hat hybrid) -->
+    <path d="M -86 -8 Q -10 -16 88 -4 Q 72 8 -82 6 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+    <path d="M -62 -8 L -52 -96 Q -6 -108 42 -96 L 52 -6 Z" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+    <!-- Hat band -->
+    <rect x="-58" y="-24" width="106" height="16" fill="#0284c7" opacity="0.85"/>
+
+    <!-- micro:bit mounted inside crown (LEDs UP, edge connector toward brim/right) -->
+    <rect x="-32" y="-84" width="60" height="14" rx="2" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+    <rect x="18" y="-83" width="10" height="12" fill="#eab308"/>
+    <text x="-2" y="-90" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">micro:bit (LEDs UP)</text>
+
+    <!-- Battery pack at back of sweatband -->
+    <rect x="-54" y="-56" width="16" height="30" rx="2" fill="#f59e0b" stroke="#92400e" stroke-width="1.4"/>
+    <text x="-76" y="-42" text-anchor="end" fill="#92400e" font-size="9" font-weight="700">2×AAA</text>
+    <text x="-76" y="-31" text-anchor="end" fill="#78350f" font-size="8.5">(Balance)</text>
+
+    <!-- Chin strap & switch/FSR routing -->
+    <path d="M -16 -6 Q -24 62 18 104" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-dasharray="5,3"/>
+    <circle cx="20" cy="105" r="8" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+    <text x="34" y="112" fill="#0369a1" font-size="10" font-weight="700">Chin Switch / FSR</text>
+    <text x="34" y="124" fill="#64748b" font-size="9">(Original "Chinterface")</text>
+
+    <!-- Pitch Up / Down Curved Arrows -->
+    <path d="M 88 -42 A 106 106 0 0 0 64 -92" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr-purple)"/>
+    <text x="98" y="-82" fill="#5b21b6" font-size="11" font-weight="700">LOOK UP (+32°)</text>
+    <text x="98" y="-68" fill="#5b21b6" font-size="10.5">Octave UP (C5→C6)</text>
+
+    <path d="M 96 14 A 106 106 0 0 1 78 66" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr-purple)"/>
+    <text x="98" y="44" fill="#5b21b6" font-size="11" font-weight="700">TUCK CHIN (-32°)</text>
+    <text x="98" y="58" fill="#5b21b6" font-size="10.5">Octave DOWN (C3→C2)</text>
+
+    <!-- Nod Impulse arrow -->
+    <path d="M 54 -118 Q 88 -122 106 -100" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
+    <text x="12" y="-128" fill="#dc2626" font-size="10.5" font-weight="700">Crisp Nod = Velocity / Strike!</text>
+  </g>
+
+  <rect x="40" y="440" width="348" height="100" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="52" y="458" fill="#5b21b6" font-size="11.5" font-weight="700">MOUNTING ORIENTATION OPTIONS</text>
+  <text x="52" y="476" fill="#1e293b" font-size="10.5">• <tspan font-family="Consolas, monospace" font-weight="700">"crown_up"</tspan> (Default): Flat in top crown, edge pads → front</text>
+  <text x="52" y="493" fill="#1e293b" font-size="10.5">• <tspan font-family="Consolas, monospace" font-weight="700">"crown_down"</tspan>: Flat in crown, LEDs facing downward</text>
+  <text x="52" y="510" fill="#1e293b" font-size="10.5">• <tspan font-family="Consolas, monospace" font-weight="700">"front_vertical"</tspan>: Upright on forehead band, LEDs out</text>
+  <text x="52" y="528" fill="#5b21b6" font-size="10" font-weight="600">Press A+B while wearing comfortably to zero neutral (0°, 0°).</text>
+
+  <!-- PANEL 2: FRONT VIEW (ROLL = NOTE IN SCALE) -->
+  <g filter="url(#card)">
+    <rect x="424" y="80" width="376" height="476" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="424" y="80" width="376" height="30" rx="10" fill="#0284c7"/>
+    <rect x="424" y="98" width="376" height="12" fill="#0284c7"/>
+    <text x="440" y="100" fill="#ffffff" font-size="13" font-weight="700">2. FRONT VIEW — ROLL AXIS (SCALE NOTE)</text>
+  </g>
+
+  <!-- Front Face + Hat + Scale Arc -->
+  <g transform="translate(612, 286)">
+    <!-- Scale Arc above hat -->
+    <path d="M -135 -48 A 145 145 0 0 1 135 -48" fill="none" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round"/>
+    <path d="M -135 -48 A 145 145 0 0 1 135 -48" fill="none" stroke="#0284c7" stroke-width="3" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
+
+    <!-- 8 Scale Degree Dots along the arc -->
+    <g font-size="11" font-weight="700" text-anchor="middle">
+      <circle cx="-126" cy="-64" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="-126" y="-60" fill="#0369a1">C</text>
+      <circle cx="-94" cy="-102" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="-94" y="-98" fill="#0369a1">D</text>
+      <circle cx="-54" cy="-126" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="-54" y="-122" fill="#0369a1">E</text>
+      <circle cx="-18" cy="-136" r="13" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="-18" y="-132" fill="#0369a1">F</text>
+      <circle cx="18" cy="-136" r="13" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/><text x="18" y="-132" fill="#0369a1">G</text>
+      <circle cx="54" cy="-126" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="54" y="-122" fill="#0369a1">A</text>
+      <circle cx="94" cy="-102" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><text x="94" y="-98" fill="#0369a1">B</text>
+      <circle cx="126" cy="-64" r="13" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/><text x="126" y="-60" fill="#ffffff">C'</text>
+    </g>
+
+    <text x="-132" y="-30" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700">LEFT (-40°)</text>
+    <text x="132" y="-30" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="700">RIGHT (+40°)</text>
+    <text x="0" y="-158" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">Neutral Rest Deadzone (±10° in Legato/Auto)</text>
+
+    <!-- Front Head -->
+    <ellipse cx="0" cy="44" rx="48" ry="58" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+    <circle cx="-16" cy="34" r="3.5" fill="#1e293b"/>
+    <circle cx="16" cy="34" r="3.5" fill="#1e293b"/>
+    <!-- Beard -->
+    <path d="M -42 64 Q 0 116 42 64 Q 24 88 0 88 Q -24 88 -42 64 Z" fill="#78350f" opacity="0.85"/>
+    <!-- Front Hat -->
+    <path d="M -84 -6 Q 0 -16 84 -6 Q 74 6 -74 6 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+    <path d="M -54 -8 L -46 -84 Q 0 -94 46 -84 L 54 -8 Z" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+    <rect x="-51" y="-22" width="102" height="14" fill="#0284c7" opacity="0.85"/>
+  </g>
+
+  <rect x="440" y="440" width="344" height="100" rx="7" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.2"/>
+  <text x="452" y="458" fill="#0369a1" font-size="11.5" font-weight="700">ANTI-JITTER HYSTERESIS &amp; SCALES</text>
+  <text x="452" y="476" fill="#1e293b" font-size="10.5">• EMA low-pass filter (α = 0.35) smooths head tremor.</text>
+  <text x="452" y="493" fill="#1e293b" font-size="10.5">• 22% hysteresis deadband stops boundary note flicker.</text>
+  <text x="452" y="510" fill="#1e293b" font-size="10.5">• 7 built-in scales: MAJ, MIN, Pentatonic Maj/Min,</text>
+  <text x="460" y="526" fill="#1e293b" font-size="10.5">Blues, Dorian, Chromatic (cycle with Button B).</text>
+
+  <!-- PANEL 3: 5x5 LED HUD + DRUM ZONES -->
+  <g filter="url(#card)">
+    <rect x="820" y="80" width="256" height="476" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+    <rect x="820" y="80" width="256" height="30" rx="10" fill="#0f766e"/>
+    <rect x="820" y="98" width="256" height="12" fill="#0f766e"/>
+    <text x="834" y="100" fill="#ffffff" font-size="13" font-weight="700">3. HUD &amp; DRUM ZONES</text>
+  </g>
+
+  <!-- 5x5 LED Matrix HUD Diagram -->
+  <text x="948" y="132" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700">HAT 5×5 LED LIVE HUD</text>
+  <rect x="878" y="142" width="140" height="140" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <g fill="#334155">
+    <circle cx="900" cy="164" r="5"/><circle cx="924" cy="164" r="5"/><circle cx="948" cy="164" r="5"/><circle cx="972" cy="164" r="5"/><circle cx="996" cy="164" r="5"/>
+    <circle cx="900" cy="188" r="5"/><circle cx="924" cy="188" r="5"/><circle cx="948" cy="188" r="5"/><circle cx="972" cy="188" r="5"/><circle cx="996" cy="188" r="5"/>
+    <circle cx="900" cy="212" r="5"/><circle cx="924" cy="212" r="5"/><circle cx="948" cy="212" r="5"/><circle cx="972" cy="212" r="5"/><circle cx="996" cy="212" r="5"/>
+    <circle cx="900" cy="236" r="5"/><circle cx="924" cy="236" r="5"/><circle cx="948" cy="236" r="5"/><circle cx="972" cy="236" r="5"/><circle cx="996" cy="236" r="5"/>
+    <circle cx="900" cy="260" r="5"/><circle cx="924" cy="260" r="5"/><circle cx="948" cy="260" r="5"/><circle cx="972" cy="260" r="5"/><circle cx="996" cy="260" r="5"/>
+  </g>
+  <circle cx="972" cy="188" r="6.5" fill="#ef4444"/>
+  <circle cx="900" cy="164" r="5.5" fill="#f97316"/>
+  <text x="866" y="168" text-anchor="end" fill="#5b21b6" font-size="9.5" font-weight="700">C6</text>
+  <text x="866" y="216" text-anchor="end" fill="#5b21b6" font-size="9.5" font-weight="700">C4</text>
+  <text x="866" y="264" text-anchor="end" fill="#5b21b6" font-size="9.5" font-weight="700">C2</text>
+  <text x="948" y="298" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">← Low Note   High Note →</text>
+  <text x="948" y="314" text-anchor="middle" fill="#475569" font-size="9.5">Dim dot = Aim • Bright dot = Playing</text>
+
+  <!-- Drumkit Directional Compass -->
+  <line x1="836" y1="330" x2="1060" y2="330" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="948" y="352" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700">HEADBANG DRUMKIT (Ch 10)</text>
+
+  <g transform="translate(948, 444)">
+    <circle cx="0" cy="0" r="62" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <!-- Center Kick -->
+    <circle cx="0" cy="0" r="22" fill="#dc2626"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">NOD</text>
+    <text x="0" y="9" text-anchor="middle" fill="#fecaca" font-size="8.5">KICK</text>
+
+    <!-- Up Crash -->
+    <rect x="-32" y="-82" width="64" height="24" rx="5" fill="#f59e0b"/>
+    <text x="0" y="-66" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">UP: CRASH</text>
+
+    <!-- Left Snare -->
+    <rect x="-112" y="-12" width="66" height="24" rx="5" fill="#0284c7"/>
+    <text x="-79" y="4" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">L: SNARE</text>
+
+    <!-- Right Hi-Hat -->
+    <rect x="46" y="-12" width="66" height="24" rx="5" fill="#7c3aed"/>
+    <text x="79" y="4" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">R: HI-HAT</text>
+
+    <!-- Bottom Shake/Tom -->
+    <rect x="-46" y="56" width="92" height="24" rx="5" fill="#334155"/>
+    <text x="0" y="72" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">WHIP: TOMS</text>
+  </g>
+</svg>

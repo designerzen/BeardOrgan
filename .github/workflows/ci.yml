@@ -1,0 +1,77 @@
+name: CI — Test, Lint & Validate
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify Firmware, Schematics & Web (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build all standalone & preset Python bundles
+        run: python tools/bundle.py --all
+
+      - name: Run full unit & end-to-end firmware test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate SVGs, JSON presets, Python & JS syntax
+        run: |
+          python - <<'EOF'
+          import glob, json, pathlib, xml.etree.ElementTree as ET
+
+          svgs = sorted(glob.glob("docs/diagrams/*.svg"))
+          assert len(svgs) >= 6, f"Expected >=6 SVG diagrams, found {len(svgs)}"
+          for f in svgs:
+              ET.parse(f)
+              print("SVG OK:", f)
+
+          presets = sorted(glob.glob("firmware/presets/*.json"))
+          assert len(presets) >= 5, f"Expected >=5 presets, found {len(presets)}"
+          for p in presets:
+              data = json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
+              assert data["target"] in ("hat", "receiver"), f"Bad target in {p}"
+              assert isinstance(data["overrides"], dict)
+              print("Preset OK:", p)
+
+          for py in sorted(glob.glob("dist/**/*.py", recursive=True)):
+              compile(pathlib.Path(py).read_text(encoding="utf-8"), py, "exec")
+              print("Bundle Syntax OK:", py)
+          EOF
+          node --check web/app.js
+          node --check tools/build_hex.mjs
+
+      - name: Stage artifacts & verify SHA-256 manifest
+        run: |
+          python tools/build_artifacts.py
+          (cd artifacts && sha256sum -c SHA256SUMS.txt)
+          test -f _site/index.html
+          test -f _site/assets/manifest.json
+          test -f _site/.nojekyll

@@ -1,0 +1,15 @@
+{
+  "name": "hands-free-beanie",
+  "target": "hat",
+  "description": "Zero-wiring knit beanie / cap setup: front-vertical mount, hands-free Legato mode, Minor Pentatonic scale.",
+  "overrides": {
+    "HAT_ID": 0,
+    "MIDI_CHANNEL": 0,
+    "MOUNT_ORIENTATION": "front_vertical",
+    "DEFAULT_MODE": 1,
+    "DEFAULT_SCALE": 3,
+    "DEFAULT_TRIGGER": 3,
+    "DEADZONE_ROLL_DEG": 11,
+    "DEADZONE_PITCH_DEG": 11
+  }
+}

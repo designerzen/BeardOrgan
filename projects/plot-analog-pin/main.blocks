@@ -1,0 +1,55 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <variables>
+    <variable type="" id="tN!NmKXgsA|UU):OBZ~X">reading</variable>
+  </variables>
+  <block type="device_forever" id="!RO8Sgc@V]KnyGP._t3Q" x="20" y="20">
+    <statement name="HANDLER">
+      <block type="variables_set" id="n9m2Xx{{5mquthh(*Fh~">
+        <field name="VAR" id="tN!NmKXgsA|UU):OBZ~X" variabletype="">reading</field>
+        <value name="VALUE">
+          <shadow type="math_number">
+            <field name="NUM">0</field>
+          </shadow>
+          <block type="device_get_analog_pin" id="K)(r6#]i-L$@-KF7Y}X]">
+            <field name="name">AnalogPin.P0</field>
+          </block>
+        </value>
+        <next>
+          <block type="device_plot_bar_graph" id="3C]ss,Z.;xETG8!W*/Do">
+            <value name="value">
+              <block type="variables_get" id=",_M81K[YOm`Ch(Rd]Xy0">
+                <field name="VAR" id="tN!NmKXgsA|UU):OBZ~X" variabletype="">reading</field>
+              </block>
+            </value>
+            <value name="high">
+              <shadow type="math_number" id="eY(k)LR1{IB;108[8=Si">
+                <field name="NUM">1023</field>
+              </shadow>
+            </value>
+            <next>
+              <block type="controls_if" id="Lkv{rssCj8H7z,SOG`!U">
+                <value name="IF0">
+                  <shadow type="logic_boolean">
+                    <field name="BOOL">TRUE</field>
+                  </shadow>
+                  <block type="device_get_button2" id=";0tXmhkQ$]%tRs5~35$V">
+                    <field name="NAME">Button.A</field>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="device_show_number" id="AVIsU7,qTMhd)ylq#*sY">
+                    <value name="number">
+                      <block type="variables_get" id="qwPoT5v/E;fkX(aems3N">
+                        <field name="VAR" id="tN!NmKXgsA|UU):OBZ~X" variabletype="">reading</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>

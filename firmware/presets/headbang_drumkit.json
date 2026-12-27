@@ -1,0 +1,14 @@
+{
+  "name": "headbang-drumkit",
+  "target": "hat",
+  "description": "Directional inertial drumkit on MIDI Channel 10: Nod=Kick, Left=Snare, Right=Hi-Hat, Up=Crash, Shake=Toms.",
+  "overrides": {
+    "HAT_ID": 3,
+    "MIDI_CHANNEL": 9,
+    "MOUNT_ORIENTATION": "crown_up",
+    "DEFAULT_MODE": 5,
+    "DEFAULT_TRIGGER": 2,
+    "NOD_JERK_THRESH": 620,
+    "NOD_DYN_THRESH": 340
+  }
+}

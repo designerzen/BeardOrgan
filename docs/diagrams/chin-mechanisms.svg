@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" width="1120" height="700" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="card" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="700" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1120" height="60" rx="12" fill="#0f766e"/>
+  <rect x="0" y="40" width="1120" height="20" fill="#0f766e"/>
+  <text x="26" y="32" fill="#ffffff" font-size="20" font-weight="700">TRIGGER MECHANISMS — MECHANICAL &amp; SENSOR CONSTRUCTION GUIDE</text>
+  <text x="26" y="50" fill="#ccfbf1" font-size="12">6 Inter-Changeable Ways to Fire Notes: Original Chin Switch, Velostat FSR Pad, Magnetic Reed, Temple Piezo, V2 Breath Mic, Brim Shadow</text>
+
+  <!-- 1. CLASSIC CHIN-STRAP TACTILE SWITCH -->
+  <g filter="url(#card)">
+    <rect x="24" y="78" width="346" height="288" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
+    <rect x="24" y="78" width="346" height="26" rx="10" fill="#e0f2fe"/>
+    <text x="38" y="96" fill="#0369a1" font-size="12" font-weight="700">1. CLASSIC CHIN SWITCH [TRIG: SW]</text>
+
+    <!-- Cross section of chin strap + tactile dome button -->
+    <rect x="48" y="156" width="298" height="20" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+    <text x="197" y="170" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">Soft Felt / Elastic Chin Strap</text>
+    <!-- Tactile switch body -->
+    <rect x="167" y="130" width="60" height="26" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="181" y="118" width="32" height="12" rx="3" fill="#0284c7"/>
+    <text x="197" y="113" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">Chin Pressure ↓</text>
+    <!-- Two leads -->
+    <line x1="167" y1="143" x2="90" y2="143" stroke="#0284c7" stroke-width="2.4"/>
+    <line x1="227" y1="143" x2="304" y2="143" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="72" y="147" fill="#0284c7" font-size="10" font-weight="700">P0</text>
+    <text x="310" y="147" fill="#1e293b" font-size="10" font-weight="700">GND</text>
+
+    <text x="40" y="206" fill="#0f172a" font-size="11" font-weight="700">Build Notes:</text>
+    <text x="40" y="224" fill="#334155" font-size="10.5">• Use a 12 mm soft-actuation tactile button or sewn</text>
+    <text x="48" y="240" fill="#334155" font-size="10.5">conductive fabric snap on the chin strap.</text>
+    <text x="40" y="258" fill="#334155" font-size="10.5">• Internal 13 kΩ pull-up on P0: zero resistors.</text>
+    <text x="40" y="276" fill="#334155" font-size="10.5">• Ideal for crisp staccato organ phrasing &amp; chords.</text>
+    <rect x="40" y="322" width="314" height="28" rx="5" fill="#f0f9ff" stroke="#7dd3fc"/>
+    <text x="197" y="340" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">Parts: 1× Momentary Switch • 60cm 2-wire Silicone</text>
+  </g>
+
+  <!-- 2. DIY VELOSTAT / FSR PRESSURE PAD -->
+  <g filter="url(#card)">
+    <rect x="387" y="78" width="346" height="288" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect x="387" y="78" width="346" height="26" rx="10" fill="#ede9fe"/>
+    <text x="401" y="96" fill="#5b21b6" font-size="12" font-weight="700">2. VELOSTAT CHIN PAD [TRIG: FSR]</text>
+
+    <!-- Exploded sandwich layers -->
+    <rect x="456" y="114" width="208" height="14" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="560" y="124" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="700">Top Soft Felt Cushion</text>
+
+    <rect x="466" y="132" width="188" height="12" rx="2" fill="#f59e0b" stroke="#b45309"/>
+    <text x="560" y="141" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">Copper Foil Electrode A → P0</text>
+
+    <rect x="456" y="148" width="208" height="14" rx="2" fill="#1e293b" stroke="#0f172a"/>
+    <text x="560" y="158" text-anchor="middle" fill="#c4b5fd" font-size="8.5" font-weight="700">3M Velostat Piezoresistive Sheet (4×2 cm)</text>
+
+    <rect x="466" y="166" width="188" height="12" rx="2" fill="#f59e0b" stroke="#b45309"/>
+    <text x="560" y="175" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">Copper Foil Electrode B → GND</text>
+
+    <rect x="456" y="182" width="208" height="14" rx="3" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="560" y="192" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="700">Bottom Chin-Strap Backing</text>
+
+    <text x="403" y="218" fill="#0f172a" font-size="11" font-weight="700">How It Plays:</text>
+    <text x="403" y="236" fill="#334155" font-size="10.5">• Light chin touch = soft note (vel ~45).</text>
+    <text x="403" y="252" fill="#334155" font-size="10.5">• Firm jaw squeeze = vel 127 + live <tspan font-weight="700">Aftertouch</tspan></text>
+    <text x="411" y="268" fill="#334155" font-size="10.5">&amp; <tspan font-weight="700">CC#11 Expression</tspan> (or blooms 7th chords!).</text>
+    <text x="403" y="286" fill="#5b21b6" font-size="10.5" font-weight="600">• Pair with 10 kΩ pull-up from 3V to P0 + 100 nF cap.</text>
+
+    <rect x="403" y="322" width="314" height="28" rx="5" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="560" y="340" text-anchor="middle" fill="#5b21b6" font-size="10" font-weight="700">Parts: Velostat + Copper Tape + 10kΩ + 100nF</text>
+  </g>
+
+  <!-- 3. CONTACTLESS MAGNETIC REED + BEARD MAGNET -->
+  <g filter="url(#card)">
+    <rect x="750" y="78" width="346" height="288" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <rect x="750" y="78" width="346" height="26" rx="10" fill="#fef3c7"/>
+    <text x="764" y="96" fill="#b45309" font-size="12" font-weight="700">3. MAGNETIC BEARD REED [TRIG: SW]</text>
+
+    <!-- Reed switch capsule -->
+    <rect x="820" y="122" width="130" height="26" rx="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+    <line x1="786" y1="135" x2="878" y2="135" stroke="#0284c7" stroke-width="2.2"/>
+    <line x1="892" y1="130" x2="984" y2="135" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="772" y="139" fill="#0284c7" font-size="9.5" font-weight="700">P0</text>
+    <text x="990" y="139" fill="#1e293b" font-size="9.5" font-weight="700">GND</text>
+    <text x="885" y="116" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">Glass Reed Switch (Inside Chin Strap)</text>
+
+    <!-- Magnetic field arcs -->
+    <path d="M 862 156 Q 885 170 908 156" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <path d="M 852 164 Q 885 182 918 164" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+    <!-- Neodymium bead magnet -->
+    <rect x="855" y="176" width="60" height="22" rx="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+    <rect x="885" y="176" width="30" height="22" rx="4" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
+    <text x="870" y="191" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">N</text>
+    <text x="900" y="191" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">S</text>
+    <text x="885" y="212" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="700">Tiny Neodymium Magnet (Beard Bead / Collar)</text>
+
+    <text x="766" y="236" fill="#334155" font-size="10.5">• Completely contactless &amp; silent—no mechanical</text>
+    <text x="774" y="252" fill="#334155" font-size="10.5">fatigue or sweat corrosion on contacts.</text>
+    <text x="766" y="270" fill="#334155" font-size="10.5">• Slide chin/jaw ~10 mm toward reed to snap ON.</text>
+    <text x="766" y="288" fill="#334155" font-size="10.5">• Uses exact same digital SW firmware mode!</text>
+
+    <rect x="766" y="322" width="314" height="28" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="923" y="340" text-anchor="middle" fill="#92400e" font-size="10" font-weight="700">Parts: 1× NO Reed Switch + 6mm N52 Magnet</text>
+  </g>
+
+  <!-- 4. TEMPLE-FLEX PIEZO SENSOR -->
+  <g filter="url(#card)">
+    <rect x="24" y="384" width="346" height="292" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+    <rect x="24" y="384" width="346" height="26" rx="10" fill="#ccfbf1"/>
+    <text x="38" y="402" fill="#0f766e" font-size="12" font-weight="700">4. TEMPLE JAW-CLENCH PIEZO [FSR]</text>
+
+    <!-- Sweatband + Piezo + Zener visual -->
+    <rect x="48" y="432" width="298" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="197" y="425" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">Inside Hat Sweatband (Over Temple Muscle)</text>
+    <circle cx="116" cy="450" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+    <text x="116" y="453" text-anchor="middle" fill="#854d0e" font-size="8.5" font-weight="700">PZ</text>
+    <line x1="130" y1="450" x2="188" y2="450" stroke="#0284c7" stroke-width="2"/>
+    <rect x="188" y="439" width="44" height="22" rx="3" fill="#fef3c7" stroke="#b45309"/>
+    <text x="210" y="454" text-anchor="middle" fill="#78350f" font-size="9" font-weight="700">1 MΩ</text>
+    <line x1="232" y1="450" x2="268" y2="450" stroke="#dc2626" stroke-width="2"/>
+    <rect x="268" y="439" width="66" height="22" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="301" y="454" text-anchor="middle" fill="#991b1b" font-size="8.5" font-weight="700">3.3V Zener</text>
+
+    <text x="40" y="498" fill="#0f172a" font-size="11" font-weight="700">Invisible Triggering (No Chin Strap!):</text>
+    <text x="40" y="516" fill="#334155" font-size="10.5">• Clenching your molars flexes the temporalis</text>
+    <text x="48" y="532" fill="#334155" font-size="10.5">muscle against the hat sweatband—or tap brim.</text>
+    <text x="40" y="550" fill="#334155" font-size="10.5">• Set <tspan font-family="Consolas, monospace" font-weight="700">FSR_ACTIVE_LOW = False</tspan> in config.</text>
+    <text x="40" y="570" fill="#dc2626" font-size="10.5" font-weight="700">⚠ ALWAYS fit the 3.3V Zener diode clamp</text>
+    <text x="48" y="586" fill="#dc2626" font-size="10">across P0–GND so piezo spikes cannot harm GPIO!</text>
+
+    <rect x="40" y="632" width="314" height="28" rx="5" fill="#f0fdfa" stroke="#5eead4"/>
+    <text x="197" y="650" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">Parts: 20mm Piezo + 1MΩ + 1N5226B 3.3V Zener</text>
+  </g>
+
+  <!-- 5. MICRO:BIT V2 BREATH / HUM / CLICK -->
+  <g filter="url(#card)">
+    <rect x="387" y="384" width="346" height="292" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="1.6"/>
+    <rect x="387" y="384" width="346" height="26" rx="10" fill="#ffe4e6"/>
+    <text x="401" y="402" fill="#be123c" font-size="12" font-weight="700">5. V2 BREATH / HUM MIC [TRIG: MIC]</text>
+
+    <!-- Sound wave + V2 Mic icon -->
+    <rect x="424" y="426" width="100" height="44" rx="8" fill="#1e293b" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="474" y="445" text-anchor="middle" fill="#fda4af" font-size="10" font-weight="700">micro:bit V2</text>
+    <text x="474" y="460" text-anchor="middle" fill="#ffffff" font-size="9">MEMS Mic In</text>
+
+    <path d="M 540 434 Q 554 448 540 462" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+    <path d="M 552 426 Q 572 448 552 470" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+    <path d="M 564 418 Q 590 448 564 478" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+    <text x="646" y="444" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="700">Puff / Hum /</text>
+    <text x="646" y="460" text-anchor="middle" fill="#be123c" font-size="10.5" font-weight="700">Tongue Click!</text>
+
+    <text x="403" y="502" fill="#0f172a" font-size="11" font-weight="700">Wind-Controller Feel (Zero Parts!):</text>
+    <text x="403" y="520" fill="#334155" font-size="10.5">• Uses built-in <tspan font-family="Consolas, monospace">microphone.sound_level()</tspan>.</text>
+    <text x="403" y="538" fill="#334155" font-size="10.5">• Puff upward into the front brim or hum quietly—</text>
+    <text x="411" y="554" fill="#334155" font-size="10.5">loudness maps live to <tspan font-weight="700">Velocity + CC#11</tspan>!</text>
+    <text x="403" y="574" fill="#334155" font-size="10.5">• Best with <tspan font-family="Consolas, monospace">"front_vertical"</tspan> mount inside cap.</text>
+    <text x="403" y="592" fill="#64748b" font-size="10">• Automatically skipped on V1 hardware.</text>
+
+    <rect x="403" y="632" width="314" height="28" rx="5" fill="#fff1f2" stroke="#fda4af"/>
+    <text x="560" y="650" text-anchor="middle" fill="#be123c" font-size="10" font-weight="700">Parts: ZERO! Built into BBC micro:bit V2</text>
+  </g>
+
+  <!-- 6. HANDS-FREE INERTIA & BRIM SHADOW -->
+  <g filter="url(#card)">
+    <rect x="750" y="384" width="346" height="292" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+    <rect x="750" y="384" width="346" height="26" rx="10" fill="#e0e7ff"/>
+    <text x="764" y="402" fill="#3730a3" font-size="12" font-weight="700">6. ZERO-WIRE: INR / AUT / OPT</text>
+
+    <rect x="768" y="422" width="310" height="58" rx="6" fill="#eef2ff" stroke="#818cf8"/>
+    <text x="780" y="440" fill="#3730a3" font-size="10.5" font-weight="700">INR (Inertia Nod): <tspan fill="#1e293b" font-weight="400">Aim note by tilting, then</tspan></text>
+    <text x="780" y="456" fill="#1e293b" font-size="10.5">crisp head-nod strikes with dynamic velocity!</text>
+    <text x="780" y="471" fill="#4f46e5" font-size="9.5">Works in ANY hat—even balanced on a cap!</text>
+
+    <rect x="768" y="490" width="310" height="56" rx="6" fill="#f0f9ff" stroke="#7dd3fc"/>
+    <text x="780" y="508" fill="#0369a1" font-size="10.5" font-weight="700">AUT (Deadzone Gate): <tspan fill="#1e293b" font-weight="400">Hold head level = rest;</tspan></text>
+    <text x="780" y="524" fill="#1e293b" font-size="10.5">tilt past ±10° to play continuously (Legato/Arp).</text>
+    <text x="780" y="539" fill="#0369a1" font-size="9.5">Zero learning curve for workshops &amp; kids!</text>
+
+    <rect x="768" y="556" width="310" height="62" rx="6" fill="#fefce8" stroke="#fde047"/>
+    <text x="780" y="574" fill="#854d0e" font-size="10.5" font-weight="700">OPT (Optical Brim Shadow): <tspan fill="#1e293b" font-weight="400">LED matrix reads</tspan></text>
+    <text x="780" y="590" fill="#1e293b" font-size="10.5">ambient light. Wave a hand over front brim or</text>
+    <text x="780" y="606" fill="#1e293b" font-size="10.5">dip hat into shadow to swell notes like a theremin.</text>
+
+    <rect x="766" y="632" width="314" height="28" rx="5" fill="#eef2ff" stroke="#a5b4fc"/>
+    <text x="923" y="650" text-anchor="middle" fill="#3730a3" font-size="10" font-weight="700">Parts: ZERO! Works on BOTH V1 &amp; V2</text>
+  </g>
+</svg>
