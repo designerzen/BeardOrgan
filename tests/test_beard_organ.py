@@ -597,6 +597,27 @@ class TestEndToEnd(unittest.TestCase):
         # Verify dimensioned harness SVG drawing parses cleanly
         ET.parse(str(mfg / "harness" / "harness-drawing.svg"))
 
+    def test_repo_structure_clean_root_and_readmes(self):
+        # Root must contain ONLY standard project metadata files (no stray scripts)
+        allowed_root_files = {".gitignore", "LICENSE", "README.md", "package.json", "package-lock.json"}
+        actual_root_files = {p.name for p in ROOT.iterdir() if p.is_file()}
+        stray = actual_root_files - allowed_root_files
+        self.assertEqual(stray, set(), f"Stray files in repo root: {stray}")
+
+        # Every non-ignored directory in the repository must have a non-empty README.md
+        skip = {".git", "node_modules", "_site", "artifacts", "__pycache__", ".cache"}
+        missing = []
+        for d in sorted(ROOT.rglob("*")):
+            if not d.is_dir():
+                continue
+            rel = d.relative_to(ROOT)
+            if any(part in skip for part in rel.parts):
+                continue
+            readme = d / "README.md"
+            if not readme.exists() or readme.stat().st_size == 0:
+                missing.append(rel.as_posix())
+        self.assertEqual(missing, [], f"Directories missing non-empty README.md: {missing}")
+
 
 if __name__ == "__main__":
     unittest.main()

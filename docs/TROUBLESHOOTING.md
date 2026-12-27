@@ -60,7 +60,7 @@ Measure with a digital multimeter (DC Volts, black probe on Receiver **`GND`**):
 | Issue | Diagnostic Check & Fix |
 |---|---|
 | **Chin Switch (`SW`) won't fire** | Hold `A` on Hat until it shows `SW`. Touch `P0` directly to `GND` with a jumper wire—if that plays, check chin switch wire continuity. |
-| **FSR Pad (`FSR`) stuck ON or insensitive** | Confirm divider wiring: `3V → 10 kΩ → P0 → FSR → GND` uses `FSR_ACTIVE_LOW = True`. Use the legacy `projects/plot-analog-pin` sketch or tweak `FSR_ON_THRESH` (`140` default) and `FSR_OFF_THRESH` (`95` default). |
+| **FSR Pad (`FSR`) stuck ON or insensitive** | Confirm divider wiring: `3V → 10 kΩ → P0 → FSR → GND` uses `FSR_ACTIVE_LOW = True`. Use the legacy `legacy/makecode/plot-analog-pin` sketch or tweak `FSR_ON_THRESH` (`140` default) and `FSR_OFF_THRESH` (`95` default). |
 | **Pitch / Roll feels backwards or rotated** | Match `MOUNT_ORIENTATION` (`"crown_up"`, `"crown_down"`, `"front_vertical"`) to how the board sits in your hat, or set `INVERT_PITCH = True` / `INVERT_ROLL = True`. |
 | **Octave jumps while standing normally** | Put on the hat comfortably and press **A + B** on the Hat to re-calibrate neutral `(0°, 0°)`. |
 | **Mic (`MIC`) triggers constantly from room noise** | Increase `MIC_ON_THRESH` (e.g., `85`) and `MIC_OFF_THRESH` (`60`), or switch to `SW`/`INR` in loud venues. |

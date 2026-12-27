@@ -79,31 +79,25 @@ Turn any hat into a wireless, motion-controlled MIDI musical instrument using **
 
 ## Repository Structure
 
+Every directory contains its own `README.md` documenting its purpose and contents:
+
 ```text
 beard-organ/
-├── .github/workflows/
-│   ├── ci.yml                     # Automated test suite, syntax & SVG/preset validation
-│   ├── artifacts.yml              # Universal .hex compiler, PNG schematics, ZIP & Releases
-│   └── pages.yml                  # Interactive Web App + downloads deployment to GitHub Pages
+├── .github/workflows/             # CI tests, Universal .hex & manufacturing artifacts, Releases, Pages
 ├── firmware/
 │   ├── shared/midi_proto.py       # Shared MIDI builders, scales, chords, GM presets & radio framing
 │   ├── hat/main.py                # Hat transmitter firmware (8 modes, 6 triggers, NeoPixel, V2 audio)
 │   ├── receiver/main.py           # MIDI receiver firmware (DIN/TRS/USB, Watchdog, Panic, multi-hat)
-│   └── presets/*.json             # 5 ready-to-build hat & receiver preset profiles
-├── web/                           # Interactive WebAudio/WebMIDI Hat Simulator, Configurator & BOM site
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-├── dist/                          # Generated standalone & preset MicroPython bundles
-├── tools/
-│   ├── bundle.py                  # Standalone, V1-compact & preset Python bundler
-│   ├── build_hex.mjs              # Universal (V1+V2) & V2 .hex compiler (@microbit/microbit-fs)
-│   ├── build_artifacts.py         # Stages artifacts/, manifest.json, SHA256SUMS, ZIP & _site/
-│   └── usb_midi_bridge.py         # Desktop USB-Serial -> Virtual MIDI bridge for DAWs
-├── tests/
-│   └── test_beard_organ.py        # End-to-end automated test suite (micro:bit hardware mock)
-├── docs/                          # Hardware, Modes, Build, Ensemble, Troubleshooting, Protocol + 6 SVGs
-└── (*.py, projects/)              # Original early Beard Organ MicroPython & MakeCode prototypes
+│   └── presets/*.json             # 6 ready-to-build hat & receiver preset profiles
+├── dist/                          # Generated standalone, preset & V1-compact MicroPython bundles
+├── docs/                          # MIDI Explained, Hardware, Modes, Build, Integrations, Schools + 8 SVGs
+├── integrations/
+│   └── harmoneasy/                # Configured HarmonEasy USB-MIDI profile (beard-organ-harmoneasy.json)
+├── manufacturing/                 # Factory-ready KiCad 8 PCBs, JLCPCB Gerbers/BOM/CPL, STLs, SCAD, QC SOP
+├── web/                           # Interactive WebAudio/WebMIDI/WebSerial Hat Simulator & Configurator
+├── tools/                         # Bundler, Universal .hex compiler, artifact packager, USB-MIDI bridge
+├── tests/                         # End-to-end test suite (firmware, manufacturing & repo hygiene)
+└── legacy/                        # Archived early MicroPython & MakeCode prototypes
 ```
 
 ---
