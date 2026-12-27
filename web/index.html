@@ -15,10 +15,11 @@
         <span class="badge" id="build-badge">v2.0 • micro:bit V1 &amp; V2</span>
       </div>
       <nav class="nav">
-        <a href="#simulator">Simulator</a>
+        <a href="#simulator">Simulator &amp; USB</a>
         <a href="#schematics">Schematics</a>
+        <a href="#schools">Schools &amp; HarmonEasy</a>
         <a href="#downloads">Downloads &amp; Config</a>
-        <a href="#bom">BOM &amp; Guide</a>
+        <a href="#bom">BOM</a>
         <a href="#cheatsheet">Stage Card</a>
       </nav>
     </div>
@@ -69,8 +70,9 @@
           </div>
           <div class="sim-top-controls">
             <button class="btn btn-sm btn-primary" id="btn-audio">Enable Sound</button>
+            <button class="btn btn-sm btn-secondary" id="btn-usb-serial">Connect USB micro:bit (WebSerial)</button>
             <button class="btn btn-sm btn-secondary" id="btn-gyro">Phone Gyro</button>
-            <select id="midi-out-select" class="select-sm" title="Optional WebMIDI Output">
+            <select id="midi-out-select" class="select-sm" title="Optional WebMIDI Output (e.g. HarmonEasy / DAW)">
               <option value="">WebMIDI: Built-in Synth Only</option>
             </select>
           </div>
@@ -188,6 +190,8 @@
 
         <div class="tabs" id="schem-tabs">
           <button class="tab active" data-src="assets/diagrams/system-architecture.svg">System Architecture</button>
+          <button class="tab" data-src="assets/diagrams/midi-explained.svg">MIDI Explained Poster</button>
+          <button class="tab" data-src="assets/diagrams/integrations-and-harmoneasy.svg">HarmonEasy &amp; Integrations</button>
           <button class="tab" data-src="assets/diagrams/hat-schematic.svg">Hat Schematic (#1)</button>
           <button class="tab" data-src="assets/diagrams/receiver-schematic.svg">Receiver MIDI Schematic (#2)</button>
           <button class="tab" data-src="assets/diagrams/hat-ergonomics-axes.svg">Ergonomics &amp; Motion Axes</button>
@@ -197,6 +201,54 @@
 
         <div class="schematic-frame">
           <img id="schem-img" src="assets/diagrams/system-architecture.svg" alt="Beard Organ schematic diagram" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. SCHOOLS, MIDI EXPLAINED & HARMON-EASY -->
+    <section id="schools" class="section no-print">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Schools, MIDI 101 &amp; HarmonEasy USB-MIDI Integration</h2>
+            <p>Zero-solder classroom lesson plans (ages 9–18), visual MIDI byte guide, and pre-configured <strong>HarmonEasy</strong> USB-MIDI hub setup.</p>
+          </div>
+          <a class="btn btn-sm btn-primary" href="assets/integrations/beard-organ-harmoneasy.json" download>Download HarmonEasy Config (.json)</a>
+        </div>
+        <div class="cheat-grid">
+          <div class="cheat-card">
+            <h3>HarmonEasy USB-MIDI Hub (Zero Soldering!)</h3>
+            <ul>
+              <li>Flash Receiver #2 with <code>beard-organ-receiver-harmoneasy-usb-universal.hex</code> (<code>usb_raw</code>) or <code>usb-bridge</code> (<code>usb</code>).</li>
+              <li>Connect Receiver via USB and bridge to virtual MIDI port <code>Beard Organ</code> using <code>tools/usb_midi_bridge.py</code>, Hairless MIDI, or the Chrome <strong>WebSerial</strong> button above.</li>
+              <li>Open <strong>HarmonEasy</strong> (<code>github.com/designerzen/harmoneasy</code>), select <code>Beard Organ</code> as input, and jam with live scale harmonization before routing to any DAW!</li>
+            </ul>
+          </div>
+          <div class="cheat-card">
+            <h3>MIDI in 30 Seconds (For Students &amp; Beginners)</h3>
+            <ul>
+              <li><strong>MIDI is sheet music, NOT audio!</strong> Every note is just 3 bytes: <code>[Status, Note, Velocity]</code>.</li>
+              <li>Example: <code>0x90 0x3C 0x6E</code> = Channel 1 Note On, Middle C (<code>60</code>), Loud (<code>110</code>).</li>
+              <li><strong>Octaves = +12:</strong> Crane neck up to jump from <code>C4 (60)</code> → <code>C5 (72)</code> → <code>C6 (84)</code>.</li>
+              <li><strong>Channel 10 (<code>0x99</code>) = Drums:</strong> <code>36</code> Kick, <code>38</code> Snare, <code>42</code> Hi-Hat, <code>49</code> Crash!</li>
+            </ul>
+          </div>
+          <div class="cheat-card">
+            <h3>3 Ready-to-Teach School Lessons (KS2–KS4 / Gr 4–12)</h3>
+            <ul>
+              <li><strong>Lesson 1 (Zero Solder):</strong> Flash hands-free beanie hex, plug Receiver into Chromebook/HarmonEasy, calibrate (<code>A+B</code>), jam in Pentatonic!</li>
+              <li><strong>Lesson 2 (Maker Electronics):</strong> Build cardboard + foil chin switches (<code>SW</code>) or DIY Velostat pressure pads (<code>FSR</code>) with alligator clips.</li>
+              <li><strong>Lesson 3 (Hat Orchestra):</strong> 4 students share 1 Receiver per pod (<code>HAT_ID 0..3</code> → Ch 1 Lead, Ch 2 Drone, Ch 3 Chords, Ch 10 Drums) with unique pod <code>RADIO_GROUP</code> (<code>101–106</code>)!</li>
+            </ul>
+          </div>
+          <div class="cheat-card">
+            <h3>Integrate With Anything</h3>
+            <ul>
+              <li><strong>DAWs:</strong> Ableton Live, GarageBand, Logic Pro, BandLab for Education, LMMS (free!), Reaper.</li>
+              <li><strong>Creative Coding:</strong> Sonic Pi (Ruby recipe included), Pure Data, Max/MSP, TouchDesigner visuals.</li>
+              <li><strong>Hardware &amp; Stage:</strong> Korg Volca / Roland TRS-A, vintage DIN-5 synths, Eurorack MIDI→CV, DMX lighting, OBS Studio, and inclusive assistive music therapy!</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -282,7 +334,8 @@
                 <span>MIDI Output Mode</span>
                 <select id="cfg-outmode">
                   <option value="din">din — Hardware 31,250 baud Pin 0 (DIN-5 / TRS)</option>
-                  <option value="usb">usb — 115,200 baud USB-Serial Bridge</option>
+                  <option value="usb">usb — 115,200 baud Framed USB (Bridge &amp; WebSerial)</option>
+                  <option value="usb_raw">usb_raw — 115,200 baud Raw USB MIDI (HarmonEasy / Hairless)</option>
                 </select>
               </label>
               <label class="rx-only hidden">

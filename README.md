@@ -45,22 +45,22 @@ Turn any hat into a wireless, motion-controlled MIDI musical instrument using **
 
 ---
 
-## Documentation & Schematics
+## Documentation, School Curriculum & Schematics
 
 | Guide / Schematic | What It Covers |
 |---|---|
+| [MIDI Explained From Scratch](docs/MIDI_EXPLAINED.md) | Visual beginner guide: why MIDI ≠ audio, status/note/velocity bytes, channels, CC#, DIN vs USB-Serial |
+| [Integrations & HarmonEasy USB-MIDI](docs/INTEGRATIONS.md) | Configured **HarmonEasy** USB-MIDI hub (`beard-organ-harmoneasy.json`), Chromebooks/WebSerial, DAWs, Sonic Pi, Eurorack, DMX |
+| [School Teacher Guide](docs/schools/TEACHER_GUIDE.md) | 3 full lesson plans (ages 9–18), classroom radio pod allocation, hygiene/accessibility, rubric |
+| [Student Lab Worksheet](docs/schools/STUDENT_WORKSHEET.md) | Printable accelerometer, MIDI byte decoding puzzles (w/ answer key), DIY trigger & band log |
+| [Classroom Kit Checklist](docs/schools/CLASSROOM_KIT_CHECKLIST.md) | 24-student pod kit sizing, pre-flashing workflow, 30-second classroom troubleshooting |
 | [Hardware & Schematics Guide](docs/HARDWARE.md) | Full BOMs, pinout tables, CA-033 3.3V & 74HC14 buffered MIDI Out, DIN-5/TRS-A, MIDI IN, enclosure |
 | [Trigger Mechanisms & Control Modes](docs/MECHANISMS_AND_MODES.md) | All 6 trigger mechanisms, mechanical builds, all 8 control modes, scales, button cheat-sheet |
 | [Build, Calibration & Setup Guide](docs/BUILD_AND_SETUP.md) | Mounting in top hats/caps/beanies, flashing, calibration, USB-MIDI DAW bridge |
 | [Ensemble & Live Performance Guide](docs/ENSEMBLE_AND_PERFORMANCE.md) | 4-hat band patch sheet, Ableton/VCV/Eurorack recipes, stage RF planning, printable pocket card |
 | [Troubleshooting & Test Points](docs/TROUBLESHOOTING.md) | Fault isolation tree, multimeter voltage test points, radio/trigger/USB diagnostics |
 | [Radio & MIDI Protocol Spec](docs/PROTOCOL.md) | Binary framing, XOR checksum, deduplication, watchdog failsafe, USB-Serial framing |
-| [System Architecture (SVG)](docs/diagrams/system-architecture.svg) | End-to-end 2-micro:bit signal chain & multi-hat topology |
-| [Hat Schematic (SVG)](docs/diagrams/hat-schematic.svg) | Micro:bit #1 power + 4 trigger circuits + optional brim NeoPixel |
-| [Receiver Schematic (SVG)](docs/diagrams/receiver-schematic.svg) | Micro:bit #2 CA-033 direct MIDI, 74HC14 buffer, DIN-5 & TRS-A, Activity LED, Panic |
-| [Hat Ergonomics & Axes (SVG)](docs/diagrams/hat-ergonomics-axes.svg) | Pitch/Roll/Inertia axis map, 5×5 LED HUD, and Headbang Drumkit compass |
-| [Trigger Mechanisms (SVG)](docs/diagrams/chin-mechanisms.svg) | Mechanical cross-sections for Chin Switch, Velostat FSR, Magnetic Reed, Temple Piezo, V2 Mic, Optical |
-| [Enclosure, Harness & MIDI IN (SVG)](docs/diagrams/enclosure-and-wiring-harness.svg) | Stompbox panel cutouts, inside-crown strain-relief harness, optional 6N138 MIDI IN |
+| [All 8 SVG Schematics & Posters](docs/diagrams/) | System Architecture, MIDI Explained, HarmonEasy Integrations, Hat & Receiver Schematics, Ergonomics, 6 Triggers, Enclosure/Harness |
 
 ---
 

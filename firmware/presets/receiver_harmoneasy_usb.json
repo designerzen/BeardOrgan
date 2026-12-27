@@ -1,0 +1,10 @@
+{
+  "name": "receiver-harmoneasy-usb",
+  "target": "receiver",
+  "description": "Receiver configured for HarmonEasy / Hairless USB-Serial MIDI (raw 115,200 baud over USB, zero soldering).",
+  "overrides": {
+    "OUTPUT_MODE": "usb_raw",
+    "MAP_HAT_ID_TO_CHANNEL": false,
+    "WATCHDOG_TIMEOUT_MS": 2500
+  }
+}

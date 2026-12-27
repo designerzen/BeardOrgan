@@ -598,6 +598,73 @@ document.getElementById("btn-gyro").addEventListener("click", async (e) => {
   e.target.textContent = "Gyro Active ✓";
 });
 
+// Live USB micro:bit Receiver via Chrome/Edge WebSerial (supports both "usb" 0xAA-framed and "usb_raw")
+function dispatchExternalMidi(bytes) {
+  const [st, d1 = 0, d2 = 0] = bytes;
+  const hi = st & 0xf0;
+  const ch = st & 0x0f;
+  if (hi === 0x90 && d2 > 0) {
+    sendNoteOn(ch, d1, d2);
+  } else if (hi === 0x80 || (hi === 0x90 && d2 === 0)) {
+    sendNoteOff(ch, d1);
+  } else if (hi === 0xb0) {
+    if (synth.midiOut) synth.midiOut.send(bytes);
+    if (d1 === 74) synth.setCutoffCC(d2);
+    if (d1 === 11) synth.setExpressionCC(d2);
+    if (d1 === 123 || d1 === 120) releaseAll();
+    logMidi(bytes, `USB CC#${d1} Ch${ch + 1} = ${d2}`);
+  } else {
+    if (synth.midiOut) synth.midiOut.send(bytes);
+    logMidi(bytes, `USB MIDI Ch${ch + 1}`);
+  }
+  renderMatrices(2, 2);
+}
+
+document.getElementById("btn-usb-serial").addEventListener("click", async (e) => {
+  synth.enable();
+  if (!("serial" in navigator)) {
+    alert("WebSerial requires Chrome, Edge, or Chromebook (HTTPS or localhost). Use tools/usb_midi_bridge.py for other browsers.");
+    return;
+  }
+  try {
+    const port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    e.target.textContent = "USB micro:bit Live ✓";
+    logMidi([0xaa], "Connected to Receiver micro:bit via WebSerial @ 115,200 baud!");
+    const reader = port.readable.getReader();
+    const buf = [];
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      for (const b of value) buf.push(b);
+      while (buf.length > 0) {
+        if (buf[0] === 0xaa) {
+          // Framed OUTPUT_MODE="usb": [0xAA, len, ...midi]
+          if (buf.length < 2) break;
+          const mlen = buf[1];
+          if (mlen !== 2 && mlen !== 3) { buf.shift(); continue; }
+          if (buf.length < 2 + mlen) break;
+          const msg = buf.slice(2, 2 + mlen);
+          buf.splice(0, 2 + mlen);
+          dispatchExternalMidi(msg);
+        } else if ((buf[0] & 0x80) !== 0) {
+          // Raw OUTPUT_MODE="usb_raw"
+          const hi = buf[0] & 0xf0;
+          const mlen = (hi === 0xc0 || hi === 0xd0) ? 2 : (hi >= 0x80 && hi <= 0xe0 ? 3 : 0);
+          if (mlen === 0) { buf.shift(); continue; }
+          if (buf.length < mlen) break;
+          const msg = buf.splice(0, mlen);
+          dispatchExternalMidi(msg);
+        } else {
+          buf.shift();
+        }
+      }
+    }
+  } catch (err) {
+    if (err.name !== "NotFoundError") console.error(err);
+  }
+});
+
 // WebMIDI Output Discovery
 if (navigator.requestMIDIAccess) {
   navigator.requestMIDIAccess().then((access) => {

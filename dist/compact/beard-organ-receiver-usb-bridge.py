@@ -233,7 +233,7 @@ class MidiReceiver:
   self._ab_handled=False
   self._ext_panic_prev=False
  def init_uart(self):
-  if OUTPUT_MODE=="usb":
+  if OUTPUT_MODE in ("usb","usb_raw"):
    uart.init(baudrate=115200,bits=8,parity=None,stop=1)
   else:
    uart.init(baudrate=31250,bits=8,parity=None,stop=1,tx=pin0)

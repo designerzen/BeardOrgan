@@ -468,6 +468,26 @@ class TestEndToEnd(unittest.TestCase):
         self.assertFalse(self.hat.drone_latched)
         self.assertNotIn((0, drone_n), self.hat.active_notes)
 
+        # Verify Receiver USB modes ("usb" 0xAA-framed & "usb_raw" for HarmonEasy/Hairless)
+        orig_mode = self.rx_mod.OUTPUT_MODE
+        try:
+            self.rx_mod.OUTPUT_MODE = "usb"
+            self.rx.init_uart()
+            self.assertEqual(self.rt.uart.config["baudrate"], 115200)
+            self.rt.uart.tx_log.clear()
+            self.rx.write_midi(bytes([0x90, 60, 100]), 5000)
+            self.assertEqual(self.rt.uart.tx_log[-1], bytes([0xAA, 3, 0x90, 60, 100]))
+
+            self.rx_mod.OUTPUT_MODE = "usb_raw"
+            self.rx.init_uart()
+            self.assertEqual(self.rt.uart.config["baudrate"], 115200)
+            self.rt.uart.tx_log.clear()
+            self.rx.write_midi(bytes([0x90, 60, 100]), 5050)
+            self.assertEqual(self.rt.uart.tx_log[-1], bytes([0x90, 60, 100]))
+        finally:
+            self.rx_mod.OUTPUT_MODE = orig_mode
+            self.rx.init_uart()
+
         # Verify Receiver HAT_CHANNEL_MAP + heartbeat telemetry
         self.rx_mod.HAT_CHANNEL_MAP[0] = 3
         try:

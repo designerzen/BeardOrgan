@@ -48,30 +48,52 @@ def list_devices() -> None:
             print(f"  {name}")
 
 
-def run_bridge(serial_port: str, midi_name: str, virtual: bool, verbose: bool) -> None:
+def expected_len(status: int) -> int:
+    hi = status & 0xF0
+    if hi in (0xC0, 0xD0):
+        return 2
+    if hi in (0x80, 0x90, 0xA0, 0xB0, 0xE0):
+        return 3
+    return 0
+
+
+def run_bridge(serial_port: str, midi_name: str, virtual: bool, verbose: bool, raw_mode: bool) -> None:
     if serial is None or mido is None:
         print("Missing dependencies. Install with: pip install pyserial mido python-rtmidi", file=sys.stderr)
         sys.exit(1)
 
     midi_out = mido.open_output(midi_name, virtual=virtual)
     print(f"Opened MIDI output: {midi_out.name}")
-    print(f"Listening on {serial_port} @ 115200 baud (Ctrl+C to stop)...")
+    proto = "raw MIDI bytes (usb_raw)" if raw_mode else "0xAA-framed (usb)"
+    print(f"Listening on {serial_port} @ 115200 baud [{proto}] (Ctrl+C to stop)...")
 
     with serial.Serial(serial_port, 115200, timeout=0.1) as ser:
         try:
             while True:
                 b = ser.read(1)
-                if not b or b[0] != 0xAA:
+                if not b:
                     continue
-                len_b = ser.read(1)
-                if not len_b:
-                    continue
-                mlen = len_b[0]
-                if mlen not in (2, 3):
-                    continue
-                payload = ser.read(mlen)
-                if len(payload) != mlen:
-                    continue
+                if raw_mode:
+                    status = b[0]
+                    mlen = expected_len(status)
+                    if mlen == 0:
+                        continue
+                    rest = ser.read(mlen - 1)
+                    if len(rest) != mlen - 1:
+                        continue
+                    payload = bytes([status]) + rest
+                else:
+                    if b[0] != 0xAA:
+                        continue
+                    len_b = ser.read(1)
+                    if not len_b:
+                        continue
+                    mlen = len_b[0]
+                    if mlen not in (2, 3):
+                        continue
+                    payload = ser.read(mlen)
+                    if len(payload) != mlen:
+                        continue
                 try:
                     msg = mido.Message.from_bytes(list(payload))
                 except ValueError:
@@ -86,11 +108,12 @@ def run_bridge(serial_port: str, midi_name: str, virtual: bool, verbose: bool) -
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Beard Organ USB-Serial to MIDI bridge")
+    ap = argparse.ArgumentParser(description="Beard Organ USB-Serial to MIDI bridge (for HarmonEasy, DAWs & soft-synths)")
     ap.add_argument("--list", action="store_true", help="List available serial and MIDI ports")
     ap.add_argument("--serial", help="Serial port of Receiver micro:bit (e.g. COM5 or /dev/ttyACM0)")
     ap.add_argument("--midi", default="Beard Organ", help="Target MIDI output port name")
     ap.add_argument("--virtual", action="store_true", help="Create virtual MIDI port (macOS/Linux)")
+    ap.add_argument("--raw", action="store_true", help="Read raw MIDI serial stream (for OUTPUT_MODE='usb_raw')")
     ap.add_argument("-v", "--verbose", action="store_true", help="Print forwarded MIDI messages")
     args = ap.parse_args()
 
@@ -99,7 +122,7 @@ def main() -> None:
         return
     if not args.serial:
         ap.error("--serial is required (or use --list to discover ports)")
-    run_bridge(args.serial, args.midi, args.virtual, args.verbose)
+    run_bridge(args.serial, args.midi, args.virtual, args.verbose, args.raw)
 
 
 if __name__ == "__main__":

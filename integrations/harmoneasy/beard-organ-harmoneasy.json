@@ -1,0 +1,107 @@
+{
+  "name": "Beard Organ (BBC micro:bit Wireless Hat)",
+  "version": "2.0.0",
+  "author": "Beard Organ Project",
+  "targetSoftware": "HarmonEasy (https://github.com/designerzen/harmoneasy)",
+  "description": "Pre-configured USB-MIDI device profile for jamming with one or more Beard Organ hats in HarmonEasy and forwarding harmonized MIDI to any DAW or synthesizer.",
+  "transport": {
+    "preferredInput": "USB-MIDI Virtual Port (via tools/usb_midi_bridge.py or WebSerial/Hairless)",
+    "serialBaudRate": 115200,
+    "serialDataBits": 8,
+    "serialParity": "none",
+    "serialStopBits": 1,
+    "recommendedFirmwarePresets": {
+      "withUsbMidiBridgeOrWebSerial": "beard-organ-receiver-usb-bridge-universal.hex (OUTPUT_MODE='usb')",
+      "withRawSerialOrHairless": "beard-organ-receiver-harmoneasy-usb-universal.hex (OUTPUT_MODE='usb_raw')"
+    },
+    "virtualMidiPortName": "Beard Organ"
+  },
+  "midiChannels": {
+    "1": {
+      "zeroIndexed": 0,
+      "role": "Lead Hat (Hat ID 0)",
+      "defaultInstrument": "Church Organ / Synth Lead (GM Program 19 or 81)",
+      "harmonizer": {
+        "enabled": true,
+        "scaleLock": "C Major",
+        "voicing": "Triad + Octave",
+        "passThroughNotes": true
+      }
+    },
+    "2": {
+      "zeroIndexed": 1,
+      "role": "Drone / Bass Hat (Hat ID 1)",
+      "defaultInstrument": "Analog Synth Bass / Organ Pedal (GM Program 38)",
+      "harmonizer": {
+        "enabled": false,
+        "octaveShift": -1
+      }
+    },
+    "3": {
+      "zeroIndexed": 2,
+      "role": "Chord Pad Hat (Hat ID 2)",
+      "defaultInstrument": "Warm Pad / Electric Piano (GM Program 89)",
+      "harmonizer": {
+        "enabled": true,
+        "voicing": "Open 7th"
+      }
+    },
+    "10": {
+      "zeroIndexed": 9,
+      "role": "Headbang Drumkit Hat (Hat ID 3)",
+      "defaultInstrument": "General MIDI Percussion",
+      "noteMap": {
+        "36": "Kick (Nod Down / Chin Switch)",
+        "38": "Acoustic Snare (Whip Left)",
+        "42": "Closed Hi-Hat (Whip Right)",
+        "46": "Open Hi-Hat (Whip Right + Chin Switch)",
+        "45": "Low Tom (Lateral Shake Left)",
+        "47": "Mid Tom (Lateral Shake Right)",
+        "49": "Crash Cymbal (Snap Up)"
+      }
+    }
+  },
+  "controlChanges": {
+    "1": {
+      "name": "Modulation Wheel",
+      "source": "Hat Pitch (CC mode) or Roll while holding Chin Switch (LEG mode)",
+      "range": [0, 127],
+      "suggestedTarget": "Vibrato Depth / Reverb Wet"
+    },
+    "11": {
+      "name": "Expression",
+      "source": "Velostat FSR Chin Pressure, V2 Breath Mic, Optical Shadow, or Inertia",
+      "range": [0, 127],
+      "suggestedTarget": "Voice Dynamics / Swell Pedal"
+    },
+    "64": {
+      "name": "Sustain Pedal",
+      "source": "Chin Switch in NOD and CC modes",
+      "range": [0, 127],
+      "suggestedTarget": "Damper / Hold"
+    },
+    "74": {
+      "name": "Brightness / Filter Cutoff",
+      "source": "Hat Roll Left-to-Right in CC mode",
+      "range": [0, 127],
+      "suggestedTarget": "Low-Pass Filter Cutoff"
+    },
+    "120": {
+      "name": "All Sound Off",
+      "source": "Receiver Panic Button A / Pin 2 Footswitch"
+    },
+    "123": {
+      "name": "All Notes Off",
+      "source": "Hat A+B Calibrate / Receiver Panic / 2.5s Radio Watchdog"
+    }
+  },
+  "pitchBend": {
+    "center": 8192,
+    "rangeSemitones": 2,
+    "source": "Fine Roll wobble in GATE mode when GATE_ALLOW_SLIDE=False"
+  },
+  "aftertouch": {
+    "type": "Channel Pressure (0xDn)",
+    "source": "Velostat FSR chin pad squeeze / V2 breath intensity"
+  }
+}

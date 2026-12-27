@@ -97,8 +97,12 @@ def stage_artifacts() -> dict:
         zf.write(ARTIFACTS / "manifest.json", arcname="manifest.json")
         zf.write(ARTIFACTS / "SHA256SUMS.txt", arcname="SHA256SUMS.txt")
         zf.write(ROOT / "README.md", arcname="README.md")
-        for doc in sorted(DOCS.glob("*.md")):
-            zf.write(doc, arcname=f"docs/{doc.name}")
+        for doc in sorted(DOCS.rglob("*.md")):
+            zf.write(doc, arcname=f"docs/{doc.relative_to(DOCS).as_posix()}")
+        if (ROOT / "integrations").exists():
+            for cfg in sorted((ROOT / "integrations").rglob("*")):
+                if cfg.is_file():
+                    zf.write(cfg, arcname=cfg.relative_to(ROOT).as_posix())
         zf.write(ROOT / "tools" / "usb_midi_bridge.py", arcname="tools/usb_midi_bridge.py")
 
     print(f"Packaged {zip_path.relative_to(ROOT)} ({zip_path.stat().st_size} bytes, {len(entries)} artifacts)")
@@ -123,8 +127,10 @@ def stage_site(manifest: dict) -> None:
     shutil.copy2(ARTIFACTS / "manifest.json", assets / "manifest.json")
     shutil.copy2(ARTIFACTS / "SHA256SUMS.txt", assets / "SHA256SUMS.txt")
 
-    # Embed raw preset JSONs for the web configurator
+    # Embed raw preset JSONs & HarmonEasy integration profile for the web configurator
     shutil.copytree(ROOT / "firmware" / "presets", assets / "presets", dirs_exist_ok=True)
+    if (ROOT / "integrations" / "harmoneasy").exists():
+        shutil.copytree(ROOT / "integrations" / "harmoneasy", assets / "integrations", dirs_exist_ok=True)
 
     # Ensure GitHub Pages serves dotfiles/raw assets cleanly without Jekyll interference
     (SITE / ".nojekyll").write_text("", encoding="utf-8")

@@ -314,8 +314,9 @@ def diatonic_chord(scale_idx, degree, octave, root_offset=0, add_seventh=False):
 # =====================================================================
 
 # Output mode:
-#   "din" : Standard hardware MIDI (31,250 baud on Pin 0 TX)
-#   "usb" : USB-Serial bridge mode (115,200 baud over USB for tools/usb_midi_bridge.py)
+#   "din"     : Standard hardware MIDI (31,250 baud on Pin 0 TX -> DIN-5 / TRS-A)
+#   "usb"     : Framed USB-Serial bridge (115,200 baud, [0xAA, len, ...midi] for usb_midi_bridge.py & WebSerial)
+#   "usb_raw" : Raw unframed USB-Serial MIDI (115,200 baud for HarmonEasy / Hairless MIDI-Serial)
 OUTPUT_MODE = 'usb'
 
 # Watchdog timeout (ms): if a hat with held notes sends no packets/heartbeats
@@ -358,7 +359,7 @@ class MidiReceiver:
         self._ext_panic_prev = False
 
     def init_uart(self):
-        if OUTPUT_MODE == "usb":
+        if OUTPUT_MODE in ("usb", "usb_raw"):
             uart.init(baudrate=115200, bits=8, parity=None, stop=1)
         else:
             uart.init(baudrate=31250, bits=8, parity=None, stop=1, tx=pin0)
@@ -367,9 +368,10 @@ class MidiReceiver:
         if not is_valid_midi_msg(data):
             return
         if OUTPUT_MODE == "usb":
-            # Framed binary escape for USB bridge: [0xAA, len, ...midi_bytes]
+            # Framed binary escape for USB bridge & WebSerial: [0xAA, len, ...midi_bytes]
             uart.write(bytes((0xAA, len(data))) + data)
         else:
+            # Raw MIDI bytes for hardware DIN-5/TRS ("din") or HarmonEasy/Hairless ("usb_raw")
             uart.write(data)
         pin1.write_digital(1)
         self.led_off_at = now + ACTIVITY_LED_MS

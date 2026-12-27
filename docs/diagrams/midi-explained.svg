@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="card" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="680" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1120" height="62" rx="12" fill="#1e1b4b"/>
+  <rect x="0" y="42" width="1120" height="20" fill="#1e1b4b"/>
+  <text x="26" y="33" fill="#ffffff" font-size="20" font-weight="700">MIDI EXPLAINED — HOW A HAT TALKS TO SYNTHS, HARMON-EASY &amp; DAWS</text>
+  <text x="26" y="51" fill="#c7d2fe" font-size="12">MIDI is Digital Sheet Music (Instructions), NOT Audio  •  3 Bytes Per Note  •  16 Independent Channels  •  0–127 Values</text>
+
+  <!-- TOP BANNER: ANATOMY OF A 3-BYTE NOTE ON MESSAGE -->
+  <g filter="url(#card)">
+    <rect x="24" y="80" width="1072" height="190" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+    <rect x="24" y="80" width="1072" height="28" rx="10" fill="#e0e7ff"/>
+    <text x="40" y="99" fill="#3730a3" font-size="12.5" font-weight="700">1. ANATOMY OF A 3-BYTE MIDI MESSAGE — Example: Play Middle C (C4) Loudly on Channel 1</text>
+
+    <!-- BYTE 1: STATUS -->
+    <rect x="44" y="122" width="318" height="132" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.6"/>
+    <text x="203" y="142" text-anchor="middle" fill="#3730a3" font-size="12" font-weight="700">BYTE 1: STATUS BYTE (Command + Ch)</text>
+    <rect x="64" y="152" width="134" height="32" rx="5" fill="#4f46e5"/>
+    <text x="131" y="173" text-anchor="middle" fill="#ffffff" font-size="13" font-family="Consolas, monospace" font-weight="700">1001 (0x9_)</text>
+    <rect x="206" y="152" width="134" height="32" rx="5" fill="#0284c7"/>
+    <text x="273" y="173" text-anchor="middle" fill="#ffffff" font-size="13" font-family="Consolas, monospace" font-weight="700">0000 (Ch 1)</text>
+    <text x="203" y="206" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Hex: 0x90   •   Decimal: 144</text>
+    <text x="203" y="224" text-anchor="middle" fill="#475569" font-size="10.5">MSB = 1 always marks a new MIDI command</text>
+    <text x="203" y="240" text-anchor="middle" fill="#3730a3" font-size="10.5" font-weight="600">"Start playing a note on Channel 1!"</text>
+
+    <!-- Arrow 1->2 -->
+    <text x="380" y="182" text-anchor="middle" fill="#64748b" font-size="22" font-weight="700">→</text>
+
+    <!-- BYTE 2: NOTE NUMBER -->
+    <rect x="398" y="122" width="318" height="132" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+    <text x="557" y="142" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">BYTE 2: DATA 1 — NOTE NUMBER (0–127)</text>
+    <rect x="424" y="152" width="266" height="32" rx="5" fill="#059669"/>
+    <text x="557" y="173" text-anchor="middle" fill="#ffffff" font-size="13" font-family="Consolas, monospace" font-weight="700">0011 1100  (60 = Middle C)</text>
+    <text x="557" y="206" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Hex: 0x3C   •   Decimal: 60 (C4)</text>
+    <text x="557" y="224" text-anchor="middle" fill="#475569" font-size="10.5">MSB = 0 always means a data value (0..127)</text>
+    <text x="557" y="240" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="600">Head Roll chooses Note • Neck Pitch adds ±12!</text>
+
+    <!-- Arrow 2->3 -->
+    <text x="734" y="182" text-anchor="middle" fill="#64748b" font-size="22" font-weight="700">→</text>
+
+    <!-- BYTE 3: VELOCITY -->
+    <rect x="752" y="122" width="324" height="132" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+    <text x="914" y="142" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700">BYTE 3: DATA 2 — VELOCITY (0–127)</text>
+    <rect x="778" y="152" width="272" height="32" rx="5" fill="#d97706"/>
+    <text x="914" y="173" text-anchor="middle" fill="#ffffff" font-size="13" font-family="Consolas, monospace" font-weight="700">0110 1110  (110 = Loud!)</text>
+    <text x="914" y="206" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Hex: 0x6E   •   Decimal: 110</text>
+    <text x="914" y="224" text-anchor="middle" fill="#475569" font-size="10.5">0 = silent, 64 = medium, 127 = maximum strike</text>
+    <text x="914" y="240" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Driven by Head Nod Inertia or FSR Squeeze!</text>
+  </g>
+
+  <!-- MIDDLE PANEL: PIANO KEYBOARD TO MIDI NOTE NUMBERS (C2..C6) -->
+  <g filter="url(#card)">
+    <rect x="24" y="288" width="1072" height="168" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="24" y="288" width="1072" height="28" rx="10" fill="#e0f2fe"/>
+    <text x="40" y="307" fill="#0369a1" font-size="12.5" font-weight="700">2. PIANO KEYS ↔ MIDI NUMBERS (Beard Organ Range: Octave C2 = 36 up to C6 = 84 • Each Octave = +12 Semitones)</text>
+
+    <!-- 29 White keys (C2 through C6: 4 octaves + C6 = 29 white keys, each 34px wide = 986px) -->
+    <g transform="translate(66, 328)">
+      <!-- Octave highlight bands -->
+      <rect x="0" y="-4" width="238" height="10" fill="#dbeafe"/>
+      <rect x="238" y="-4" width="238" height="10" fill="#e0e7ff"/>
+      <rect x="476" y="-4" width="238" height="10" fill="#dcfce7"/>
+      <rect x="714" y="-4" width="238" height="10" fill="#fef3c7"/>
+      <rect x="952" y="-4" width="34" height="10" fill="#ffe4e6"/>
+
+      <!-- White keys -->
+      <g fill="#ffffff" stroke="#334155" stroke-width="1.2">
+        <!-- Oct 2 -->
+        <rect x="0" y="6" width="34" height="86" fill="#eff6ff"/><rect x="34" y="6" width="34" height="86"/><rect x="68" y="6" width="34" height="86"/><rect x="102" y="6" width="34" height="86"/><rect x="136" y="6" width="34" height="86"/><rect x="170" y="6" width="34" height="86"/><rect x="204" y="6" width="34" height="86"/>
+        <!-- Oct 3 -->
+        <rect x="238" y="6" width="34" height="86" fill="#eef2ff"/><rect x="272" y="6" width="34" height="86"/><rect x="306" y="6" width="34" height="86"/><rect x="340" y="6" width="34" height="86"/><rect x="374" y="6" width="34" height="86"/><rect x="408" y="6" width="34" height="86"/><rect x="442" y="6" width="34" height="86"/>
+        <!-- Oct 4 (Middle C) -->
+        <rect x="476" y="6" width="34" height="86" fill="#bbf7d0"/><rect x="510" y="6" width="34" height="86"/><rect x="544" y="6" width="34" height="86"/><rect x="578" y="6" width="34" height="86"/><rect x="612" y="6" width="34" height="86"/><rect x="646" y="6" width="34" height="86" fill="#fef08a"/><rect x="680" y="6" width="34" height="86"/>
+        <!-- Oct 5 -->
+        <rect x="714" y="6" width="34" height="86" fill="#fef3c7"/><rect x="748" y="6" width="34" height="86"/><rect x="782" y="6" width="34" height="86"/><rect x="816" y="6" width="34" height="86"/><rect x="850" y="6" width="34" height="86"/><rect x="884" y="6" width="34" height="86"/><rect x="918" y="6" width="34" height="86"/>
+        <!-- C6 -->
+        <rect x="952" y="6" width="34" height="86" fill="#fecdd3"/>
+      </g>
+
+      <!-- Black keys -->
+      <g fill="#0f172a">
+        <!-- Oct 2 -->
+        <rect x="23" y="6" width="20" height="52" rx="2"/><rect x="57" y="6" width="20" height="52" rx="2"/><rect x="125" y="6" width="20" height="52" rx="2"/><rect x="159" y="6" width="20" height="52" rx="2"/><rect x="193" y="6" width="20" height="52" rx="2"/>
+        <!-- Oct 3 -->
+        <rect x="261" y="6" width="20" height="52" rx="2"/><rect x="295" y="6" width="20" height="52" rx="2"/><rect x="363" y="6" width="20" height="52" rx="2"/><rect x="397" y="6" width="20" height="52" rx="2"/><rect x="431" y="6" width="20" height="52" rx="2"/>
+        <!-- Oct 4 -->
+        <rect x="499" y="6" width="20" height="52" rx="2"/><rect x="533" y="6" width="20" height="52" rx="2"/><rect x="601" y="6" width="20" height="52" rx="2"/><rect x="635" y="6" width="20" height="52" rx="2"/><rect x="669" y="6" width="20" height="52" rx="2"/>
+        <!-- Oct 5 -->
+        <rect x="737" y="6" width="20" height="52" rx="2"/><rect x="771" y="6" width="20" height="52" rx="2"/><rect x="839" y="6" width="20" height="52" rx="2"/><rect x="873" y="6" width="20" height="52" rx="2"/><rect x="907" y="6" width="20" height="52" rx="2"/>
+      </g>
+
+      <!-- Labels on key anchor notes -->
+      <g font-size="9.5" font-weight="700" text-anchor="middle">
+        <text x="17" y="76" fill="#1d4ed8">C2</text><text x="17" y="88" fill="#1e293b">36</text>
+        <text x="255" y="76" fill="#4338ca">C3</text><text x="255" y="88" fill="#1e293b">48</text>
+        <text x="493" y="76" fill="#15803d">C4</text><text x="493" y="88" fill="#15803d">60</text>
+        <text x="527" y="86" fill="#475569">62</text>
+        <text x="561" y="86" fill="#475569">64</text>
+        <text x="595" y="86" fill="#475569">65</text>
+        <text x="629" y="86" fill="#475569">67</text>
+        <text x="663" y="76" fill="#a16207">A4</text><text x="663" y="88" fill="#a16207">69</text>
+        <text x="697" y="86" fill="#475569">71</text>
+        <text x="731" y="76" fill="#b45309">C5</text><text x="731" y="88" fill="#1e293b">72</text>
+        <text x="969" y="76" fill="#be123c">C6</text><text x="969" y="88" fill="#be123c">84</text>
+      </g>
+
+      <text x="493" y="114" text-anchor="middle" fill="#15803d" font-size="10.5" font-weight="700">▲ Neutral Head (Middle C = 60)   •   A4 = 69 (440 Hz Concert Pitch)</text>
+      <text x="115" y="114" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="700">◄ Tuck Chin Down (-32°)</text>
+      <text x="880" y="114" text-anchor="middle" fill="#be123c" font-size="10" font-weight="700">Crane Neck Up (+32°) ►</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM LEFT: MESSAGE FAMILIES & CC NUMBERS -->
+  <g filter="url(#card)">
+    <rect x="24" y="474" width="540" height="184" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <rect x="24" y="474" width="540" height="26" rx="10" fill="#ccfbf1"/>
+    <text x="38" y="492" fill="#0f766e" font-size="12" font-weight="700">3. MIDI COMMANDS &amp; CONTROL CHANGES (CC#) SENT BY BEARD ORGAN</text>
+
+    <g font-size="10.5" fill="#1e293b">
+      <text x="38" y="518"><tspan font-family="Consolas, monospace" font-weight="700" fill="#4f46e5">0x9n / 0x8n</tspan>  Note On / Note Off (3 bytes) — melodies, chords, arps, drums</text>
+      <text x="38" y="538"><tspan font-family="Consolas, monospace" font-weight="700" fill="#0f766e">0xBn CC#1 </tspan>  Modulation Wheel — Neck Pitch (CC mode) or Roll Hold (LEG)</text>
+      <text x="38" y="558"><tspan font-family="Consolas, monospace" font-weight="700" fill="#0f766e">0xBn CC#11</tspan>  Expression — Velostat FSR squeeze / V2 Breath / Inertia</text>
+      <text x="38" y="578"><tspan font-family="Consolas, monospace" font-weight="700" fill="#0f766e">0xBn CC#64</tspan>  Sustain Pedal — Chin Switch in NOD &amp; CC modes (0 / 127)</text>
+      <text x="38" y="598"><tspan font-family="Consolas, monospace" font-weight="700" fill="#0f766e">0xBn CC#74</tspan>  Filter Cutoff — Head Roll Left-to-Right in CC mode</text>
+      <text x="38" y="618"><tspan font-family="Consolas, monospace" font-weight="700" fill="#b45309">0xCn / 0xDn</tspan>  Program Change (patch) &amp; Channel Aftertouch (FSR pressure)</text>
+      <text x="38" y="638"><tspan font-family="Consolas, monospace" font-weight="700" fill="#dc2626">0xBn CC#123</tspan> All Notes Off (Panic) — Auto-sent by 2.5s Watchdog on dropout!</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM RIGHT: CHANNELS & TRANSPORT -->
+  <g filter="url(#card)">
+    <rect x="580" y="474" width="516" height="184" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <rect x="580" y="474" width="516" height="26" rx="10" fill="#fef3c7"/>
+    <text x="594" y="492" fill="#b45309" font-size="12" font-weight="700">4. CHANNELS (1–16) &amp; HOW MICRO:BIT SENDS USB MIDI</text>
+
+    <text x="594" y="518" fill="#0f172a" font-size="11" font-weight="700">16 Virtual Lanes on One Cable (Multi-Hat Band):</text>
+    <text x="594" y="536" fill="#334155" font-size="10.5">• <tspan font-weight="700">Ch 1 (0x90):</tspan> Lead Hat  •  <tspan font-weight="700">Ch 2 (0x91):</tspan> Bass/Drone  •  <tspan font-weight="700">Ch 3 (0x92):</tspan> Chords</text>
+    <text x="594" y="554" fill="#334155" font-size="10.5">• <tspan font-weight="700" fill="#dc2626">Ch 10 (0x99):</tspan> General MIDI Drums (36=Kick, 38=Snare, 42=HH, 49=Crash)</text>
+
+    <rect x="594" y="568" width="486" height="76" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="606" y="586" fill="#92400e" font-size="11" font-weight="700">Why USB-Serial → HarmonEasy / Bridge for micro:bit?</text>
+    <text x="606" y="604" fill="#334155" font-size="10">The micro:bit's USB chip exposes Serial (COM/ttyACM), not native USB-MIDI.</text>
+    <text x="606" y="620" fill="#334155" font-size="10">Receiver sends 115,200 baud MIDI over USB → <tspan font-weight="700" fill="#b45309">HarmonEasy</tspan>, <tspan font-family="Consolas, monospace">usb_midi_bridge.py</tspan>,</text>
+    <text x="606" y="635" fill="#334155" font-size="10">or Chrome <tspan font-weight="700" fill="#0369a1">WebSerial</tspan> turns it into instant sound &amp; DAW MIDI with zero soldering!</text>
+  </g>
+</svg>
