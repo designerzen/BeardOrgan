@@ -1,16 +1,22 @@
-# Interactive Web App & Hat Simulator (`web/`)
+# Beard Organ demo
 
-Zero-build static HTML5/CSS3/ES-module web application deployed automatically to **GitHub Pages** by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml).
+Open **Play** and drag the hat. Move sideways to choose a note and vertically to change octave. The arrow keys move the hat, Space holds a note and Enter plays a short note.
 
-## Features
-- **Live Browser Hat Simulator:** Drag tilt pad, Arrow keys, or smartphone gyroscope (`DeviceOrientationEvent`) with built-in polyphonic **WebAudio** synth + Ch 10 drumkit + real **WebMIDI** output.
-- **Zero-Install USB micro:bit (WebSerial):** Connect a real Receiver micro:bit over USB in Chrome/Edge/Chromebook to play live Hat radio notes right in the browser!
-- **Schematics Explorer:** Interactive tabbed viewer for all 9 SVG schematics, posters, and factory harness drawings.
-- **Browser Firmware Configurator & Artifact Hub:** Loads CI-built Universal `.hex` & `.py` manifests and generates custom `.py` downloads on the fly.
-- **Interactive 4-Tier BOM Calculator & Printable Stage Pocket Cheat-Sheet.**
+Choose Organ, Piano, Lead or Pad. The display shows a sample waveform at rest and the browser's audio signal during playback. The volume slider affects the browser synth only.
 
-## Local Preview
+- **Connect device** opens USB receiver and MIDI output options.
+- **MIDI monitor** shows the simulated boards, tilt angles, chin pressure and MIDI messages.
+- **Build** includes wiring diagrams and a parts calculator.
+- **Guides** links to playing instructions, the stage card, MIDI and classroom resources.
+- **Downloads** includes firmware, custom settings and manufacturing files.
+
+## Local preview
+
+From the repository root, run
+
 ```bash
 python tools/build_artifacts.py
 python -m http.server 8000 --directory _site
 ```
+
+Open [localhost:8000](http://localhost:8000/). The [Pages workflow](../.github/workflows/pages.yml) builds the firmware and publishes the site on pushes to master or main.

@@ -65,7 +65,13 @@ class BeardSynth {
       this.master = this.ctx.createGain();
       this.master.gain.value = 0.28;
       this.filter.connect(this.master);
-      this.master.connect(this.ctx.destination);
+      this.output = this.ctx.createGain();
+      this.master.connect(this.output);
+      this.output.gain.value = Number(volume.value) / 100;
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 1024;
+      this.output.connect(this.analyser);
+      this.analyser.connect(this.ctx.destination);
     }
     if (this.ctx.state === "suspended") this.ctx.resume();
   }
@@ -83,13 +89,14 @@ class BeardSynth {
   }
 
   noteOn(chan, note, vel) {
+    if (this.voices.has(`${chan}:${note}`)) this.noteOff(chan, note);
     if (this.midiOut) this.midiOut.send([0x90 | (chan & 0xf), note, vel]);
     if (!this.ctx) return;
     if (chan === 9) {
       this.playDrum(note, vel);
       return;
     }
-    this.noteOff(chan, note);
+
     const now = this.ctx.currentTime;
     const freq = midiToFreq(note);
     const gain = this.ctx.createGain();
@@ -98,7 +105,11 @@ class BeardSynth {
     const oscs = [];
     if (this.patch === "organ") {
       // Hammond-like drawbar harmonics: 1x, 2x, 3x
-      [[1, 0.55], [2, 0.3], [3, 0.15]].forEach(([mult, amp]) => {
+      [
+        [1, 0.55],
+        [2, 0.3],
+        [3, 0.15],
+      ].forEach(([mult, amp]) => {
         const o = this.ctx.createOscillator();
         const g = this.ctx.createGain();
         o.type = "sine";
@@ -138,7 +149,9 @@ class BeardSynth {
     v.gain.gain.cancelScheduledValues(now);
     v.gain.gain.setTargetAtTime(0.0001, now, 0.035);
     v.oscs.forEach((o) => {
-      try { o.stop(now + 0.16); } catch (_) {}
+      try {
+        o.stop(now + 0.16);
+      } catch (_) {}
     });
     this.voices.delete(key);
   }
@@ -258,6 +271,7 @@ function logMidi(bytes, label) {
 function sendNoteOn(ch, note, vel) {
   synth.noteOn(ch, note, vel);
   state.activeNotes.add(`${ch}:${note}`);
+  if (!scopeFrame) drawScope();
   state.lastRxDot = {
     x: Math.floor(((note % 12) * 5) / 12),
     y: clamp(4 - (Math.floor(note / 12) - 2), 0, 3),
@@ -273,6 +287,7 @@ function sendNoteOff(ch, note) {
 }
 
 function releaseAll() {
+  clearTimeout(strikeTimer);
   for (const key of Array.from(state.activeNotes)) {
     const [ch, n] = key.split(":").map(Number);
     sendNoteOff(ch, n);
@@ -310,6 +325,7 @@ function renderMatrices(stepIdx, octIdx) {
   const hx = clamp(Math.floor((stepIdx * 4) / nSteps), 0, 4);
   const hy = clamp(4 - octIdx, 0, 4);
   const playing = state.activeNotes.size > 0;
+  elPad.classList.toggle("playing", playing);
   hatLeds[hy * 5 + hx].className = playing ? "led bright" : "led dim";
   if (playing) hatLeds[0].className = "led med";
 
@@ -323,12 +339,33 @@ function renderMatrices(stepIdx, octIdx) {
 
 function updateEngine(justTriggered = false) {
   const { octIdx, stepIdx, octave, note } = getCurrentAim();
-  const active = state.chinDown || state.fsr >= 24;
+  const active = dragging || state.chinDown || state.fsr >= 24;
   const vel = state.fsr >= 24 ? clamp(42 + Math.floor((state.fsr * 85) / 127), 42, 127) : 104;
   const outside = Math.abs(state.roll) >= 10 || Math.abs(state.pitch) >= 10;
 
   elAngle.textContent = `Roll: ${Math.round(state.roll)}° | Pitch: ${Math.round(state.pitch)}°`;
-  elNote.textContent = `Aim: ${noteName(note)} (${note}) • Oct ${octave}`;
+  elNote.textContent = state.mode === 5 ? drumName() : noteName(note);
+  elPad.style.setProperty("--col", (100 * stepIdx) / SCALES[state.scaleIdx].steps.length + "%");
+  elPad.style.setProperty("--row", 20 * (4 - octIdx) + "%");
+  const labels = document.getElementById("notes");
+  const scale = SCALES[state.scaleIdx];
+  if (labels.dataset.scale !== scale.name) {
+    labels.dataset.scale = scale.name;
+    elPad.style.setProperty("--step", 100 / scale.steps.length + "%");
+    labels.replaceChildren(
+      ...scale.steps.map((step) => {
+        const span = document.createElement("span");
+        span.textContent = NOTE_NAMES[step % 12];
+        return span;
+      }),
+    );
+  }
+  for (const [row, index] of [
+    [labels, stepIdx],
+    [document.getElementById("octaves"), 4 - octIdx],
+  ]) {
+    Array.from(row.children).forEach((span, i) => span.classList.toggle("current", i === index));
+  }
 
   if (state.mode === 0) {
     // GATE
@@ -348,7 +385,7 @@ function updateEngine(justTriggered = false) {
     }
   } else if (state.mode === 1) {
     // LEGATO
-    if (outside) {
+    if (outside || state.chinDown) {
       if (state.activeNotes.size === 0 || note !== state.lastNote) {
         const prev = state.lastNote;
         sendNoteOn(0, note, 98);
@@ -406,8 +443,10 @@ function updateEngine(justTriggered = false) {
     }
   }
 
+  if (justTriggered && [2, 5, 6].includes(state.mode)) triggerNodStrike();
+
   // ARP timer management
-  if (state.mode === 4 && (active || outside)) {
+  if (state.mode === 4 && active) {
     if (!state.arpTimer) startArp();
   } else if (state.arpTimer) {
     clearTimeout(state.arpTimer);
@@ -420,7 +459,7 @@ function updateEngine(justTriggered = false) {
 
 function startArp() {
   const tick = () => {
-    const active = state.chinDown || state.fsr >= 24 || Math.abs(state.roll) >= 10;
+    const active = dragging || state.chinDown || state.fsr >= 24;
     if (state.mode !== 4 || !active) {
       state.arpTimer = null;
       releaseAll();
@@ -440,6 +479,13 @@ function startArp() {
   tick();
 }
 
+function drumName() {
+  if (state.roll <= -18) return "Snare";
+  if (state.roll >= 18) return "Hat";
+  return state.pitch >= 16 ? "Crash" : "Kick";
+}
+
+let strikeTimer;
 function triggerNodStrike() {
   synth.enable();
   const { octIdx, stepIdx, note } = getCurrentAim();
@@ -450,11 +496,14 @@ function triggerNodStrike() {
     else if (state.roll >= 18) drum = state.chinDown ? 46 : 42;
     else if (state.pitch >= 16) drum = 49;
     sendNoteOn(9, drum, 118);
-    setTimeout(() => sendNoteOff(9, drum), 100);
+    setTimeout(() => {
+      sendNoteOff(9, drum);
+      renderMatrices(stepIdx, octIdx);
+    }, 100);
   } else {
     releaseAll();
     sendNoteOn(0, note, 116);
-    setTimeout(() => {
+    strikeTimer = setTimeout(() => {
       sendNoteOff(0, note);
       renderMatrices(stepIdx, octIdx);
     }, 360);
@@ -463,30 +512,39 @@ function triggerNodStrike() {
 }
 
 // Tilt Pad Pointer Handling
-function setPadFromPointer(e) {
+function setPadFromPointer(e, start = false) {
   const rect = elPad.getBoundingClientRect();
   const nx = clamp((e.clientX - rect.left) / rect.width, 0, 1);
   const ny = clamp((e.clientY - rect.top) / rect.height, 0, 1);
   state.roll = (nx - 0.5) * 80;
   state.pitch = (0.5 - ny) * 64;
-  elCursor.style.left = `${nx * 100}%`;
-  elCursor.style.top = `${ny * 100}%`;
-  updateEngine(false);
+  syncCursor();
+  updateEngine(start);
 }
 
 let dragging = false;
 elPad.addEventListener("pointerdown", (e) => {
+  if (dragging || e.button !== 0) return;
   synth.enable();
   dragging = true;
   elPad.setPointerCapture(e.pointerId);
-  setPadFromPointer(e);
+  elPad.focus({ preventScroll: true });
+  setPadFromPointer(e, true);
 });
-elPad.addEventListener("pointermove", (e) => { if (dragging) setPadFromPointer(e); });
-elPad.addEventListener("pointerup", () => { dragging = false; });
+elPad.addEventListener("pointermove", (e) => {
+  if (dragging && elPad.hasPointerCapture(e.pointerId)) setPadFromPointer(e);
+});
+elPad.addEventListener("lostpointercapture", () => {
+  if (!dragging) return;
+  dragging = false;
+  updateEngine(false);
+});
 
 // Keyboard Controls (Arrows + Space + Enter)
 window.addEventListener("keydown", (e) => {
-  if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+  if (play.hidden || dialog.open || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.target.closest("input,select,textarea,a,button:not(#btn-chin)")) return;
+  if (e.code.startsWith("Arrow") || e.code === "Space") e.preventDefault();
   if (e.code === "Space" && !e.repeat) {
     e.preventDefault();
     synth.enable();
@@ -516,7 +574,7 @@ window.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("keyup", (e) => {
-  if (e.code === "Space") {
+  if (e.code === "Space" && state.chinDown) {
     state.chinDown = false;
     elBtnChin.classList.remove("active");
     updateEngine(false);
@@ -524,14 +582,57 @@ window.addEventListener("keyup", (e) => {
 });
 
 function syncCursor() {
-  elCursor.style.left = `${((state.roll + 40) / 80) * 100}%`;
-  elCursor.style.top = `${((32 - state.pitch) / 64) * 100}%`;
+  elCursor.style.left = clamp(50 + state.roll * 1.25, 8, 92) + "%";
+  elCursor.style.top = clamp(50 - (state.pitch * 100) / 64, 12, 86) + "%";
+  elCursor.style.setProperty("--angle", state.roll * 0.6 + "deg");
 }
 
-// Button bindings
-document.getElementById("btn-audio").addEventListener("click", (e) => {
-  synth.enable();
-  e.target.textContent = "Sound Enabled ✓";
+// Display a preview when idle, then follow the actual synth output while playing.
+const scope = document.getElementById("scope").getContext("2d");
+const samples = new Float32Array(1024);
+let scopeFrame = 0;
+function previewWave(x) {
+  const phase = (x * Math.PI) / 50;
+  switch (synth.patch) {
+    case "saw":
+      return ((x % 100) - 50) * 0.6;
+    case "epiano":
+      return Math.asin(Math.sin(phase)) * 18;
+    case "pad":
+      return Math.sin(phase / 2) * 21;
+    default:
+      return Math.sin(phase) * 23;
+  }
+}
+function drawScope() {
+  const live = synth.analyser && state.activeNotes.size;
+  if (live) synth.analyser.getFloatTimeDomainData(samples);
+  scope.clearRect(0, 0, 400, 96);
+  scope.strokeStyle = "#ffd08a";
+  scope.lineWidth = 4;
+  scope.beginPath();
+  for (let x = 0; x < 400; x++) {
+    const y = live ? samples[2 * x] * 280 : previewWave(x);
+    scope.lineTo(x, 48 - clamp(y, -45, 45));
+  }
+  scope.stroke();
+  scopeFrame = live ? requestAnimationFrame(drawScope) : 0;
+}
+
+const volume = document.getElementById("volume");
+const sound = document.getElementById("btn-audio");
+let lastVolume = Number(volume.value);
+function setVolume() {
+  const level = Number(volume.value);
+  if (level) lastVolume = level;
+  if (synth.output) synth.output.gain.setTargetAtTime(level / 100, synth.ctx.currentTime, 0.01);
+  sound.setAttribute("aria-pressed", String(level > 0));
+  sound.title = level ? "Mute" : "Unmute";
+}
+volume.addEventListener("input", setVolume);
+sound.addEventListener("click", () => {
+  volume.value = Number(volume.value) ? 0 : lastVolume;
+  setVolume();
 });
 
 elBtnChin.addEventListener("pointerdown", () => {
@@ -548,14 +649,17 @@ const releaseChin = () => {
 };
 elBtnChin.addEventListener("pointerup", releaseChin);
 elBtnChin.addEventListener("pointerleave", releaseChin);
+elBtnChin.addEventListener("pointercancel", releaseChin);
 
 document.getElementById("btn-nod").addEventListener("click", triggerNodStrike);
 document.getElementById("btn-panic").addEventListener("click", () => {
-  releaseAll();
+  stopPlaying();
   synth.panic();
   logMidi([0xb0, 123, 0], "GLOBAL PANIC (All Notes Off)");
 });
-document.getElementById("btn-clear-log").addEventListener("click", () => { elLog.textContent = ""; });
+document.getElementById("btn-clear-log").addEventListener("click", () => {
+  elLog.textContent = "";
+});
 
 elFsr.addEventListener("input", () => {
   synth.enable();
@@ -566,8 +670,25 @@ elFsr.addEventListener("input", () => {
 });
 
 document.getElementById("sim-mode").addEventListener("change", (e) => {
-  releaseAll();
+  stopPlaying();
   state.mode = Number(e.target.value);
+  document.getElementById("sim-synth").disabled = state.mode === 5;
+  document.getElementById("sim-scale").disabled = state.mode === 5;
+  play.classList.toggle("drums", state.mode === 5);
+  document.getElementById("hold-label").textContent = [
+    "Hold note",
+    "Hold note",
+    "Strike",
+    "Hold chord",
+    "Repeat",
+    "Hit drum",
+    "Test filter",
+    "Toggle bass",
+  ][state.mode];
+  document.getElementById("instruction").textContent = [2, 5].includes(state.mode)
+    ? "Tap the pad to play"
+    : "Drag the hat to play";
+  document.getElementById("hint").textContent = hints[state.mode];
   updateEngine(false);
 });
 document.getElementById("sim-scale").addEventListener("change", (e) => {
@@ -577,29 +698,50 @@ document.getElementById("sim-scale").addEventListener("change", (e) => {
 });
 document.getElementById("sim-synth").addEventListener("change", (e) => {
   synth.patch = e.target.value;
+  if (!scopeFrame) drawScope();
 });
 
-// Phone Gyroscope Support
+let tiltEnabled = false;
 document.getElementById("btn-gyro").addEventListener("click", async (e) => {
+  const button = e.currentTarget;
+  if (tiltEnabled) {
+    tiltEnabled = false;
+    stopPlaying();
+    button.lastChild.textContent = "Phone tilt";
+    return;
+  }
+  if (typeof DeviceOrientationEvent === "undefined") {
+    button.lastChild.textContent = "Tilt unavailable";
+    return;
+  }
   synth.enable();
-  if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+  if (
+    typeof DeviceOrientationEvent !== "undefined" &&
+    typeof DeviceOrientationEvent.requestPermission === "function"
+  ) {
     try {
       const res = await DeviceOrientationEvent.requestPermission();
-      if (res !== "granted") return;
-    } catch (_) { return; }
+      if (res !== "granted") throw new Error("Motion access denied");
+    } catch (_) {
+      button.lastChild.textContent = "Tilt blocked";
+      return;
+    }
   }
-  window.addEventListener("deviceorientation", (ev) => {
+  tiltEnabled = true;
+  window.ondeviceorientation = (ev) => {
+    if (play.hidden || !tiltEnabled) return;
     if (ev.gamma == null || ev.beta == null) return;
     state.roll = clamp(ev.gamma, -40, 40);
     state.pitch = clamp(ev.beta - 35, -32, 32);
     syncCursor();
     updateEngine(false);
-  });
-  e.target.textContent = "Gyro Active ✓";
+  };
+  button.lastChild.textContent = "Disable tilt";
 });
 
 // Live USB micro:bit Receiver via Chrome/Edge WebSerial (supports both "usb" 0xAA-framed and "usb_raw")
 function dispatchExternalMidi(bytes) {
+  if (play.hidden) return;
   const [st, d1 = 0, d2 = 0] = bytes;
   const hi = st & 0xf0;
   const ch = st & 0x0f;
@@ -623,7 +765,9 @@ function dispatchExternalMidi(bytes) {
 document.getElementById("btn-usb-serial").addEventListener("click", async (e) => {
   synth.enable();
   if (!("serial" in navigator)) {
-    alert("WebSerial requires Chrome, Edge, or Chromebook (HTTPS or localhost). Use tools/usb_midi_bridge.py for other browsers.");
+    alert(
+      "WebSerial requires Chrome, Edge, or Chromebook (HTTPS or localhost). Use tools/usb_midi_bridge.py for other browsers.",
+    );
     return;
   }
   try {
@@ -642,7 +786,10 @@ document.getElementById("btn-usb-serial").addEventListener("click", async (e) =>
           // Framed OUTPUT_MODE="usb": [0xAA, len, ...midi]
           if (buf.length < 2) break;
           const mlen = buf[1];
-          if (mlen !== 2 && mlen !== 3) { buf.shift(); continue; }
+          if (mlen !== 2 && mlen !== 3) {
+            buf.shift();
+            continue;
+          }
           if (buf.length < 2 + mlen) break;
           const msg = buf.slice(2, 2 + mlen);
           buf.splice(0, 2 + mlen);
@@ -650,8 +797,11 @@ document.getElementById("btn-usb-serial").addEventListener("click", async (e) =>
         } else if ((buf[0] & 0x80) !== 0) {
           // Raw OUTPUT_MODE="usb_raw"
           const hi = buf[0] & 0xf0;
-          const mlen = (hi === 0xc0 || hi === 0xd0) ? 2 : (hi >= 0x80 && hi <= 0xe0 ? 3 : 0);
-          if (mlen === 0) { buf.shift(); continue; }
+          const mlen = hi === 0xc0 || hi === 0xd0 ? 2 : hi >= 0x80 && hi <= 0xe0 ? 3 : 0;
+          if (mlen === 0) {
+            buf.shift();
+            continue;
+          }
           if (buf.length < mlen) break;
           const msg = buf.splice(0, mlen);
           dispatchExternalMidi(msg);
@@ -666,25 +816,37 @@ document.getElementById("btn-usb-serial").addEventListener("click", async (e) =>
 });
 
 // WebMIDI Output Discovery
-if (navigator.requestMIDIAccess) {
-  navigator.requestMIDIAccess().then((access) => {
-    const sel = document.getElementById("midi-out-select");
-    const populate = () => {
-      sel.innerHTML = '<option value="">WebMIDI: Built-in Synth Only</option>';
-      access.outputs.forEach((out) => {
-        const opt = document.createElement("option");
-        opt.value = out.id;
-        opt.textContent = `MIDI Out: ${out.name}`;
-        sel.appendChild(opt);
-      });
-    };
-    populate();
-    access.onstatechange = populate;
-    sel.addEventListener("change", () => {
-      synth.midiOut = sel.value ? access.outputs.get(sel.value) : null;
+document.getElementById("find-midi").addEventListener("click", ({ target }) => {
+  if (!navigator.requestMIDIAccess) {
+    target.textContent = "Web MIDI unavailable";
+    return;
+  }
+  navigator
+    .requestMIDIAccess()
+    .then((access) => {
+      const sel = document.getElementById("midi-out-select");
+      const populate = () => {
+        target.textContent = access.outputs.size ? "MIDI outputs" : "No MIDI outputs found";
+        sel.innerHTML = '<option value="">WebMIDI: Built-in Synth Only</option>';
+        access.outputs.forEach((out) => {
+          const opt = document.createElement("option");
+          opt.value = out.id;
+          opt.textContent = `MIDI Out: ${out.name}`;
+          sel.appendChild(opt);
+        });
+        sel.value = synth.midiOut?.id || "";
+      };
+      populate();
+      access.onstatechange = populate;
+      sel.onchange = () => {
+        stopPlaying();
+        synth.midiOut = sel.value ? access.outputs.get(sel.value) : null;
+      };
+    })
+    .catch(() => {
+      target.textContent = "Retry MIDI access";
     });
-  }).catch(() => {});
-}
+});
 
 // --- Schematics Tab Viewer ---
 const schemImg = document.getElementById("schem-img");
@@ -696,6 +858,7 @@ document.getElementById("schem-tabs").addEventListener("click", (e) => {
   btn.classList.add("active");
   schemImg.src = btn.dataset.src;
   schemOpen.href = btn.dataset.src;
+  schemImg.alt = `${btn.textContent} diagram`;
 });
 
 // --- Artifact Manifest Loader ---
@@ -710,7 +873,8 @@ async function loadManifest() {
 
     list.innerHTML = "";
     const priority = data.artifacts.filter(
-      (a) => a.category === "firmware-hex" || (a.category === "firmware-python" && !a.path.includes("v1-compact"))
+      (a) =>
+        a.category === "firmware-hex" || (a.category === "firmware-python" && !a.path.includes("v1-compact")),
     );
     priority.forEach((item) => {
       const row = document.createElement("div");
@@ -751,7 +915,8 @@ cfgTarget.addEventListener("change", () => {
 function patchPy(src, overrides) {
   let out = src;
   for (const [k, v] of Object.entries(overrides)) {
-    const lit = typeof v === "boolean" ? (v ? "True" : "False") : typeof v === "string" ? JSON.stringify(v) : String(v);
+    const lit =
+      typeof v === "boolean" ? (v ? "True" : "False") : typeof v === "string" ? JSON.stringify(v) : String(v);
     out = out.replace(new RegExp(`^(${k}\\s*=\\s*)([^#\\n]+)(.*)$`, "m"), `$1${lit}$3`);
   }
   return out;
@@ -815,9 +980,19 @@ const BOMS = {
   stage: [
     [2, "BBC micro:bit (V1 or V2)", "Hat Transmitter + Stage Receiver", 36],
     [1, "2×AAA Battery Pack + Edge Breakout", "Power + clean interconnections", 6],
-    [1, "Velostat Sheet (4×4cm) + Copper Tape (or FSR 402)", "Expressive chin pressure pad (Velocity + Aftertouch)", 6],
+    [
+      1,
+      "Velostat Sheet (4×4cm) + Copper Tape (or FSR 402)",
+      "Expressive chin pressure pad (Velocity + Aftertouch)",
+      6,
+    ],
     [1, "10 kΩ Resistor + 100 nF Ceramic Capacitor", "FSR voltage divider + smoothing", 1],
-    [1, "74HC14 DIP-14 IC + 100 nF Decoupling Cap", "Stage-grade 24 mA MIDI OUT buffer (V1 & vintage synths)", 1],
+    [
+      1,
+      "74HC14 DIP-14 IC + 100 nF Decoupling Cap",
+      "Stage-grade 24 mA MIDI OUT buffer (V1 & vintage synths)",
+      1,
+    ],
     [1, "DIN-5 + 3.5mm TRS-A + 33 Ω + 10 Ω", "Dual hardware MIDI outputs", 3],
     [1, "Green 5mm LED + 220 Ω + Stomp Footswitch", "P1 TX Activity LED + P2 Panic Stomp", 5],
     [1, "ABS / 3D-Printed Stompbox Enclosure (110×65×35mm)", "Road-ready Receiver housing", 8],
@@ -834,10 +1009,12 @@ function renderBom(tier) {
   const rows = BOMS[tier];
   const body = document.getElementById("bom-body");
   let total = 0;
-  body.innerHTML = rows.map(([qty, name, purpose, cost]) => {
-    total += cost;
-    return `<tr><td><strong>${qty}</strong></td><td>${name}</td><td>${purpose}</td><td>$${cost}</td></tr>`;
-  }).join("");
+  body.innerHTML = rows
+    .map(([qty, name, purpose, cost]) => {
+      total += cost;
+      return `<tr><td><strong>${qty}</strong></td><td>${name}</td><td>${purpose}</td><td>$${cost}</td></tr>`;
+    })
+    .join("");
   document.getElementById("bom-cost").textContent = `$${total}`;
 }
 
@@ -849,7 +1026,62 @@ document.getElementById("bom-tabs").addEventListener("click", (e) => {
   renderBom(btn.dataset.tier);
 });
 
-// Init
+// Keep existing bookmarks and browser history working across views.
+const play = document.getElementById("simulator");
+const dialog = document.querySelector("dialog");
+const hints = [
+  document.getElementById("hint").textContent,
+  "Move away from the centre to play. Return to the centre to stop.",
+  "Each tap plays one short note.",
+  "Drag to play chords instead of single notes.",
+  "Drag up to speed up the pattern or down to slow it down.",
+  "Left for snare, right for hi-hat, top for crash and centre for kick.",
+  "Move right for a brighter sound. Tap to hear it.",
+  "Drag to play over a bass note. Tap again to stop.",
+];
+
+function stopPlaying() {
+  dragging = state.chinDown = false;
+  elBtnChin.classList.remove("active");
+  clearTimeout(state.arpTimer);
+  state.arpTimer = null;
+  releaseAll();
+  state.roll = state.pitch = state.fsr = 0;
+  elFsr.value = elFsrVal.textContent = "0";
+  syncCursor();
+  updateEngine(false);
+}
+
+function showView() {
+  const sections = [...document.querySelectorAll("main > section")];
+  const view = sections.find((section) => "#" + section.id === location.hash) || play;
+  if (view !== play && !play.hidden) stopPlaying();
+  dialog.close();
+  for (const section of sections) section.hidden = section !== view;
+  const group = { bom: "schematics", cheatsheet: "schools" }[view.id] || view.id;
+  for (const link of document.querySelectorAll("nav a")) {
+    if (link.hash === "#" + group) {
+      link.setAttribute("aria-current", "page");
+      document.title = "Beard Organ · " + link.textContent;
+    } else link.removeAttribute("aria-current");
+  }
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", showView);
+window.addEventListener("blur", () => {
+  if (dragging || state.chinDown || state.arpTimer || state.droneLatched || state.mode === 1) stopPlaying();
+});
+document.getElementById("connect").onclick = () => dialog.showModal();
+document.getElementById("monitor-toggle").onclick = (e) => {
+  const panel = document.getElementById("monitor");
+  panel.hidden = !panel.hidden;
+  e.currentTarget.setAttribute("aria-expanded", String(!panel.hidden));
+  if (!panel.hidden) panel.scrollIntoView({ block: "nearest" });
+};
+
+drawScope();
+showView();
 renderBom("starter");
 updateEngine(false);
 loadManifest();

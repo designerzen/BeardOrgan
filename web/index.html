@@ -1,470 +1,626 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beard Organ — Wireless Musical Hat MIDI Instrument</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <header class="topbar no-print">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>BEARD ORGAN</span>
-        <span class="badge" id="build-badge">v2.0 • micro:bit V1 &amp; V2</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Beard Organ · Play</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#simulator"
+          ><svg viewBox="0 0 110 90" aria-hidden="true">
+            <g
+              transform="rotate(-12 55 45)"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linejoin="round"
+              fill="#202323"
+            >
+              <path d="M24 19Q55 9 86 19L81 61Q95 61 102 56C108 76 75 80 55 80S2 76 8 56Q15 61 29 61Z" />
+              <ellipse cx="55" cy="19" rx="31" ry="8" />
+              <path fill="#ff7043" d="M28 47Q55 55 82 47L81 61Q55 71 29 61Z" stroke-width="2" />
+              <path d="M36 32L37 42" stroke-linecap="round" />
+            </g></svg
+          >Beard Organ</a
+        >
+        <nav aria-label="Main">
+          <a href="#simulator">Play</a><a href="#schematics">Build</a><a href="#schools">Guides</a
+          ><a href="#downloads">Downloads</a>
+        </nav>
+        <a class="source" href="https://github.com/designerzen/BeardOrgan"
+          >GitHub
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 18 18 6M6 6h12v12" /></svg
+        ></a>
       </div>
-      <nav class="nav">
-        <a href="#simulator">Simulator &amp; USB</a>
-        <a href="#schematics">Schematics</a>
-        <a href="#schools">Schools &amp; HarmonEasy</a>
-        <a href="#downloads">Downloads &amp; Config</a>
-        <a href="#bom">BOM</a>
-        <a href="#cheatsheet">Stage Card</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- HERO -->
-    <section class="hero no-print">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">OPEN-HARDWARE WIRELESS MIDI INSTRUMENT</p>
-          <h1>Turn Any Hat Into an Expressive Musical Instrument.</h1>
-          <p class="lead">
-            Two <strong>BBC micro:bit</strong> boards—one tucked inside your hat sensing head pitch, roll, and inertia,
-            linked over sub-2 ms 2.4 GHz radio to a MIDI base station driving 5-pin DIN synths, Eurorack TRS-A, or any DAW.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#simulator">Play Browser Simulator</a>
-            <a class="btn btn-secondary" href="#downloads">Download .hex Firmware</a>
-            <a class="btn btn-ghost" href="#schematics">View Schematics</a>
-          </div>
-          <div class="stats-row">
-            <div class="stat"><strong>8</strong><span>Control Modes</span></div>
-            <div class="stat"><strong>6</strong><span>Trigger Mechanisms</span></div>
-            <div class="stat"><strong>7</strong><span>Musical Scales</span></div>
-            <div class="stat"><strong>16</strong><span>Multi-Hat Band</span></div>
-          </div>
-        </div>
-        <div class="hero-card">
-          <div class="mini-axes">
-            <div class="axis-pill"><span class="k">PITCH (Neck Up/Down)</span><span class="v">Octave C2 – C6</span></div>
-            <div class="axis-pill"><span class="k">ROLL (Tilt Left/Right)</span><span class="v">Scale Note (Hysteresis)</span></div>
-            <div class="axis-pill"><span class="k">INERTIA (Nod / Whip)</span><span class="v">Velocity • Strike • Drums</span></div>
-            <div class="axis-pill"><span class="k">TRIGGERS (Pin 0 / Built-in)</span><span class="v">Chin SW • FSR • Piezo • Mic • Optical</span></div>
-            <div class="axis-pill"><span class="k">SAFETY</span><span class="v">XOR Checksum • 2× Note Off • 2.5s Watchdog</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1. INTERACTIVE SIMULATOR -->
-    <section id="simulator" class="section no-print">
-      <div class="container">
-        <div class="section-head">
+    </header>
+    <main class="wrap">
+      <section id="simulator">
+        <div class="heading">
           <div>
-            <h2>Interactive Hat Instrument Simulator</h2>
-            <p>Drag the tilt pad (or use Arrow keys / Phone Gyroscope), hold <strong>Spacebar</strong> for the Chin Switch, or press <strong>Enter</strong> to Nod-Strike. Built-in WebAudio synth + real WebMIDI output!</p>
+            <h1><span id="instruction">Drag the hat to play</span><span>.</span></h1>
+            <p id="hint">Sideways for notes. Up or down for octaves.</p>
           </div>
-          <div class="sim-top-controls">
-            <button class="btn btn-sm btn-primary" id="btn-audio">Enable Sound</button>
-            <button class="btn btn-sm btn-secondary" id="btn-usb-serial">Connect USB micro:bit (WebSerial)</button>
-            <button class="btn btn-sm btn-secondary" id="btn-gyro">Phone Gyro</button>
-            <select id="midi-out-select" class="select-sm" title="Optional WebMIDI Output (e.g. HarmonEasy / DAW)">
-              <option value="">WebMIDI: Built-in Synth Only</option>
-            </select>
+          <button id="connect" title="Connect device">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 3v5m6-5v5M5 8h14M7 8v4a5 5 0 0 0 10 0V8m-5 9v4" /></svg
+            >Connect device
+          </button>
+        </div>
+        <div class="console">
+          <div class="performance">
+            <div
+              id="tilt-pad"
+              tabindex="0"
+              role="application"
+              aria-label="Hat motion pad"
+              aria-describedby="hint keys"
+            >
+              <div class="sun"></div>
+              <div class="grid"></div>
+              <div id="octaves"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span></div>
+              <div id="notes"></div>
+              <div id="hat-cursor">
+                <span class="melody" aria-hidden="true">♪</span
+                ><span class="melody" aria-hidden="true">♫</span>
+                <svg viewBox="0 0 110 90" aria-hidden="true">
+                  <g
+                    transform="rotate(-12 55 45)"
+                    stroke="currentColor"
+                    stroke-width="4"
+                    stroke-linejoin="round"
+                    fill="#202323"
+                  >
+                    <path
+                      d="M24 19Q55 9 86 19L81 61Q95 61 102 56C108 76 75 80 55 80S2 76 8 56Q15 61 29 61Z"
+                    />
+                    <ellipse cx="55" cy="19" rx="31" ry="8" />
+                    <path fill="#ff7043" d="M28 47Q55 55 82 47L81 61Q55 71 29 61Z" stroke-width="2" />
+                    <path d="M36 32L37 42" stroke-linecap="round" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="buttons">
+              <button id="btn-chin">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 11v2m4-7v12m4-15v18m4-14v10m4-7v4" /></svg
+                ><span id="hold-label">Hold note</span> <kbd>Space</kbd>
+              </button>
+              <button id="btn-nod">Tap <kbd>Enter</kbd></button
+              ><button id="btn-panic">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 6h12v12H6Z" /></svg
+                >Stop
+              </button>
+            </div>
+          </div>
+          <div class="settings">
+            <div class="lcd">
+              <strong id="note-readout" aria-label="Note"></strong>
+              <canvas id="scope" width="400" height="96" aria-hidden="true"></canvas>
+            </div>
+            <fieldset id="sim-synth">
+              <legend>Instrument</legend>
+              <label
+                ><input type="radio" name="patch" value="organ" checked /><span
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 18V9h4v9m3 0V4h4v14m3 0V9h4v9M2 21h20" /></svg
+                  >Organ</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="patch" value="epiano" /><span
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M2 5h20v14H2zM9 5v14m6-14v14M8 5v8h2V5m4 0v8h2V5" /></svg
+                  >Piano</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="patch" value="saw" /><span
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M2 18 8 6v12l7-12v12l7-12" /></svg
+                  >Lead</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="patch" value="pad" /><span
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M2 9q5-6 10 0t10 0M2 15q5-6 10 0t10 0" /></svg
+                  >Pad</span
+                ></label
+              >
+            </fieldset>
+            <div class="control-selects">
+              <label>
+                <span>Play mode</span>
+                <select id="sim-mode">
+                  <option value="0">Single notes</option>
+                  <option value="1">Sustain</option>
+                  <option value="2">Short notes</option>
+                  <option value="3">Chords</option>
+                  <option value="4">Arpeggio</option>
+                  <option value="5">Drums</option>
+                  <option value="6">Filter</option>
+                  <option value="7">Drone</option>
+                </select> </label
+              ><label>
+                <span>Scale</span>
+                <select id="sim-scale">
+                  <option value="0">Major</option>
+                  <option value="1">Natural Minor</option>
+                  <option value="2">Major Pentatonic</option>
+                  <option value="3">Minor Pentatonic</option>
+                  <option value="4">Blues</option>
+                  <option value="5">Dorian</option>
+                  <option value="6">Chromatic</option>
+                </select>
+              </label>
+            </div>
+            <div class="volume">
+              <button id="btn-audio" aria-label="Sound" aria-pressed="true" title="Mute">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14" /></svg
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6" />
+                </svg>
+              </button>
+              <input type="range" id="volume" aria-label="Volume" min="0" max="100" value="75" />
+            </div>
           </div>
         </div>
-
-        <div class="sim-grid">
-          <!-- Tilt Pad -->
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Head Motion Pad (Roll X × Pitch Y)</h3>
-              <span class="mono" id="angle-readout">Roll: 0° | Pitch: 0°</span>
-            </div>
-            <div class="tilt-pad" id="tilt-pad" tabindex="0" aria-label="Head tilt control pad">
-              <div class="deadzone-ring"></div>
-              <div class="axis-label top">CRANE UP → C6</div>
-              <div class="axis-label bottom">TUCK CHIN → C2</div>
-              <div class="axis-label left">LEFT (Low Note)</div>
-              <div class="axis-label right">RIGHT (High Note)</div>
-              <div class="hat-cursor" id="hat-cursor">🎩</div>
-            </div>
-            <div class="trigger-bar">
-              <button class="btn btn-trigger" id="btn-chin">Hold Chin Switch (Space)</button>
-              <button class="btn btn-nod" id="btn-nod">Nod Strike! (Enter)</button>
-              <button class="btn btn-danger" id="btn-panic">Panic</button>
-            </div>
-            <div class="slider-row">
-              <label for="fsr-slider">FSR Chin Pressure / Aftertouch: <strong id="fsr-val">0</strong></label>
+        <div class="below">
+          <span id="keys"><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> Move hat</span>
+          <button id="btn-gyro">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 2h10v20H7zM11 18h2" /></svg
+            >Phone tilt
+          </button>
+          <button id="monitor-toggle" aria-controls="monitor" aria-expanded="false">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M2 12h5l3-8 4 16 3-8h5" /></svg
+            >MIDI monitor
+          </button>
+        </div>
+        <div id="monitor" hidden>
+          <div class="diagnostics">
+            <span id="angle-readout"></span>
+            <div>
+              <label class="pressure" for="fsr-slider">Chin pressure <output id="fsr-val">0</output></label>
               <input type="range" id="fsr-slider" min="0" max="127" value="0" />
             </div>
           </div>
-
-          <!-- Controls & Dual micro:bit LED HUDs -->
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Instrument Controls &amp; Live micro:bit HUDs</h3>
-              <span class="mono" id="note-readout">Aim: C4 (60)</span>
+          <div class="hud-pair">
+            <div class="ubit-box">
+              <div class="ubit-title">Hat</div>
+              <div class="led-matrix" id="hat-matrix"></div>
+              <div class="ubit-sub">Note and octave</div>
             </div>
-
-            <div class="control-selects">
-              <label>
-                <span>Control Mode (Hat Btn A)</span>
-                <select id="sim-mode">
-                  <option value="0">GAT — Classic Organ Gate</option>
-                  <option value="1">LEG — Hands-Free Legato</option>
-                  <option value="2">NOD — Inertia Strike</option>
-                  <option value="3">CHD — Diatonic Chords</option>
-                  <option value="4">ARP — Motion Arpeggiator</option>
-                  <option value="5">DRM — Headbang Drumkit (Ch 10)</option>
-                  <option value="6">CC — 3D Filter/Mod Controller</option>
-                  <option value="7">DRN — Organ Pedal Drone + Lead</option>
-                </select>
-              </label>
-              <label>
-                <span>Scale (Hat Btn B)</span>
-                <select id="sim-scale">
-                  <option value="0">MAJ — Major</option>
-                  <option value="1">MIN — Natural Minor</option>
-                  <option value="2">PMA — Major Pentatonic</option>
-                  <option value="3">PMI — Minor Pentatonic</option>
-                  <option value="4">BLU — Blues</option>
-                  <option value="5">DOR — Dorian</option>
-                  <option value="6">CHR — Chromatic</option>
-                </select>
-              </label>
-              <label>
-                <span>Synth Patch</span>
-                <select id="sim-synth">
-                  <option value="organ">Church Organ (Drawbars)</option>
-                  <option value="saw">Analog Saw Lead (Filter CC74)</option>
-                  <option value="epiano">Electric Piano</option>
-                  <option value="pad">Warm Synth Pad</option>
-                </select>
-              </label>
+            <div class="radio-bridge">
+              <div class="radio-wave" id="radio-pulse">2.4 GHz</div>
+              <div class="mono tiny">Group 202 · Channel 7</div>
             </div>
-
-            <div class="hud-pair">
-              <div class="ubit-box">
-                <div class="ubit-title">HAT micro:bit #1 (TX)</div>
-                <div class="led-matrix" id="hat-matrix"></div>
-                <div class="ubit-sub">X=Scale Note • Y=Octave</div>
-              </div>
-              <div class="radio-bridge">
-                <div class="radio-wave" id="radio-pulse">2.4 GHz</div>
-                <div class="mono tiny">Grp 202 • Ch 7</div>
-              </div>
-              <div class="ubit-box">
-                <div class="ubit-title">RECEIVER micro:bit #2 (RX)</div>
-                <div class="led-matrix" id="rx-matrix"></div>
-                <div class="ubit-sub">Top=Note • Row 4=RSSI</div>
-              </div>
+            <div class="ubit-box">
+              <div class="ubit-title">Receiver</div>
+              <div class="led-matrix" id="rx-matrix"></div>
+              <div class="ubit-sub">Note and signal</div>
             </div>
+          </div>
 
-            <div class="midi-log-wrap">
-              <div class="midi-log-head">
-                <span>Live MIDI Out Stream (31,250 baud)</span>
-                <button class="btn-link" id="btn-clear-log">Clear</button>
-              </div>
-              <pre class="midi-log" id="midi-log">Enable Sound and drag the tilt pad or hold Spacebar to play...</pre>
+          <div class="midi-log-wrap">
+            <div class="midi-log-head">
+              <span>MIDI messages</span>
+              <button class="btn-link" id="btn-clear-log">Clear</button>
             </div>
+            <pre class="midi-log" id="midi-log">Play a note to see MIDI messages.</pre>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 2. SCHEMATICS & DIAGRAMS -->
-    <section id="schematics" class="section alt no-print">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Schematics, Wiring &amp; Ergonomic Diagrams</h2>
-            <p>Publication-grade vector schematics for both micro:bits, all 6 trigger mechanisms, CA-033 3.3V &amp; buffered MIDI Out, and enclosure cutouts.</p>
-          </div>
-          <a class="btn btn-sm btn-secondary" id="schem-open" href="assets/diagrams/system-architecture.svg" target="_blank" rel="noopener">Open Full-Size SVG ↗</a>
+        <dialog aria-labelledby="device-title">
+          <button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>
+          <h2 id="device-title">Connect device</h2>
+          <p>Use a USB data cable and a receiver with <a href="#downloads">USB firmware</a>.</p>
+          <button id="btn-usb-serial">Connect USB micro:bit</button>
+          <hr />
+          <button id="find-midi">Find MIDI outputs</button>
+          <select id="midi-out-select" aria-label="MIDI output">
+            <option value="">Built-in synth only</option>
+          </select>
+        </dialog>
+      </section>
+      <section id="schematics" hidden>
+        <h1>Build a musical hat</h1>
+        <p>One micro:bit senses your head movements. A second sends the notes to your computer or synth.</p>
+        <div class="links">
+          <a href="#bom">1. Choose parts</a
+          ><a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/BUILD_AND_SETUP.md"
+            >2. Assembly guide ↗</a
+          ><a href="#downloads">3. Get firmware</a>
+        </div>
+        <div class="strip">
+          <h2>Wiring &amp; diagrams</h2>
+          <a
+            class="btn btn-sm btn-secondary"
+            id="schem-open"
+            href="assets/diagrams/hat-schematic.svg"
+            target="_blank"
+            rel="noopener"
+            >Open full size ↗</a
+          >
         </div>
 
         <div class="tabs" id="schem-tabs">
-          <button class="tab active" data-src="assets/diagrams/system-architecture.svg">System Architecture</button>
-          <button class="tab" data-src="assets/diagrams/midi-explained.svg">MIDI Explained Poster</button>
-          <button class="tab" data-src="assets/diagrams/integrations-and-harmoneasy.svg">HarmonEasy &amp; Integrations</button>
-          <button class="tab" data-src="assets/diagrams/hat-schematic.svg">Hat Schematic (#1)</button>
-          <button class="tab" data-src="assets/diagrams/receiver-schematic.svg">Receiver MIDI Schematic (#2)</button>
-          <button class="tab" data-src="assets/diagrams/hat-ergonomics-axes.svg">Ergonomics &amp; Motion Axes</button>
-          <button class="tab" data-src="assets/diagrams/chin-mechanisms.svg">6 Trigger Mechanisms</button>
-          <button class="tab" data-src="assets/diagrams/enclosure-and-wiring-harness.svg">Enclosure, Harness &amp; MIDI IN</button>
-          <button class="tab" data-src="assets/diagrams/harness-drawing.svg">Factory Harness Blueprint</button>
+          <button class="tab active" data-src="assets/diagrams/hat-schematic.svg">Hat wiring</button>
+          <button class="tab" data-src="assets/diagrams/receiver-schematic.svg">Receiver wiring</button>
+          <button class="tab" data-src="assets/diagrams/chin-mechanisms.svg">Triggers</button>
+          <button class="tab" data-src="assets/diagrams/hat-ergonomics-axes.svg">Mounting</button>
+          <button class="tab" data-src="assets/diagrams/enclosure-and-wiring-harness.svg">Enclosure</button>
+          <button class="tab" data-src="assets/diagrams/system-architecture.svg">System overview</button>
+          <button class="tab" data-src="assets/diagrams/harness-drawing.svg">Factory harness</button>
         </div>
 
         <div class="schematic-frame">
-          <img id="schem-img" src="assets/diagrams/system-architecture.svg" alt="Beard Organ schematic diagram" />
+          <img id="schem-img" src="assets/diagrams/hat-schematic.svg" alt="Hat wiring diagram" />
         </div>
-      </div>
-    </section>
-
-    <!-- 2B. SCHOOLS, MIDI EXPLAINED & HARMON-EASY -->
-    <section id="schools" class="section no-print">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Schools, MIDI 101 &amp; HarmonEasy USB-MIDI Integration</h2>
-            <p>Zero-solder classroom lesson plans (ages 9–18), visual MIDI byte guide, and pre-configured <strong>HarmonEasy</strong> USB-MIDI hub setup.</p>
-          </div>
-          <a class="btn btn-sm btn-primary" href="assets/integrations/beard-organ-harmoneasy.json" download>Download HarmonEasy Config (.json)</a>
-        </div>
-        <div class="cheat-grid">
-          <div class="cheat-card">
-            <h3>HarmonEasy USB-MIDI Hub (Zero Soldering!)</h3>
-            <ul>
-              <li>Flash Receiver #2 with <code>beard-organ-receiver-harmoneasy-usb-universal.hex</code> (<code>usb_raw</code>) or <code>usb-bridge</code> (<code>usb</code>).</li>
-              <li>Connect Receiver via USB and bridge to virtual MIDI port <code>Beard Organ</code> using <code>tools/usb_midi_bridge.py</code>, Hairless MIDI, or the Chrome <strong>WebSerial</strong> button above.</li>
-              <li>Open <strong>HarmonEasy</strong> (<code>github.com/designerzen/harmoneasy</code>), select <code>Beard Organ</code> as input, and jam with live scale harmonization before routing to any DAW!</li>
-            </ul>
-          </div>
-          <div class="cheat-card">
-            <h3>MIDI in 30 Seconds (For Students &amp; Beginners)</h3>
-            <ul>
-              <li><strong>MIDI is sheet music, NOT audio!</strong> Every note is just 3 bytes: <code>[Status, Note, Velocity]</code>.</li>
-              <li>Example: <code>0x90 0x3C 0x6E</code> = Channel 1 Note On, Middle C (<code>60</code>), Loud (<code>110</code>).</li>
-              <li><strong>Octaves = +12:</strong> Crane neck up to jump from <code>C4 (60)</code> → <code>C5 (72)</code> → <code>C6 (84)</code>.</li>
-              <li><strong>Channel 10 (<code>0x99</code>) = Drums:</strong> <code>36</code> Kick, <code>38</code> Snare, <code>42</code> Hi-Hat, <code>49</code> Crash!</li>
-            </ul>
-          </div>
-          <div class="cheat-card">
-            <h3>3 Ready-to-Teach School Lessons (KS2–KS4 / Gr 4–12)</h3>
-            <ul>
-              <li><strong>Lesson 1 (Zero Solder):</strong> Flash hands-free beanie hex, plug Receiver into Chromebook/HarmonEasy, calibrate (<code>A+B</code>), jam in Pentatonic!</li>
-              <li><strong>Lesson 2 (Maker Electronics):</strong> Build cardboard + foil chin switches (<code>SW</code>) or DIY Velostat pressure pads (<code>FSR</code>) with alligator clips.</li>
-              <li><strong>Lesson 3 (Hat Orchestra):</strong> 4 students share 1 Receiver per pod (<code>HAT_ID 0..3</code> → Ch 1 Lead, Ch 2 Drone, Ch 3 Chords, Ch 10 Drums) with unique pod <code>RADIO_GROUP</code> (<code>101–106</code>)!</li>
-            </ul>
-          </div>
-          <div class="cheat-card">
-            <h3>Integrate With Anything</h3>
-            <ul>
-              <li><strong>DAWs:</strong> Ableton Live, GarageBand, Logic Pro, BandLab for Education, LMMS (free!), Reaper.</li>
-              <li><strong>Creative Coding:</strong> Sonic Pi (Ruby recipe included), Pure Data, Max/MSP, TouchDesigner visuals.</li>
-              <li><strong>Hardware &amp; Stage:</strong> Korg Volca / Roland TRS-A, vintage DIN-5 synths, Eurorack MIDI→CV, DMX lighting, OBS Studio, and inclusive assistive music therapy!</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. FIRMWARE DOWNLOADS & IN-BROWSER CONFIGURATOR -->
-    <section id="downloads" class="section no-print">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Firmware Artifacts &amp; Custom Build Generator</h2>
-            <p>Download CI-built drag-and-drop <strong>Universal .hex</strong> files (flash directly onto the <code>MICROBIT</code> USB drive—no tools needed!) or customize your own standalone Python build below.</p>
-          </div>
-          <div class="sim-top-controls">
-            <a class="btn btn-primary" href="assets/beard-organ-complete.zip" download>Download Complete Release ZIP</a>
-            <a class="btn btn-secondary" href="assets/beard-organ-manufacturing-pack.zip" download>Factory Manufacturing Pack (.zip)</a>
-          </div>
-        </div>
-
-        <div class="dl-grid">
-          <!-- CI Artifact List -->
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Ready-to-Flash Artifacts</h3>
-              <a class="btn-link" href="assets/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a>
-            </div>
-            <div id="artifact-list" class="artifact-list">
-              <p class="muted">Loading build manifest...</p>
-            </div>
-          </div>
-
-          <!-- In-browser Customizer -->
-          <div class="panel">
-            <div class="panel-head">
-              <h3>Browser Firmware Configurator</h3>
-              <span class="mono tiny">Generates paste-ready .py</span>
-            </div>
-            <form id="cfg-form" class="cfg-grid">
-              <label>
-                <span>Firmware Target</span>
-                <select id="cfg-target">
-                  <option value="hat">Hat Transmitter (micro:bit #1)</option>
-                  <option value="receiver">MIDI Receiver (micro:bit #2)</option>
-                </select>
-              </label>
-              <label class="hat-only">
-                <span>Mount Orientation</span>
-                <select id="cfg-mount">
-                  <option value="crown_up">crown_up (Flat in Crown, LEDs Up)</option>
-                  <option value="crown_down">crown_down (Flat in Crown, LEDs Down)</option>
-                  <option value="front_vertical">front_vertical (Forehead / Beanie)</option>
-                </select>
-              </label>
-              <label class="hat-only">
-                <span>Default Control Mode</span>
-                <select id="cfg-mode">
-                  <option value="0">0 — GAT (Classic Organ)</option>
-                  <option value="1">1 — LEG (Hands-Free Legato)</option>
-                  <option value="2">2 — NOD (Inertia Strike)</option>
-                  <option value="3">3 — CHD (Diatonic Chords)</option>
-                  <option value="4">4 — ARP (Arpeggiator)</option>
-                  <option value="5">5 — DRM (Headbang Drumkit)</option>
-                  <option value="6">6 — CC (3D FX Controller)</option>
-                  <option value="7">7 — DRN (Organ Drone + Lead)</option>
-                </select>
-              </label>
-              <label class="hat-only">
-                <span>Default Trigger</span>
-                <select id="cfg-trig">
-                  <option value="0">0 — SW (Chin Switch / Reed)</option>
-                  <option value="1">1 — FSR (Velostat Pressure Pad)</option>
-                  <option value="2">2 — INR (Inertia Nod)</option>
-                  <option value="3">3 — AUT (Tilt Deadzone)</option>
-                  <option value="4">4 — MIC (V2 Breath/Voice)</option>
-                  <option value="5">5 — OPT (Optical Brim Shadow)</option>
-                </select>
-              </label>
-              <label class="hat-only">
-                <span>Hat ID (0–15)</span>
-                <input type="number" id="cfg-hatid" min="0" max="15" value="0" />
-              </label>
-              <label class="hat-only">
-                <span>MIDI Channel (1–16)</span>
-                <input type="number" id="cfg-chan" min="1" max="16" value="1" />
-              </label>
-              <label class="rx-only hidden">
-                <span>MIDI Output Mode</span>
-                <select id="cfg-outmode">
-                  <option value="din">din — Hardware 31,250 baud Pin 0 (DIN-5 / TRS)</option>
-                  <option value="usb">usb — 115,200 baud Framed USB (Bridge &amp; WebSerial)</option>
-                  <option value="usb_raw">usb_raw — 115,200 baud Raw USB MIDI (HarmonEasy / Hairless)</option>
-                </select>
-              </label>
-              <label class="rx-only hidden">
-                <span>Map Hat ID → MIDI Channel</span>
-                <select id="cfg-mapid">
-                  <option value="false">False (Use Hat's chosen channel)</option>
-                  <option value="true">True (Force Hat 0→Ch1, Hat 1→Ch2...)</option>
-                </select>
-              </label>
-              <label>
-                <span>Radio Channel (0–83)</span>
-                <input type="number" id="cfg-rchan" min="0" max="83" value="7" />
-              </label>
-              <label>
-                <span>Radio Group (0–255)</span>
-                <input type="number" id="cfg-rgroup" min="0" max="255" value="202" />
-              </label>
-              <label class="hat-only checkbox-row">
-                <input type="checkbox" id="cfg-neopixel" />
-                <span>Enable Brim NeoPixel on Pin 1</span>
-              </label>
-              <label class="hat-only checkbox-row">
-                <input type="checkbox" id="cfg-localaudio" />
-                <span>Enable V2 Built-In Speaker Preview</span>
-              </label>
-              <div class="cfg-actions">
-                <button type="submit" class="btn btn-primary">Download Configured .py</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. INTERACTIVE BOM CALCULATOR -->
-    <section id="bom" class="section alt no-print">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Interactive Bill of Materials (BOM)</h2>
-            <p>Select your build tier to see exact parts, quantities, and estimated cost.</p>
-          </div>
-          <div class="bom-total">Est. Total: <strong id="bom-cost">$43</strong></div>
+      </section>
+      <section id="bom" hidden>
+        <a href="#schematics">← Build</a>
+        <div class="strip">
+          <h1>Parts calculator</h1>
+          <strong id="bom-cost"></strong>
         </div>
         <div class="tabs" id="bom-tabs">
-          <button class="tab active" data-tier="starter">Tier 1: Zero-Solder USB Starter</button>
-          <button class="tab" data-tier="classic">Tier 2: Classic Chin-Switch + DIN MIDI</button>
-          <button class="tab" data-tier="stage">Tier 3: Expressive FSR + V1 Buffered Stage</button>
-          <button class="tab" data-tier="ensemble">Tier 4: 4-Hat Live Band Ensemble</button>
+          <button class="tab active" data-tier="starter">USB starter</button>
+          <button class="tab" data-tier="classic">Chin switch + MIDI</button>
+          <button class="tab" data-tier="stage">Stage rig</button>
+          <button class="tab" data-tier="ensemble">Four-hat band</button>
         </div>
         <div class="panel">
           <table class="bom-table">
             <thead>
-              <tr><th>Qty</th><th>Component</th><th>Purpose</th><th>Est. USD</th></tr>
+              <tr>
+                <th>Qty</th>
+                <th>Component</th>
+                <th>Purpose</th>
+                <th>Est. USD</th>
+              </tr>
             </thead>
             <tbody id="bom-body"></tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <!-- 5. PRINTABLE STAGE POCKET CHEAT-SHEET -->
-    <section id="cheatsheet" class="section">
-      <div class="container">
-        <div class="section-head no-print">
-          <div>
-            <h2>Stage Pocket Cheat-Sheet</h2>
-            <p>Keep this reference card taped to your synth rack or inside your gig bag.</p>
-          </div>
-          <button class="btn btn-secondary" onclick="window.print()">Print Stage Card</button>
+      </section>
+      <section id="schools" hidden>
+        <h1>Guides</h1>
+        <p>Learn the instrument, connect your gear or run a class.</p>
+        <div class="cards">
+          <article>
+            <h2>Playing</h2>
+            <a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/MECHANISMS_AND_MODES.md"
+              >Modes & triggers ↗</a
+            >
+            <a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/ENSEMBLE_AND_PERFORMANCE.md"
+              >Playing together ↗</a
+            >
+            <a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/TROUBLESHOOTING.md"
+              >Troubleshooting ↗</a
+            >
+            <a href="#cheatsheet">Printable stage card →</a>
+          </article>
+          <article>
+            <h2>MIDI</h2>
+            <a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/MIDI_EXPLAINED.md"
+              >MIDI basics ↗</a
+            >
+            <a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/INTEGRATIONS.md"
+              >HarmonEasy & other apps ↗</a
+            >
+            <a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/PROTOCOL.md"
+              >Radio protocol ↗</a
+            >
+            <a href="assets/diagrams/midi-explained.svg">MIDI poster ↗</a>
+            <a href="assets/diagrams/integrations-and-harmoneasy.svg">Connections poster ↗</a>
+            <a download href="assets/integrations/beard-organ-harmoneasy.json">HarmonEasy profile ↓</a>
+          </article>
+          <article>
+            <h2>Classroom</h2>
+            <a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/schools/TEACHER_GUIDE.md"
+              >Teacher guide ↗</a
+            >
+            <a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/schools/STUDENT_WORKSHEET.md"
+              >Student worksheet ↗</a
+            >
+            <a
+              href="https://github.com/designerzen/BeardOrgan/blob/master/docs/schools/CLASSROOM_KIT_CHECKLIST.md"
+              >Kit checklist ↗</a
+            >
+          </article>
         </div>
-        <div class="cheat-grid">
-          <div class="cheat-card">
-            <h3>Hat Unit (micro:bit #1)</h3>
-            <ul>
-              <li><strong>Short A:</strong> Cycle Mode (<code>GAT, LEG, NOD, CHD, ARP, DRM, CC, DRN</code>)</li>
-              <li><strong>Short B:</strong> Cycle Scale (<code>MAJ, MIN, PMA, PMI, BLU, DOR, CHR</code>)</li>
-              <li><strong>Hold A (1.2s):</strong> Cycle Trigger (<code>SW, FSR, INR, AUT, MIC, OPT</code>)</li>
-              <li><strong>Hold B (1.2s):</strong> Cycle MIDI Channel (<code>C1–C4</code>)</li>
-              <li><strong>A + B:</strong> Calibrate Neutral Head Posture + All Notes Off (<code>CAL</code>)</li>
-              <li><strong>V2 Touch Logo:</strong> Instant Mute / Unmute + Panic (<code>X / O</code>)</li>
-            </ul>
+      </section>
+      <section id="downloads" hidden>
+        <h1>Downloads</h1>
+        <p>
+          You need two files: the hat and one receiver. Copy each to its own MICROBIT drive. Works with V1 and
+          V2.
+        </p>
+        <div class="links">
+          <a download href="assets/hex/beard-organ-hat-universal.hex">Hat ↓</a
+          ><a download href="assets/hex/beard-organ-receiver-usb-bridge-universal.hex"
+            >Receiver for computers ↓</a
+          ><a download href="assets/hex/beard-organ-receiver-universal.hex">Receiver for MIDI synths ↓</a>
+        </div>
+        <details>
+          <summary>More firmware &amp; presets</summary>
+          <p id="build-badge"></p>
+          <a href="assets/SHA256SUMS.txt">Checksums</a>
+          <div id="artifact-list"></div>
+        </details>
+        <details>
+          <summary>Customise MicroPython source</summary>
+          <form id="cfg-form" class="cfg-grid">
+            <label>
+              <span>Firmware Target</span>
+              <select id="cfg-target">
+                <option value="hat">Hat Transmitter (micro:bit #1)</option>
+                <option value="receiver">MIDI Receiver (micro:bit #2)</option>
+              </select>
+            </label>
+            <label class="hat-only">
+              <span>Mount Orientation</span>
+              <select id="cfg-mount">
+                <option value="crown_up">crown_up (Flat in Crown, LEDs Up)</option>
+                <option value="crown_down">crown_down (Flat in Crown, LEDs Down)</option>
+                <option value="front_vertical">front_vertical (Forehead / Beanie)</option>
+              </select>
+            </label>
+            <label class="hat-only">
+              <span>Default Control Mode</span>
+              <select id="cfg-mode">
+                <option value="0">0 — GAT (Classic Organ)</option>
+                <option value="1">1 — LEG (Hands-Free Legato)</option>
+                <option value="2">2 — NOD (Inertia Strike)</option>
+                <option value="3">3 — CHD (Diatonic Chords)</option>
+                <option value="4">4 — ARP (Arpeggiator)</option>
+                <option value="5">5 — DRM (Headbang Drumkit)</option>
+                <option value="6">6 — CC (3D FX Controller)</option>
+                <option value="7">7 — DRN (Organ Drone + Lead)</option>
+              </select>
+            </label>
+            <label class="hat-only">
+              <span>Default Trigger</span>
+              <select id="cfg-trig">
+                <option value="0">0 — SW (Chin Switch / Reed)</option>
+                <option value="1">1 — FSR (Velostat Pressure Pad)</option>
+                <option value="2">2 — INR (Inertia Nod)</option>
+                <option value="3">3 — AUT (Tilt Deadzone)</option>
+                <option value="4">4 — MIC (V2 Breath/Voice)</option>
+                <option value="5">5 — OPT (Optical Brim Shadow)</option>
+              </select>
+            </label>
+            <label class="hat-only">
+              <span>Hat ID (0–15)</span>
+              <input type="number" id="cfg-hatid" min="0" max="15" value="0" />
+            </label>
+            <label class="hat-only">
+              <span>MIDI Channel (1–16)</span>
+              <input type="number" id="cfg-chan" min="1" max="16" value="1" />
+            </label>
+            <label class="rx-only hidden">
+              <span>MIDI Output Mode</span>
+              <select id="cfg-outmode">
+                <option value="din">din — Hardware 31,250 baud Pin 0 (DIN-5 / TRS)</option>
+                <option value="usb">usb — 115,200 baud Framed USB (Bridge &amp; WebSerial)</option>
+                <option value="usb_raw">usb_raw — 115,200 baud Raw USB MIDI (HarmonEasy / Hairless)</option>
+              </select>
+            </label>
+            <label class="rx-only hidden">
+              <span>Map Hat ID → MIDI Channel</span>
+              <select id="cfg-mapid">
+                <option value="false">False (Use Hat's chosen channel)</option>
+                <option value="true">True (Force Hat 0→Ch1, Hat 1→Ch2...)</option>
+              </select>
+            </label>
+            <label>
+              <span>Radio Channel (0–83)</span>
+              <input type="number" id="cfg-rchan" min="0" max="83" value="7" />
+            </label>
+            <label>
+              <span>Radio Group (0–255)</span>
+              <input type="number" id="cfg-rgroup" min="0" max="255" value="202" />
+            </label>
+            <label class="hat-only checkbox-row">
+              <input type="checkbox" id="cfg-neopixel" />
+              <span>Enable Brim NeoPixel on Pin 1</span>
+            </label>
+            <label class="hat-only checkbox-row">
+              <input type="checkbox" id="cfg-localaudio" />
+              <span>Enable V2 Built-In Speaker Preview</span>
+            </label>
+            <div class="cfg-actions">
+              <button type="submit" class="btn btn-primary">Download Configured .py</button>
+            </div>
+          </form>
+        </details>
+        <details>
+          <summary>Project &amp; manufacturing files</summary>
+          <div class="links">
+            <a download href="assets/beard-organ-complete.zip">Complete ZIP ↓</a
+            ><a download href="assets/beard-organ-manufacturing-pack.zip">Manufacturing ZIP ↓</a>
           </div>
-          <div class="cheat-card">
-            <h3>Receiver Base Station (micro:bit #2)</h3>
-            <ul>
-              <li><strong>Button A / Pin 2 Footswitch:</strong> Global MIDI Panic across all 16 ch (<code>!</code>)</li>
-              <li><strong>Button B:</strong> Cycle Octave Transpose (<code>0 / +1 / -1</code>)</li>
-              <li><strong>A + B:</strong> Play C4–E4–G4 MIDI Hardware Test Chord (<code>T</code>)</li>
-              <li><strong>LED Row 4:</strong> Live 2.4 GHz Radio Link RSSI Strength (1–5 bars)</li>
-              <li><strong>LED Rows 0–3:</strong> Active MIDI Note Position</li>
-              <li><strong>Watchdog:</strong> Auto-releases all held notes after 2.5s radio loss</li>
-            </ul>
+        </details>
+      </section>
+      <section id="cheatsheet" hidden>
+        <a class="no-print" href="#schools">← Guides</a>
+        <div class="container">
+          <div class="section-head no-print">
+            <div>
+              <h2>Stage card</h2>
+              <p>Keep this reference card taped to your synth rack or inside your gig bag.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="window.print()">Print Stage Card</button>
           </div>
-          <div class="cheat-card">
-            <h3>Headbang Drumkit Map (Mode DRM • Ch 10)</h3>
-            <ul>
-              <li><strong>Nod Down / Center (or Chin SW):</strong> Kick Drum (<code>36</code>)</li>
-              <li><strong>Whip Left (&le; -18°):</strong> Acoustic Snare (<code>38</code>)</li>
-              <li><strong>Whip Right (&ge; +18°):</strong> Closed Hi-Hat (<code>42</code>) / Open w/ SW (<code>46</code>)</li>
-              <li><strong>Snap Up (&ge; +16°):</strong> Crash Cymbal (<code>49</code>)</li>
-              <li><strong>Lateral Shake:</strong> Low / Mid Toms (<code>45 / 47</code>)</li>
-            </ul>
-          </div>
-          <div class="cheat-card">
-            <h3>MIDI Pinout Quick Reference (3.3V CA-033)</h3>
-            <ul>
-              <li><strong>DIN Pin 4 / TRS-A Ring:</strong> <code>3V</code> via <strong>33 Ω</strong> resistor</li>
-              <li><strong>DIN Pin 5 / TRS-A Tip:</strong> <code>P0 (TX)</code> via <strong>10 Ω</strong> resistor (or <code>74HC14</code>)</li>
-              <li><strong>DIN Pin 2 / TRS-A Sleeve:</strong> <code>GND</code> (MIDI OUT side only)</li>
-              <li><strong>DIN Front View (notch bottom):</strong> <code>1 — 4 — 2 — 5 — 3</code></li>
-              <li><strong>DIN Rear Solder Side:</strong> <code>3 — 5 — 2 — 4 — 1</code> (mirrored!)</li>
-            </ul>
+          <div class="cheat-grid">
+            <div class="cheat-card">
+              <h3>Hat Unit (micro:bit #1)</h3>
+              <ul>
+                <li>
+                  <strong>Short A:</strong> Cycle Mode (<code>GAT, LEG, NOD, CHD, ARP, DRM, CC, DRN</code>)
+                </li>
+                <li>
+                  <strong>Short B:</strong> Cycle Scale (<code>MAJ, MIN, PMA, PMI, BLU, DOR, CHR</code>)
+                </li>
+                <li>
+                  <strong>Hold A (1.2s):</strong> Cycle Trigger (<code>SW, FSR, INR, AUT, MIC, OPT</code>)
+                </li>
+                <li><strong>Hold B (1.2s):</strong> Cycle MIDI Channel (<code>C1–C4</code>)</li>
+                <li>
+                  <strong>A + B:</strong> Calibrate Neutral Head Posture + All Notes Off (<code>CAL</code>)
+                </li>
+                <li><strong>V2 Touch Logo:</strong> Instant Mute / Unmute + Panic (<code>X / O</code>)</li>
+              </ul>
+            </div>
+            <div class="cheat-card">
+              <h3>Receiver Base Station (micro:bit #2)</h3>
+              <ul>
+                <li>
+                  <strong>Button A / Pin 2 Footswitch:</strong> Global MIDI Panic across all 16 ch
+                  (<code>!</code>)
+                </li>
+                <li><strong>Button B:</strong> Cycle Octave Transpose (<code>0 / +1 / -1</code>)</li>
+                <li><strong>A + B:</strong> Play C4–E4–G4 MIDI Hardware Test Chord (<code>T</code>)</li>
+                <li><strong>LED Row 4:</strong> Live 2.4 GHz Radio Link RSSI Strength (1–5 bars)</li>
+                <li><strong>LED Rows 0–3:</strong> Active MIDI Note Position</li>
+                <li><strong>Watchdog:</strong> Auto-releases all held notes after 2.5s radio loss</li>
+              </ul>
+            </div>
+            <div class="cheat-card">
+              <h3>Headbang Drumkit Map (Mode DRM • Ch 10)</h3>
+              <ul>
+                <li><strong>Nod Down / Center (or Chin SW):</strong> Kick Drum (<code>36</code>)</li>
+                <li><strong>Whip Left (&le; -18°):</strong> Acoustic Snare (<code>38</code>)</li>
+                <li>
+                  <strong>Whip Right (&ge; +18°):</strong> Closed Hi-Hat (<code>42</code>) / Open w/ SW
+                  (<code>46</code>)
+                </li>
+                <li><strong>Snap Up (&ge; +16°):</strong> Crash Cymbal (<code>49</code>)</li>
+                <li><strong>Lateral Shake:</strong> Low / Mid Toms (<code>45 / 47</code>)</li>
+              </ul>
+            </div>
+            <div class="cheat-card">
+              <h3>MIDI Pinout Quick Reference (3.3V CA-033)</h3>
+              <ul>
+                <li>
+                  <strong>DIN Pin 4 / TRS-A Ring:</strong> <code>3V</code> via <strong>33 Ω</strong> resistor
+                </li>
+                <li>
+                  <strong>DIN Pin 5 / TRS-A Tip:</strong> <code>P0 (TX)</code> via
+                  <strong>10 Ω</strong> resistor (or <code>74HC14</code>)
+                </li>
+                <li><strong>DIN Pin 2 / TRS-A Sleeve:</strong> <code>GND</code> (MIDI OUT side only)</li>
+                <li><strong>DIN Front View (notch bottom):</strong> <code>1 — 4 — 2 — 5 — 3</code></li>
+                <li><strong>DIN Rear Solder Side:</strong> <code>3 — 5 — 2 — 4 — 1</code> (mirrored!)</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer no-print">
-    <div class="container">
-      <p>Beard Organ Open-Hardware MIDI Instrument • Built &amp; Verified via GitHub Actions • Compatible with BBC micro:bit V1 &amp; V2</p>
-    </div>
-  </footer>
-
-  <script type="module" src="app.js"></script>
-</body>
+      </section>
+    </main>
+  </body>
 </html>
