@@ -43,4 +43,4 @@ All mechanical CAD source files (`.scad`) and ready-to-slice/fabricate binary me
 | 4 | M3 × 4 mm Brass Heat-Set Insert + M3 × 6 mm Screw | Secures Receiver PCB inside `BO-MEC-001` |
 | 4 | M3 × 10 mm Countersunk Screw | Secures Receiver Lid `BO-MEC-002` to Base |
 | 4 | Stick-on Silicone Rubber Feet (`Ø8 × 2 mm`) | Anti-slip base for Receiver Stompbox on stage/synth racks |
-| 2 | Hook-and-Loop Velcro Strips (`60 × 20 mm`, adhesive back) | Mounts `BO-MEC-003` Hat Crown Cradle inside any hat |
+| 2 | Hook-and-Loop Velcro Strips (`60 × 20 mm`, adhesive back) | Mounts `BO-MEC-003` Hat Crown Cradle inside the bowler hat |

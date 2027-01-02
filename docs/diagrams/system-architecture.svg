@@ -9,26 +9,41 @@
     <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
     </marker>
-    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
-    </filter>
   </defs>
 
   <!-- Background -->
-  <rect width="1100" height="560" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="1100" height="560" rx="12" fill="#f9f6ee" stroke="#cbd5e1" stroke-width="1.5"/>
 
-  <!-- Header -->
-  <rect x="0" y="0" width="1100" height="62" rx="12" fill="#0f172a"/>
-  <rect x="0" y="42" width="1100" height="20" fill="#0f172a"/>
-  <text x="28" y="34" fill="#f8fafc" font-size="21" font-weight="700">BEARD ORGAN — Dual micro:bit Wireless MIDI System Architecture</text>
-  <text x="28" y="52" fill="#94a3b8" font-size="12">Position &amp; Inertia Hat Instrument  •  2.4 GHz Nordic Radio (2 Mbps, &lt;2 ms latency)  •  MIDI 1.0 (31,250 baud) + USB Bridge</text>
+  <!-- Brand header -->
+  <title>Beard Organ · How the bowler works</title>
+  <desc>The bowler sends head movements by radio. The receiver passes MIDI to a computer or synth.</desc>
+  <path fill="#252337" d="M0 60V12Q0 0 12 0H1088Q1100 0 1100 12V60Z"/>
+  <circle cx="36" cy="30" r="22" fill="#ffcf84"/>
+  <g fill="#16151e"><g transform="translate(14 8) scale(0.042968750)" fill-rule="evenodd" stroke-linejoin="round"><path d="M888.662 657.215l-.002.753C888.002 786.102 719.479 890.005 512 890.005c-207.885 0-376.662-104.31-376.662-232.79v-62.329h62.33v62.329h62.329V385.998c0-139.084 112.919-252.003 252.003-252.003s252.003 112.919 252.003 252.003v271.217h124.659zm0 0h-62.33v-62.329h62.33v62.329zM657.215 385.998c0 80.147-65.069 145.215-145.215 145.215s-145.215-65.068-145.215-145.215c0-80.146 65.069-145.215 145.215-145.215s145.215 65.069 145.215 145.215z"/>
+  <circle cx="463.438" cy="525.39" r="252.003" stroke="#ffe3e3" stroke-width="3.73" transform="rotate(90 195.5 457.301) scale(.26799)"/></g></g>
+  <text x="70" y="26" font-size="19" font-weight="700" fill="#fff9eb">Beard Organ  <tspan fill="#ff986c">/</tspan>  How the bowler works</text>
+  <text x="70" y="46" font-size="12.5" fill="#e0dced">The bowler sends head movements by radio. The receiver passes MIDI to a computer or synth.</text>
+  <a href="https://designerzen.com/">
+    <text x="1032" y="35" text-anchor="end" fill="#fff9eb" font-size="14" font-weight="600">designerzen.com</text>
+  </a>
+  <a href="https://awesomething.co.uk/" fill="#ffcf84" aria-label="Awesomething">
+    <title>Awesomething</title>
+    <g transform="translate(1050 14) scale(0.038200471)" fill-rule="evenodd" stroke-linejoin="round"><path d="M557.282,402.321c-3.576-31.994-16.775-59.495-39.607-82.311c-22.828-22.696-50.166-35.894-82.326-39.626V0   C544.54,4.201,637.745,45.038,714.963,122.71c77.666,77.216,118.535,170.42,122.723,279.611H557.282z"/>
+<path d="m280.404,401.943h-70.696c4.203-51.275 24.548-95.071 61.378-131.266 36.195-36.818 79.991-57.01 131.252-60.589v69.903c-32.16,3.579-59.498,16.776-82.325,39.606-22.833,22.697-36.032,50.185-39.609,82.346z"/>
+<path d="m435.743,627.958v-70.676c31.525-3.732 58.709-16.93 81.553-39.623 22.832-22.832 36.195-50.316 40.381-82.328h69.906c-4.188,51.258-24.393,94.918-60.586,131.266-36.198,36.665-79.995,57.161-131.254,61.361z"/>
+<path d="m418.66,349.12c19.1,0 35.711,6.677 49.698,20.191 13.516,13.364 20.209,29.993 20.209,49.713 0,19.113-6.693,35.724-20.209,49.71-13.986,13.365-30.598,20.193-49.698,20.193-19.736,0-36.196-6.828-49.727-20.193-13.5-13.986-20.176-30.598-20.176-49.71 0-19.72 6.676-36.349 20.176-49.713 13.531-13.514 29.991-20.191 49.727-20.191z"/>
+<path d="m696.059,435.725c-8.449,140.172-120.525,252.094-260.711,260.355v141.172c218.023-8.465 393.25-183.537 401.91-401.527h-141.199z"/>
+<path d="m401.927,837.459v-141.207c-140.169-8.447-252.09-120.523-260.343-260.711h-141.173l-.411-.21v402.338l401.927-.21z"/>
+<path d="M141.61,401.943c8.45-140.019,120.302-251.882,260.332-260.333V0.417C184.075,9.079,9.07,184.086,0.422,401.943H141.61z"/></g>
+  </a>
+  <!-- End brand header -->
 
   <!-- UNIT 1: HAT TRANSMITTER -->
-  <g filter="url(#shadow)">
+  <g>
     <rect x="24" y="84" width="336" height="356" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
     <rect x="24" y="84" width="336" height="34" rx="10" fill="#0284c7"/>
     <rect x="24" y="106" width="336" height="12" fill="#0284c7"/>
-    <text x="40" y="106" fill="#ffffff" font-size="14" font-weight="700">UNIT 1: HAT TRANSMITTER (micro:bit #1)</text>
+    <text x="40" y="106" fill="#ffffff" font-size="14" font-weight="700">1. BOWLER TRANSMITTER (micro:bit #1)</text>
   </g>
 
   <!-- Sensors sub-box -->
@@ -44,14 +59,14 @@
   <rect x="40" y="264" width="304" height="106" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
   <text x="52" y="282" fill="#334155" font-size="12" font-weight="700">INSTRUMENT ENGINE (firmware/hat/main.py)</text>
   <text x="52" y="301" fill="#1e293b" font-size="11.5">• EMA low-pass angle filter + HysteresisQuantizer</text>
-  <text x="52" y="319" fill="#1e293b" font-size="11.5">• 7 Modes: GATE, LEGATO, NOD, CHORD, ARP, DRUM, CC</text>
+  <text x="52" y="319" fill="#1e293b" font-size="11.5">• 8 modes: GAT, LEG, NOD, CHD, ARP, DRM, CC, DRN</text>
   <text x="52" y="337" fill="#1e293b" font-size="11.5">• Buttons A/B: Mode, Scale, Trigger, Channel, Calibrate</text>
   <text x="52" y="355" fill="#1e293b" font-size="11.5">• 5×5 LED HUD: Live (Roll X, Octave Y) dot + gate</text>
 
   <!-- Power badge -->
   <rect x="40" y="384" width="304" height="42" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
   <text x="52" y="402" fill="#92400e" font-size="11.5" font-weight="700">POWER: 2×AAA Battery Pack (3.0V JST-PH)</text>
-  <text x="52" y="418" fill="#78350f" font-size="10.5">Mounted inside sweatband counterweight  •  ~15–20 hr runtime</text>
+  <text x="52" y="418" fill="#78350f" font-size="10.5">Fit the battery pack at the back of the sweatband.</text>
 
   <!-- WIRELESS LINK -->
   <g>
@@ -77,11 +92,11 @@
   </g>
 
   <!-- UNIT 2: RECEIVER BASE STATION -->
-  <g filter="url(#shadow)">
+  <g>
     <rect x="476" y="84" width="320" height="356" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
     <rect x="476" y="84" width="320" height="34" rx="10" fill="#7c3aed"/>
     <rect x="476" y="106" width="320" height="12" fill="#7c3aed"/>
-    <text x="492" y="106" fill="#ffffff" font-size="14" font-weight="700">UNIT 2: MIDI RECEIVER (micro:bit #2)</text>
+    <text x="492" y="106" fill="#ffffff" font-size="14" font-weight="700">2. MIDI RECEIVER (micro:bit #2)</text>
   </g>
 
   <rect x="492" y="132" width="288" height="122" rx="7" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
@@ -108,7 +123,7 @@
   <line x1="796" y1="278" x2="846" y2="278" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
   <line x1="796" y1="382" x2="846" y2="382" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
 
-  <g filter="url(#shadow)">
+  <g>
     <rect x="856" y="114" width="220" height="96" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
     <text x="870" y="136" fill="#b45309" font-size="12.5" font-weight="700">5-PIN DIN MIDI OUT</text>
     <text x="870" y="155" fill="#1e293b" font-size="11">CA-033 3.3V (33Ω + 10Ω)</text>
@@ -117,7 +132,7 @@
     <text x="870" y="203" fill="#64748b" font-size="10.5">   Drum Machines, MIDI Interface</text>
   </g>
 
-  <g filter="url(#shadow)">
+  <g>
     <rect x="856" y="226" width="220" height="96" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
     <text x="870" y="248" fill="#b45309" font-size="12.5" font-weight="700">3.5mm TRS MIDI (TYPE-A)</text>
     <text x="870" y="267" fill="#1e293b" font-size="11">Tip = Data (Pin 5, 10Ω)</text>
@@ -126,7 +141,7 @@
     <text x="870" y="314" fill="#64748b" font-size="10">→ Korg, Roland, Eurorack, Pocket</text>
   </g>
 
-  <g filter="url(#shadow)">
+  <g>
     <rect x="856" y="338" width="220" height="102" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
     <text x="870" y="360" fill="#334155" font-size="12.5" font-weight="700">USB-SERIAL BRIDGE</text>
     <text x="870" y="379" fill="#1e293b" font-size="11">OUTPUT_MODE = "usb"</text>

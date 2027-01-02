@@ -117,6 +117,11 @@ def stage_artifacts() -> dict:
         zf.write(ARTIFACTS / "manifest.json", arcname="manifest.json")
         zf.write(ARTIFACTS / "SHA256SUMS.txt", arcname="SHA256SUMS.txt")
         zf.write(ROOT / "README.md", arcname="README.md")
+        # Keep the README artwork and relative diagram links usable offline.
+        for asset in ("beard-organ.svg", "hat.svg", "awesomething-logo.svg"):
+            zf.write(WEB / asset, arcname=f"web/{asset}")
+        for diagram in sorted((DOCS / "diagrams").glob("*.svg")):
+            zf.write(diagram, arcname=f"docs/diagrams/{diagram.name}")
         for doc in sorted(DOCS.rglob("*.md")):
             zf.write(doc, arcname=f"docs/{doc.relative_to(DOCS).as_posix()}")
         if (ROOT / "integrations").exists():

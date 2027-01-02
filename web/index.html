@@ -3,6 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Play Beard Organ, a wireless MIDI bowler hat. Drag the bowler to make music or build one with two micro:bits."
+    />
+    <link rel="icon" type="image/svg+xml" href="hat.svg" />
     <title>Beard Organ · Play</title>
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="app.js"></script>
@@ -10,22 +15,7 @@
   <body>
     <header>
       <div class="wrap">
-        <a class="brand" href="#simulator"
-          ><svg viewBox="0 0 110 90" aria-hidden="true">
-            <g
-              transform="rotate(-12 55 45)"
-              stroke="currentColor"
-              stroke-width="4"
-              stroke-linejoin="round"
-              fill="#202323"
-            >
-              <path d="M24 19Q55 9 86 19L81 61Q95 61 102 56C108 76 75 80 55 80S2 76 8 56Q15 61 29 61Z" />
-              <ellipse cx="55" cy="19" rx="31" ry="8" />
-              <path fill="#ff7043" d="M28 47Q55 55 82 47L81 61Q55 71 29 61Z" stroke-width="2" />
-              <path d="M36 32L37 42" stroke-linecap="round" />
-            </g></svg
-          >Beard Organ</a
-        >
+        <a class="brand" href="#simulator"><img src="hat.svg" alt="" width="48" height="48" />Beard Organ</a>
         <nav aria-label="Main">
           <a href="#simulator">Play</a><a href="#schematics">Build</a><a href="#schools">Guides</a
           ><a href="#downloads">Downloads</a>
@@ -49,7 +39,7 @@
       <section id="simulator">
         <div class="heading">
           <div>
-            <h1><span id="instruction">Drag the hat to play</span><span>.</span></h1>
+            <h1><span id="instruction">Drag the bowler to play</span><span>.</span></h1>
             <p id="hint">Sideways for notes. Up or down for octaves.</p>
           </div>
           <button id="connect" title="Connect device">
@@ -72,7 +62,7 @@
               id="tilt-pad"
               tabindex="0"
               role="application"
-              aria-label="Hat motion pad"
+              aria-label="Bowler hat motion pad"
               aria-describedby="hint keys"
             >
               <div class="sun"></div>
@@ -82,22 +72,7 @@
               <div id="hat-cursor">
                 <span class="melody" aria-hidden="true">♪</span
                 ><span class="melody" aria-hidden="true">♫</span>
-                <svg viewBox="0 0 110 90" aria-hidden="true">
-                  <g
-                    transform="rotate(-12 55 45)"
-                    stroke="currentColor"
-                    stroke-width="4"
-                    stroke-linejoin="round"
-                    fill="#202323"
-                  >
-                    <path
-                      d="M24 19Q55 9 86 19L81 61Q95 61 102 56C108 76 75 80 55 80S2 76 8 56Q15 61 29 61Z"
-                    />
-                    <ellipse cx="55" cy="19" rx="31" ry="8" />
-                    <path fill="#ff7043" d="M28 47Q55 55 82 47L81 61Q55 71 29 61Z" stroke-width="2" />
-                    <path d="M36 32L37 42" stroke-linecap="round" />
-                  </g>
-                </svg>
+                <img src="hat.svg" alt="" draggable="false" />
               </div>
             </div>
             <div class="buttons">
@@ -253,7 +228,7 @@
           </div>
         </div>
         <div class="below">
-          <span id="keys"><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> Move hat</span>
+          <span id="keys"><kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> Move bowler</span>
           <button id="btn-gyro">
             <svg
               aria-hidden="true"
@@ -327,8 +302,11 @@
         </dialog>
       </section>
       <section id="schematics" hidden>
-        <h1>Build a musical hat</h1>
-        <p>One micro:bit senses your head movements. A second sends the notes to your computer or synth.</p>
+        <h1>Build a musical bowler</h1>
+        <p>
+          One micro:bit sits inside the rounded crown of your bowler hat. The other sends notes to a computer
+          or synth.
+        </p>
         <div class="links">
           <a href="#bom">1. Choose parts</a
           ><a href="https://github.com/designerzen/BeardOrgan/blob/master/docs/BUILD_AND_SETUP.md"
@@ -348,7 +326,7 @@
         </div>
 
         <div class="tabs" id="schem-tabs">
-          <button class="tab active" data-src="assets/diagrams/hat-schematic.svg">Hat wiring</button>
+          <button class="tab active" data-src="assets/diagrams/hat-schematic.svg">Bowler wiring</button>
           <button class="tab" data-src="assets/diagrams/receiver-schematic.svg">Receiver wiring</button>
           <button class="tab" data-src="assets/diagrams/chin-mechanisms.svg">Triggers</button>
           <button class="tab" data-src="assets/diagrams/hat-ergonomics-axes.svg">Mounting</button>
@@ -358,7 +336,7 @@
         </div>
 
         <div class="schematic-frame">
-          <img id="schem-img" src="assets/diagrams/hat-schematic.svg" alt="Hat wiring diagram" />
+          <img id="schem-img" src="assets/diagrams/hat-schematic.svg" alt="Bowler wiring diagram" />
         </div>
       </section>
       <section id="bom" hidden>
@@ -367,6 +345,7 @@
           <h1>Parts calculator</h1>
           <strong id="bom-cost"></strong>
         </div>
+        <p>Allow one bowler hat per player. The estimates cover electronics and wiring.</p>
         <div class="tabs" id="bom-tabs">
           <button class="tab active" data-tier="starter">USB starter</button>
           <button class="tab" data-tier="classic">Chin switch + MIDI</button>
@@ -437,11 +416,10 @@
       <section id="downloads" hidden>
         <h1>Downloads</h1>
         <p>
-          You need two files: the hat and one receiver. Copy each to its own MICROBIT drive. Works with V1 and
-          V2.
+          Download the bowler firmware and one receiver file. Copy each to its own MICROBIT drive (V1 or V2).
         </p>
         <div class="links">
-          <a download href="assets/hex/beard-organ-hat-universal.hex">Hat ↓</a
+          <a download href="assets/hex/beard-organ-hat-universal.hex">Bowler hat ↓</a
           ><a download href="assets/hex/beard-organ-receiver-usb-bridge-universal.hex"
             >Receiver for computers ↓</a
           ><a download href="assets/hex/beard-organ-receiver-universal.hex">Receiver for MIDI synths ↓</a>
@@ -458,7 +436,7 @@
             <label>
               <span>Firmware Target</span>
               <select id="cfg-target">
-                <option value="hat">Hat Transmitter (micro:bit #1)</option>
+                <option value="hat">Bowler transmitter (micro:bit #1)</option>
                 <option value="receiver">MIDI Receiver (micro:bit #2)</option>
               </select>
             </label>
@@ -467,7 +445,7 @@
               <select id="cfg-mount">
                 <option value="crown_up">crown_up (Flat in Crown, LEDs Up)</option>
                 <option value="crown_down">crown_down (Flat in Crown, LEDs Down)</option>
-                <option value="front_vertical">front_vertical (Forehead / Beanie)</option>
+                <option value="front_vertical">front_vertical (upright at the forehead)</option>
               </select>
             </label>
             <label class="hat-only">
@@ -558,7 +536,7 @@
           </div>
           <div class="cheat-grid">
             <div class="cheat-card">
-              <h3>Hat Unit (micro:bit #1)</h3>
+              <h3>Bowler hat (micro:bit #1)</h3>
               <ul>
                 <li>
                   <strong>Short A:</strong> Cycle Mode (<code>GAT, LEG, NOD, CHD, ARP, DRM, CC, DRN</code>)
@@ -622,5 +600,11 @@
         </div>
       </section>
     </main>
+    <footer class="wrap no-print">
+      <a href="https://designerzen.com/">designerzen.com <span aria-hidden="true">↗</span></a>
+      <a href="https://awesomething.co.uk/"
+        ><img src="awesomething-logo.svg" alt="" width="28" height="28" />Awesomething</a
+      >
+    </footer>
   </body>
 </html>

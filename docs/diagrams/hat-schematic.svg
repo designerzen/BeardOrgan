@@ -1,21 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" font-family="Segoe UI, Arial, Helvetica, sans-serif">
-  <defs>
-    <filter id="card" x="-3%" y="-3%" width="106%" height="108%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.08"/>
-    </filter>
-  </defs>
 
   <!-- Background -->
-  <rect width="1120" height="680" rx="12" fill="#fafaf9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="1120" height="680" rx="12" fill="#f9f6ee" stroke="#cbd5e1" stroke-width="1.5"/>
 
-  <!-- Header -->
-  <rect x="0" y="0" width="1120" height="60" rx="12" fill="#0c4a6e"/>
-  <rect x="0" y="40" width="1120" height="20" fill="#0c4a6e"/>
-  <text x="26" y="32" fill="#ffffff" font-size="20" font-weight="700">SCHEMATIC 1 — HAT TRANSMITTER UNIT (BBC micro:bit #1)</text>
-  <text x="26" y="50" fill="#bae6fd" font-size="12">Inside-Hat Wiring  •  3V Battery Power  •  4 Selectable Pin 0 Trigger Mechanisms  •  Optional Brim Status NeoPixel (Pin 1)</text>
+  <!-- Brand header -->
+  <title>Beard Organ · Bowler wiring</title>
+  <desc>micro:bit 1   /   Battery, optional trigger on P0 and optional brim light on P1</desc>
+  <path fill="#252337" d="M0 60V12Q0 0 12 0H1108Q1120 0 1120 12V60Z"/>
+  <circle cx="36" cy="30" r="22" fill="#ffcf84"/>
+  <g fill="#16151e"><g transform="translate(14 8) scale(0.042968750)" fill-rule="evenodd" stroke-linejoin="round"><path d="M888.662 657.215l-.002.753C888.002 786.102 719.479 890.005 512 890.005c-207.885 0-376.662-104.31-376.662-232.79v-62.329h62.33v62.329h62.329V385.998c0-139.084 112.919-252.003 252.003-252.003s252.003 112.919 252.003 252.003v271.217h124.659zm0 0h-62.33v-62.329h62.33v62.329zM657.215 385.998c0 80.147-65.069 145.215-145.215 145.215s-145.215-65.068-145.215-145.215c0-80.146 65.069-145.215 145.215-145.215s145.215 65.069 145.215 145.215z"/>
+  <circle cx="463.438" cy="525.39" r="252.003" stroke="#ffe3e3" stroke-width="3.73" transform="rotate(90 195.5 457.301) scale(.26799)"/></g></g>
+  <text x="70" y="26" font-size="19" font-weight="700" fill="#fff9eb">Beard Organ  <tspan fill="#ff986c">/</tspan>  Bowler wiring</text>
+  <text x="70" y="46" font-size="12.5" fill="#e0dced">micro:bit 1   /   Battery, optional trigger on P0 and optional brim light on P1</text>
+  <a href="https://designerzen.com/">
+    <text x="1052" y="35" text-anchor="end" fill="#fff9eb" font-size="14" font-weight="600">designerzen.com</text>
+  </a>
+  <a href="https://awesomething.co.uk/" fill="#ffcf84" aria-label="Awesomething">
+    <title>Awesomething</title>
+    <g transform="translate(1070 14) scale(0.038200471)" fill-rule="evenodd" stroke-linejoin="round"><path d="M557.282,402.321c-3.576-31.994-16.775-59.495-39.607-82.311c-22.828-22.696-50.166-35.894-82.326-39.626V0   C544.54,4.201,637.745,45.038,714.963,122.71c77.666,77.216,118.535,170.42,122.723,279.611H557.282z"/>
+<path d="m280.404,401.943h-70.696c4.203-51.275 24.548-95.071 61.378-131.266 36.195-36.818 79.991-57.01 131.252-60.589v69.903c-32.16,3.579-59.498,16.776-82.325,39.606-22.833,22.697-36.032,50.185-39.609,82.346z"/>
+<path d="m435.743,627.958v-70.676c31.525-3.732 58.709-16.93 81.553-39.623 22.832-22.832 36.195-50.316 40.381-82.328h69.906c-4.188,51.258-24.393,94.918-60.586,131.266-36.198,36.665-79.995,57.161-131.254,61.361z"/>
+<path d="m418.66,349.12c19.1,0 35.711,6.677 49.698,20.191 13.516,13.364 20.209,29.993 20.209,49.713 0,19.113-6.693,35.724-20.209,49.71-13.986,13.365-30.598,20.193-49.698,20.193-19.736,0-36.196-6.828-49.727-20.193-13.5-13.986-20.176-30.598-20.176-49.71 0-19.72 6.676-36.349 20.176-49.713 13.531-13.514 29.991-20.191 49.727-20.191z"/>
+<path d="m696.059,435.725c-8.449,140.172-120.525,252.094-260.711,260.355v141.172c218.023-8.465 393.25-183.537 401.91-401.527h-141.199z"/>
+<path d="m401.927,837.459v-141.207c-140.169-8.447-252.09-120.523-260.343-260.711h-141.173l-.411-.21v402.338l401.927-.21z"/>
+<path d="M141.61,401.943c8.45-140.019,120.302-251.882,260.332-260.333V0.417C184.075,9.079,9.07,184.086,0.422,401.943H141.61z"/></g>
+  </a>
+  <!-- End brand header -->
 
   <!-- LEFT: BBC MICRO:BIT BOARD REPRESENTATION -->
-  <g filter="url(#card)">
+  <g>
     <rect x="34" y="92" width="330" height="410" rx="16" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
     <!-- Top JST & USB -->
     <rect x="74" y="84" width="54" height="16" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
@@ -24,7 +37,7 @@
     <text x="200" y="96" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="700">USB</text>
 
     <text x="199" y="128" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">BBC micro:bit (V1 / V2)</text>
-    <text x="199" y="144" text-anchor="middle" fill="#94a3b8" font-size="10.5">Mounted in Hat Crown (LEDs UP)</text>
+    <text x="199" y="144" text-anchor="middle" fill="#94a3b8" font-size="10.5">Bowler crown · LEDs up</text>
 
     <!-- 5x5 LED Matrix graphic -->
     <rect x="139" y="162" width="120" height="120" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
@@ -83,7 +96,7 @@
   </g>
 
   <!-- BATTERY PACK (BOTTOM LEFT) -->
-  <g filter="url(#card)">
+  <g>
     <rect x="34" y="544" width="330" height="106" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
     <text x="50" y="567" fill="#b45309" font-size="12.5" font-weight="700">POWER SUPPLY — 2×AAA BATTERY HOLDER</text>
     <text x="50" y="586" fill="#1e293b" font-size="11">• Plugs directly into top <tspan font-weight="700">JST-PH 2-pin</tspan> socket (3.0V DC)</text>
@@ -109,7 +122,7 @@
   <text x="472" y="88" fill="#0f172a" font-size="13.5" font-weight="700">PIN 0 TRIGGER OPTIONS (Wire ONE option, or NONE for Hands-Free)</text>
 
   <!-- OPTION A: DIGITAL CHIN SWITCH -->
-  <g filter="url(#card)">
+  <g>
     <rect x="470" y="98" width="620" height="122" rx="9" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>
     <rect x="470" y="98" width="620" height="24" rx="9" fill="#e0f2fe"/>
     <text x="484" y="114" fill="#0369a1" font-size="12" font-weight="700">OPTION A (Classic): Digital Chin Switch / Conductive Strap / Magnetic Reed  [TRIG: SW]</text>
@@ -117,7 +130,7 @@
     <!-- Schematic drawing -->
     <circle cx="408" cy="156" r="4" fill="#0284c7"/>
     <line x1="408" y1="156" x2="565" y2="156" stroke="#0284c7" stroke-width="2.2"/>
-    <text x="488" y="148" fill="#0284c7" font-size="10.5" font-weight="700">P0 (Internal PULL_UP)</text>
+    <text x="488" y="148" fill="#0284c7" font-size="10.5" font-weight="700">P0 · pull-up</text>
 
     <!-- Switch symbol -->
     <circle cx="565" cy="156" r="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
@@ -143,7 +156,7 @@
   </g>
 
   <!-- OPTION B: ANALOG VELOSTAT / FSR CHIN PAD -->
-  <g filter="url(#card)">
+  <g>
     <rect x="470" y="232" width="620" height="154" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
     <rect x="470" y="232" width="620" height="24" rx="9" fill="#ede9fe"/>
     <text x="484" y="248" fill="#5b21b6" font-size="12" font-weight="700">OPTION B (Expressive): Velostat / FSR Chin Pressure Pad  [TRIG: FSR — Velocity + Aftertouch!]</text>
@@ -165,7 +178,7 @@
     <!-- Branch up/left to P0 -->
     <circle cx="408" cy="316" r="4" fill="#0284c7"/>
     <path d="M 408 316 L 590 316 L 590 288" fill="none" stroke="#0284c7" stroke-width="2.2"/>
-    <text x="488" y="330" fill="#0284c7" font-size="10.5" font-weight="700">P0 (Analog Read 0–1023)</text>
+    <text x="488" y="330" fill="#0284c7" font-size="10.5" font-weight="700">P0 · 0–1023</text>
 
     <!-- FSR / Velostat symbol down to GND -->
     <line x1="610" y1="288" x2="610" y2="306" stroke="#1e293b" stroke-width="2"/>
@@ -200,10 +213,10 @@
   </g>
 
   <!-- OPTION C: PIEZO JAW-CLENCH / HAT-TAP SENSOR -->
-  <g filter="url(#card)">
+  <g>
     <rect x="470" y="398" width="620" height="130" rx="9" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
     <rect x="470" y="398" width="620" height="24" rx="9" fill="#ccfbf1"/>
-    <text x="484" y="414" fill="#0f766e" font-size="12" font-weight="700">OPTION C (Contactless / Temple Flex): Piezo Disc Sensor on Sweatband  [TRIG: FSR, FSR_ACTIVE_LOW=False]</text>
+    <text x="484" y="414" fill="#0f766e" font-size="12" font-weight="700">OPTION C · Piezo disc on sweatband  [TRIG: FSR, FSR_ACTIVE_LOW=False]</text>
 
     <!-- P0 feed -->
     <circle cx="408" cy="456" r="4" fill="#0284c7"/>
@@ -242,7 +255,7 @@
   </g>
 
   <!-- OPTIONAL BRIM NEOPIXEL ON PIN 1 -->
-  <g filter="url(#card)">
+  <g>
     <rect x="470" y="544" width="620" height="106" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
     <rect x="470" y="544" width="620" height="24" rx="9" fill="#dcfce7"/>
     <text x="484" y="560" fill="#166534" font-size="12" font-weight="700">OPTIONAL VISUAL FEEDBACK — Brim NeoPixel Ring/LEDs on Pin 1 (Max 3 LEDs on 3V Battery)</text>

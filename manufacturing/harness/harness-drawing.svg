@@ -6,10 +6,29 @@
   </defs>
 
   <rect width="1100" height="580" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-  <!-- Engineering Title Block Header -->
-  <rect x="0" y="0" width="1100" height="54" fill="#0f172a"/>
-  <text x="22" y="28" fill="#ffffff" font-size="18" font-weight="700">MANUFACTURING DRAWING — CABLE &amp; CHIN-SENSOR HARNESSES (BO-HAR-001 / 002 / 004)</text>
-  <text x="22" y="45" fill="#94a3b8" font-size="11" font-family="Consolas, monospace">UNITS: MILLIMETERS (mm)  •  GENERAL TOL: ±10mm LENGTH, ±1.0mm PAD  •  ALL MATERIALS RoHS / REACH / LATEX-FREE</text>
+  <!-- Brand header -->
+  <title>Beard Organ · Cable and chin sensor harnesses   /   BO-HAR-001, 002, 004</title>
+  <desc>Dimensions in mm   •   Length ±10 mm   •   Pad ±1.0 mm   •   RoHS / REACH / latex-free</desc>
+  <path fill="#252337" d="M0 60V12Q0 0 12 0H1088Q1100 0 1100 12V60Z"/>
+  <circle cx="36" cy="30" r="22" fill="#ffcf84"/>
+  <g fill="#16151e"><g transform="translate(14 8) scale(0.042968750)" fill-rule="evenodd" stroke-linejoin="round"><path d="M888.662 657.215l-.002.753C888.002 786.102 719.479 890.005 512 890.005c-207.885 0-376.662-104.31-376.662-232.79v-62.329h62.33v62.329h62.329V385.998c0-139.084 112.919-252.003 252.003-252.003s252.003 112.919 252.003 252.003v271.217h124.659zm0 0h-62.33v-62.329h62.33v62.329zM657.215 385.998c0 80.147-65.069 145.215-145.215 145.215s-145.215-65.068-145.215-145.215c0-80.146 65.069-145.215 145.215-145.215s145.215 65.069 145.215 145.215z"/>
+  <circle cx="463.438" cy="525.39" r="252.003" stroke="#ffe3e3" stroke-width="3.73" transform="rotate(90 195.5 457.301) scale(.26799)"/></g></g>
+  <text x="70" y="26" font-size="19" font-weight="700" fill="#fff9eb">Beard Organ  <tspan fill="#ff986c">/</tspan>  Cable and chin sensor harnesses   /   BO-HAR-001, 002, 004</text>
+  <text x="70" y="46" font-size="12.5" fill="#e0dced">Dimensions in mm   •   Length ±10 mm   •   Pad ±1.0 mm   •   RoHS / REACH / latex-free</text>
+  <a href="https://designerzen.com/">
+    <text x="1032" y="35" text-anchor="end" fill="#fff9eb" font-size="14" font-weight="600">designerzen.com</text>
+  </a>
+  <a href="https://awesomething.co.uk/" fill="#ffcf84" aria-label="Awesomething">
+    <title>Awesomething</title>
+    <g transform="translate(1050 14) scale(0.038200471)" fill-rule="evenodd" stroke-linejoin="round"><path d="M557.282,402.321c-3.576-31.994-16.775-59.495-39.607-82.311c-22.828-22.696-50.166-35.894-82.326-39.626V0   C544.54,4.201,637.745,45.038,714.963,122.71c77.666,77.216,118.535,170.42,122.723,279.611H557.282z"/>
+<path d="m280.404,401.943h-70.696c4.203-51.275 24.548-95.071 61.378-131.266 36.195-36.818 79.991-57.01 131.252-60.589v69.903c-32.16,3.579-59.498,16.776-82.325,39.606-22.833,22.697-36.032,50.185-39.609,82.346z"/>
+<path d="m435.743,627.958v-70.676c31.525-3.732 58.709-16.93 81.553-39.623 22.832-22.832 36.195-50.316 40.381-82.328h69.906c-4.188,51.258-24.393,94.918-60.586,131.266-36.198,36.665-79.995,57.161-131.254,61.361z"/>
+<path d="m418.66,349.12c19.1,0 35.711,6.677 49.698,20.191 13.516,13.364 20.209,29.993 20.209,49.713 0,19.113-6.693,35.724-20.209,49.71-13.986,13.365-30.598,20.193-49.698,20.193-19.736,0-36.196-6.828-49.727-20.193-13.5-13.986-20.176-30.598-20.176-49.71 0-19.72 6.676-36.349 20.176-49.713 13.531-13.514 29.991-20.191 49.727-20.191z"/>
+<path d="m696.059,435.725c-8.449,140.172-120.525,252.094-260.711,260.355v141.172c218.023-8.465 393.25-183.537 401.91-401.527h-141.199z"/>
+<path d="m401.927,837.459v-141.207c-140.169-8.447-252.09-120.523-260.343-260.711h-141.173l-.411-.21v402.338l401.927-.21z"/>
+<path d="M141.61,401.943c8.45-140.019,120.302-251.882,260.332-260.333V0.417C184.075,9.079,9.07,184.086,0.422,401.943H141.61z"/></g>
+  </a>
+  <!-- End brand header -->
 
   <!-- DRAWING 1: BO-HAR-001 CHIN SWITCH HARNESS -->
   <rect x="24" y="72" width="1052" height="162" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -41,8 +60,8 @@
   <rect x="704" y="116" width="118" height="60" rx="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,2"/>
   <rect x="742" y="128" width="42" height="36" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
   <circle cx="763" cy="146" r="10" fill="#0284c7"/>
-  <text x="763" y="109" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">55×24mm Felt Sleeve + IP54 120gf Switch</text>
-  <text x="763" y="212" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="700">Pull Test: ≥ 15 N • Breakaway Strap Clip: 15–25 N</text>
+  <text x="740" y="109" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">55×24mm Felt Sleeve + IP54 120gf Switch</text>
+  <text x="684" y="212" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="700">Pull Test: ≥ 15 N • Breakaway Strap Clip: 15–25 N</text>
 
   <!-- QC Box -->
   <rect x="854" y="108" width="206" height="106" rx="6" fill="#ffffff" stroke="#94a3b8"/>
@@ -58,19 +77,19 @@
 
   <!-- Stackup Layers -->
   <rect x="76" y="294" width="320" height="20" rx="4" fill="#e2e8f0" stroke="#475569"/>
-  <text x="236" y="308" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">Layer 1: 2.0mm Soft Hypoallergenic Felt (55 × 28 mm)</text>
+  <text x="236" y="308" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">1. 2.0mm Soft Hypoallergenic Felt (55 × 28 mm)</text>
 
   <rect x="116" y="320" width="240" height="16" rx="2" fill="#f59e0b" stroke="#b45309"/>
-  <text x="236" y="331" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">Layer 2: Conductive Fabric/Copper Electrode A (35×15mm) → P0</text>
+  <text x="236" y="331" text-anchor="middle" fill="#252337" font-size="9" font-weight="700">2. Fabric/copper A (35 × 15 mm) → P0</text>
 
   <rect x="92" y="342" width="288" height="20" rx="2" fill="#1e293b" stroke="#0f172a"/>
-  <text x="236" y="356" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="700">Layer 3: 3M Velostat 4-mil Sheet (42 × 22 mm — 3mm Overhang!)</text>
+  <text x="236" y="356" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-weight="700">3. 3M Velostat, 4 mil (42 × 22 mm, 3 mm overhang)</text>
 
   <rect x="116" y="368" width="240" height="16" rx="2" fill="#f59e0b" stroke="#b45309"/>
-  <text x="236" y="379" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">Layer 4: Conductive Fabric/Copper Electrode B (35×15mm) → GND</text>
+  <text x="236" y="379" text-anchor="middle" fill="#252337" font-size="9" font-weight="700">4. Fabric/copper B (35 × 15 mm) → GND</text>
 
   <rect x="76" y="390" width="320" height="20" rx="4" fill="#e2e8f0" stroke="#475569"/>
-  <text x="236" y="404" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">Layer 5: 2.0mm Felt Backing + Perimeter Stitch + Elastic Loops</text>
+  <text x="236" y="404" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">5. 2.0mm Felt Backing + Perimeter Stitch + Elastic Loops</text>
 
   <rect x="424" y="294" width="244" height="156" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
   <text x="436" y="314" fill="#5b21b6" font-size="10.5" font-weight="700">CRITICAL DFM &amp; QC SPEC:</text>
@@ -82,7 +101,7 @@
   <text x="436" y="414" fill="#dc2626" font-size="10" font-weight="700">• 2kgf Press: &gt; 100 Ω (No Short)</text>
   <text x="436" y="434" fill="#475569" font-size="9.5">Cable: 450±10mm 26AWG → JST PHR-2</text>
 
-  <text x="76" y="440" fill="#475569" font-size="10">Note: Insulate solder tabs with Kapton polyimide tape before closing felt perimeter stitch.</text>
+  <text x="76" y="440" fill="#475569" font-size="10">Insulate tabs with Kapton tape before stitching the felt closed.</text>
 
   <!-- DRAWING 3: BO-HAR-004 NEOPIXEL + TITLE BLOCK -->
   <rect x="704" y="250" width="372" height="224" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>

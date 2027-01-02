@@ -687,7 +687,7 @@ document.getElementById("sim-mode").addEventListener("change", (e) => {
   ][state.mode];
   document.getElementById("instruction").textContent = [2, 5].includes(state.mode)
     ? "Tap the pad to play"
-    : "Drag the hat to play";
+    : "Drag the bowler to play";
   document.getElementById("hint").textContent = hints[state.mode];
   updateEngine(false);
 });
@@ -963,14 +963,14 @@ document.getElementById("cfg-form").addEventListener("submit", async (e) => {
 // --- Interactive BOM Calculator ---
 const BOMS = {
   starter: [
-    [2, "BBC micro:bit (V2 recommended)", "Hat Transmitter + USB Receiver", 36],
-    [1, "2×AAA Battery Pack w/ JST-PH & Switch", "Inside-hat 3.0V power", 2],
+    [2, "BBC micro:bit (V2 recommended)", "Bowler transmitter + USB Receiver", 36],
+    [1, "2×AAA Battery Pack w/ JST-PH & Switch", "Bowler battery pack", 2],
     [2, "AAA Alkaline or NiMH Batteries", "~15–20 hr runtime", 2],
     [1, "Micro-USB Data Cable", "Flashing + USB-MIDI Bridge to DAW", 3],
   ],
   classic: [
-    [2, "BBC micro:bit (V1 or V2)", "Hat Transmitter + MIDI Receiver", 36],
-    [1, "2×AAA Battery Pack w/ JST-PH & Switch", "Inside-hat 3.0V power", 2],
+    [2, "BBC micro:bit (V1 or V2)", "Bowler transmitter + MIDI Receiver", 36],
+    [1, "2×AAA Battery Pack w/ JST-PH & Switch", "Bowler battery pack", 2],
     [1, "micro:bit Edge Breakout Board", "Clean access to P0, P1, P2, 3V, GND", 4],
     [1, "5-Pin DIN 180° Socket or 3.5mm TRS Jack", "Hardware MIDI OUT port", 2],
     [1, "33 Ω + 10 Ω 1/4W Resistors", "CA-033 3.3V MIDI current loop", 1],
@@ -978,7 +978,7 @@ const BOMS = {
     [1, "60cm 2-Core Silicone Wire + Felt", "Crown-to-chin flexible lead", 2],
   ],
   stage: [
-    [2, "BBC micro:bit (V1 or V2)", "Hat Transmitter + Stage Receiver", 36],
+    [2, "BBC micro:bit (V1 or V2)", "Bowler transmitter + Stage Receiver", 36],
     [1, "2×AAA Battery Pack + Edge Breakout", "Power + clean interconnections", 6],
     [
       1,

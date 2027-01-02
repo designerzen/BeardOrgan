@@ -4,7 +4,9 @@ This guide covers the complete electrical schematics, Bills of Materials (BOM), 
 
 ---
 
-## 1. Hat Unit (Transmitter — micro:bit #1)
+## 1. Bowler hat transmitter (micro:bit #1)
+
+[Check the crown layout](diagrams/hat-ergonomics-axes.svg) before cutting wire. The board sits level above the head and the battery pack rests at the rear sweatband.
 
 ![Hat Transmitter Schematic](diagrams/hat-schematic.svg)
 
@@ -113,7 +115,7 @@ Our schematic wires **TRS MIDI Type-A**, which is the official MIDI Association 
 | 1 | 2×AAA Battery Holder with JST-PH plug & switch | Hat power | $2 |
 | 2 | AAA Alkaline or NiMH rechargeable batteries | Hat power (~15–20 hr) | $2 |
 | 1 | Micro-USB data cable | Flash both boards + USB MIDI bridge | $3 |
-| 1 | Hat + Velcro strips / safety pins | Mounting | — |
+| 1 | Bowler hat, flat support and hook-and-loop strips | Mounting | — |
 
 ### Tier 2: Standard Hardware MIDI + Chin Switch Build (Add to Tier 1)
 | Qty | Part | Purpose | Approx. Cost |

@@ -1,17 +1,21 @@
-# Beard Organ — Wireless Musical Hat MIDI Instrument
+[![Beard Organ · A wireless MIDI bowler hat](web/beard-organ.svg)](https://designerzen.github.io/BeardOrgan/)
 
-Turn any hat into a wireless, motion-controlled MIDI musical instrument using **two BBC micro:bit boards** (compatible with both **V1 and V2**), complete with an **interactive WebAudio/WebMIDI Hat Simulator**, **in-browser Firmware Configurator**, **6 publication-grade SVG schematics**, and automated **GitHub Actions CI, Universal `.hex` artifacts, Releases, and GitHub Pages deployment**.
+# Beard Organ
 
-1. **Hat Unit (micro:bit #1)** — Mounted inside the hat. Reads head posture and inertia:
-   - **Craning neck Up / tucking chin Down (Pitch)** → changes **Octave** (`C2`–`C6`)
-   - **Tilting head Left / Right (Roll)** → selects **Note** within the active musical scale
-   - **Inertia & Nods (Acceleration / Jerk)** → controls **Velocity**, **Percussive Strikes**, **Headbang Drums**, and **Expression**
-   - **6 Pluggable Trigger Mechanisms** — Classic **chin-controlled switch ("chinterface")**, expressive **Velostat/FSR chin pressure pad** (Velocity + Aftertouch + CC#11), contactless **magnetic beard reed**, **temple jaw-clench piezo**, **hands-free inertia nod**, **auto-deadzone legato**, **micro:bit V2 breath/voice mic**, and **optical brim shadow**.
-2. **Receiver / MIDI Base Station (micro:bit #2)** — Sits next to your synth, organ, Eurorack, or DAW. Receives checksum-verified 2.4 GHz radio packets (`< 2 ms` latency) and outputs standard **31,250 baud MIDI** to a **5-Pin DIN** or **3.5mm TRS Type-A** MIDI port—or via **USB-Serial** to any DAW with zero soldering!
+**Play a bowler hat by moving your head.** Tilt left or right to choose a note. Look up or down to change octaves. Press the chin switch to play, or choose a hands-free mode.
 
-![System Architecture](docs/diagrams/system-architecture.svg)
+[Play the demo](https://designerzen.github.io/BeardOrgan/) · [Build a bowler](docs/BUILD_AND_SETUP.md) · [Download firmware](https://designerzen.github.io/BeardOrgan/#downloads) · [Teach a class](docs/schools/TEACHER_GUIDE.md)
 
----
+<a href="https://designerzen.com/">designerzen.com</a> &nbsp; · &nbsp; <a href="https://awesomething.co.uk/"><img src="web/awesomething-logo.svg" width="24" height="24" align="absmiddle" alt="" /> Awesomething</a>
+
+## How it works
+
+1. A micro:bit in the rounded crown reads the tilt of the bowler and sends MIDI messages by radio.
+2. A second micro:bit passes those messages to a computer over USB serial or to a synth over a MIDI cable.
+
+In the [browser demo](https://designerzen.github.io/BeardOrgan/), drag the bowler to play. Choose **Organ**, **Piano**, **Lead** or **Pad** to change the sound. You can try all eight modes without a micro:bit.
+
+![Bowler transmitter, radio link, receiver and MIDI outputs](docs/diagrams/system-architecture.svg)
 
 ## Key Features
 
@@ -34,14 +38,13 @@ Turn any hat into a wireless, motion-controlled MIDI musical instrument using **
 
 ---
 
-## Quick Start (3 Ways to Flash)
+## Set up the two boards
 
-1. **Drag-and-Drop Universal `.hex` (Zero Tools — GitHub Actions Artifact / Release)**
-   Download `beard-organ-hat-universal.hex` and `beard-organ-receiver-universal.hex` from **GitHub Releases** or the **GitHub Pages site**, then drag each `.hex` straight onto its `MICROBIT` USB drive!
-2. **Browser Editor (`python.microbit.org`)**
-   Drag [`dist/hat_standalone.py`](dist/hat_standalone.py) onto [python.microbit.org](https://python.microbit.org/) and flash micro:bit #1; drag [`dist/receiver_standalone.py`](dist/receiver_standalone.py) and flash micro:bit #2.
-3. **Interactive Web Configurator & Simulator (`web/`)**
-   Customize Hat ID, Mount Orientation, Mode, Trigger, Radio Group, and MIDI output in your browser—and play the live WebAudio/WebMIDI Hat Simulator before wiring a single resistor!
+1. Open [Downloads](https://designerzen.github.io/BeardOrgan/#downloads) and choose **Bowler hat**. For the second board, choose **Receiver for computers** or **Receiver for MIDI synths**.
+2. Connect each micro:bit by USB and copy its own Universal HEX file to its `MICROBIT` drive.
+3. Follow the [mounting and calibration guide](docs/BUILD_AND_SETUP.md). For browser audio, plug in the USB receiver and choose **Connect device → Connect USB micro:bit** in the demo.
+
+For a custom setup, open **Customise MicroPython source** under Downloads or use the [Python editor](https://python.microbit.org/) with the [hat](dist/hat_standalone.py) and [receiver](dist/receiver_standalone.py) scripts.
 
 ---
 
@@ -56,7 +59,7 @@ Turn any hat into a wireless, motion-controlled MIDI musical instrument using **
 | [Classroom Kit Checklist](docs/schools/CLASSROOM_KIT_CHECKLIST.md) | 24-student pod kit sizing, pre-flashing workflow, 30-second classroom troubleshooting |
 | [Hardware & Schematics Guide](docs/HARDWARE.md) | Full BOMs, pinout tables, CA-033 3.3V & 74HC14 buffered MIDI Out, DIN-5/TRS-A, MIDI IN, enclosure |
 | [Trigger Mechanisms & Control Modes](docs/MECHANISMS_AND_MODES.md) | All 6 trigger mechanisms, mechanical builds, all 8 control modes, scales, button cheat-sheet |
-| [Build, Calibration & Setup Guide](docs/BUILD_AND_SETUP.md) | Mounting in top hats/caps/beanies, flashing, calibration, USB-MIDI DAW bridge |
+| [Build, Calibration & Setup Guide](docs/BUILD_AND_SETUP.md) | Bowler crown mounting, alternative headwear, calibration and USB setup |
 | [Ensemble & Live Performance Guide](docs/ENSEMBLE_AND_PERFORMANCE.md) | 4-hat band patch sheet, Ableton/VCV/Eurorack recipes, stage RF planning, printable pocket card |
 | [Troubleshooting & Test Points](docs/TROUBLESHOOTING.md) | Fault isolation tree, multimeter voltage test points, radio/trigger/USB diagnostics |
 | [Radio & MIDI Protocol Spec](docs/PROTOCOL.md) | Binary framing, XOR checksum, deduplication, watchdog failsafe, USB-Serial framing |
@@ -70,10 +73,10 @@ Turn any hat into a wireless, motion-controlled MIDI musical instrument using **
 | Workflow | Trigger | What It Produces |
 |---|---|---|
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | Every push & PR | Runs Python 3.11 & 3.12 test matrix, bundles all presets, validates SVGs/JSON/JS/Python syntax, checks SHA-256 manifest |
-| [`.github/workflows/artifacts.yml`](.github/workflows/artifacts.yml) | Push to `main`, `v*` tags, manual | Compiles **Universal `.hex` (V1+V2)** & **V2 `.hex`** binaries via `@microbit/microbit-fs`, exports 2× High-DPI PNG schematics, builds `beard-organ-complete.zip` + `SHA256SUMS.txt`, uploads 4 Actions artifacts, and publishes **GitHub Releases** on `v*` tags |
-| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Push to `main`, releases, manual | Builds firmware + stages `web/` + diagrams + live artifact downloads into `_site/` and deploys directly to **GitHub Pages** |
+| [`.github/workflows/artifacts.yml`](.github/workflows/artifacts.yml) | Push to `master` or `main`, `v*` tags, manual | Compiles **Universal `.hex` (V1+V2)** & **V2 `.hex`** binaries via `@microbit/microbit-fs`, exports 2× High-DPI PNG schematics, builds `beard-organ-complete.zip` + `SHA256SUMS.txt`, uploads 4 Actions artifacts, and publishes **GitHub Releases** on `v*` tags |
+| [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | Push to `master` or `main`, releases, manual | Builds firmware + stages `web/` + diagrams + live artifact downloads into `_site/` and deploys directly to **GitHub Pages** |
 
-> **Enabling GitHub Pages:** In your repository's **Settings → Pages**, set **Source** to **GitHub Actions**. Pushing to `main` will automatically deploy the interactive simulator, schematics explorer, and `.hex` download hub!
+> **Enabling GitHub Pages:** In your repository's **Settings → Pages**, set **Source** to **GitHub Actions**. Pushing to `master` or `main` will automatically deploy the interactive simulator, schematics explorer, and `.hex` download hub!
 
 ---
 
@@ -94,7 +97,7 @@ beard-organ/
 ├── integrations/
 │   └── harmoneasy/                # Configured HarmonEasy USB-MIDI profile (beard-organ-harmoneasy.json)
 ├── manufacturing/                 # Factory-ready KiCad 8 PCBs, JLCPCB Gerbers/BOM/CPL, STLs, SCAD, QC SOP
-├── web/                           # Interactive WebAudio/WebMIDI/WebSerial Hat Simulator & Configurator
+├── web/                           # Bowler demo, firmware configurator and SVG artwork
 ├── tools/                         # Bundler, Universal .hex compiler, artifact packager, USB-MIDI bridge
 ├── tests/                         # End-to-end test suite (firmware, manufacturing & repo hygiene)
 └── legacy/                        # Archived early MicroPython & MakeCode prototypes
@@ -105,6 +108,7 @@ beard-organ/
 ## Local Build & Verification Commands
 
 ```bash
+python tools/brand_diagrams.py --check    # Check the banner and diagram headers
 python tools/bundle.py --all              # Build standalone, V1-compact & all preset .py files
 python -m unittest discover -s tests -v   # Run full end-to-end test suite
 npm install && npm run build:hex          # Compile real micro:bit Universal (.hex V1+V2) binaries

@@ -12,10 +12,12 @@ All hats in an ensemble share the same radio channel (`RADIO_CHANNEL = 7`) and g
 
 | Hat | `HAT_ID` | MIDI Channel | Preset File | Suggested Synth / DAW Patch | Mode & Trigger |
 |---|---|---|---|---|---|
-| **Lead Top Hat** | `0` | Ch 1 (`0`) | `classic_beard_organ.json` | Church Organ / Saw Lead | `GAT` + Chin Switch (`SW`) |
-| **Drone / Bass Fedora** | `1` | Ch 2 (`1`) | `fsr_expressive_drone.json` | Analog Moog Bass / Organ Pedal | `DRN` + Velostat FSR (`FSR`) |
-| **Chord Pad Beanie** | `2` | Ch 3 (`2`) | `hands_free_beanie.json` | Warm Juno Pad / Rhodes | `CHD` or `LEG` + `AUT` |
-| **Headbang Drummer Cap** | `3` | Ch 10 (`9`) | `headbang_drumkit.json` | 808 / Acoustic Drum Kit | `DRM` + Inertia (`INR`) |
+| **Lead bowler** | `0` | Ch 1 (`0`) | `classic_beard_organ.json` | Church Organ / Saw Lead | `GAT` + Chin Switch (`SW`) |
+| **Drone / bass** | `1` | Ch 2 (`1`) | `fsr_expressive_drone.json` | Analog Moog Bass / Organ Pedal | `DRN` + Velostat FSR (`FSR`) |
+| **Chord pad** | `2` | Ch 3 (`2`) | `hands_free_beanie.json` | Warm Juno Pad / Rhodes | `CHD` or `LEG` + `AUT` |
+| **Drums** | `3` | Ch 10 (`9`) | `headbang_drumkit.json` | 808 / Acoustic Drum Kit | `DRM` + Inertia (`INR`) |
+
+For a level board in the bowler crown, set `MOUNT_ORIENTATION = "crown_up"` when adapting the upright `hands_free_beanie` preset.
 
 ### Configuring the Receiver for Multi-Hat Routing
 In `firmware/receiver/main.py`:

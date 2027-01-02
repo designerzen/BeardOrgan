@@ -1,4 +1,4 @@
-# Beard Organ — Student Lab Worksheet
+# <img src="../../web/hat.svg" width="42" height="42" alt="" /> Beard Organ — Student Lab Worksheet
 
 **Name:** _________________________ &nbsp;&nbsp; **Team / Pod:** _________ &nbsp;&nbsp; **Radio Group:** _______ &nbsp;&nbsp; **Hat ID:** _____
 
@@ -8,7 +8,7 @@
 
 Inside your BBC micro:bit is a tiny chip called an **accelerometer**. Even when you stand completely still, **Earth's gravity** pulls down on it (`1g ≈ 1024 milli-g`). When you tilt your head, gravity shifts across the **X**, **Y**, and **Z** axes!
 
-Put on your calibrated Beard Organ hat and fill in what happens to the **5×5 LED dot** and the **musical sound**:
+Put on your calibrated bowler hat or classroom headband and fill in what happens to the **5×5 LED dot** and the **musical sound**:
 
 | Head Movement | Which Axis? (Pitch / Roll / Inertia) | LED Dot Moves... | Musical Effect |
 |---|---|---|---|

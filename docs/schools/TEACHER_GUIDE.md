@@ -1,4 +1,6 @@
-# Teacher & Educator Guide — Beard Organ in the Classroom
+# <img src="../../web/hat.svg" width="42" height="42" alt="" /> Teacher & Educator Guide — Beard Organ in the Classroom
+
+Start with the [bowler demo](https://designerzen.github.io/BeardOrgan/). Ask students to drag the bowler sideways, then upwards. Which movement changes the octave?
 
 **Target Ages:** 9–18 (UK KS2–KS4 / US Grades 4–12 / After-School Maker & Music Tech Clubs)
 **Subjects:** Computing, Music Technology, Physics (Gravity & Inertia), Design & Technology / Electronics
@@ -52,9 +54,9 @@ Assign each student pair their desk number as `RADIO_GROUP` (`101` through `115`
 1. **Hook & Demo (5 min):** Put on a pre-built Beard Organ hat connected to the classroom speakers via **HarmonEasy** (or the Beard Organ Web App). Play a melody in `PMA` (Major Pentatonic—no wrong notes!) and then switch to `DRM` (Headbang Drumkit) to get instant laughter and curiosity.
 2. **Mini-Lesson: MIDI = Sheet Music, Not Audio (10 min):** Display [`docs/diagrams/midi-explained.svg`](../diagrams/midi-explained.svg) on the projector. Explain the 3 bytes of Note On (`0x90`, `60`, `110`) and why adding `+12` jumps one octave.
 3. **Hands-On Build & Flash (15 min):**
-   - Students mount micro:bit #1 + 2×AAA battery pack into a paper crown, baseball cap, or cardboard headband using masking tape/Velcro (`crown_up` or `front_vertical`).
-   - Flash `beard-organ-hat-hands-free-beanie-universal.hex` (hands-free `LEG` mode—no wires needed!) onto micro:bit #1, and `beard-organ-receiver-harmoneasy-usb-universal.hex` (or `receiver-usb-bridge`) onto micro:bit #2.
-   - Plug Receiver micro:bit #2 into the computer USB port and connect to **HarmonEasy** (see [`docs/INTEGRATIONS.md`](../INTEGRATIONS.md)) or click **Connect USB micro:bit (WebSerial)** in the Beard Organ web app.
+   - Show the [bowler cutaway](../diagrams/hat-ergonomics-axes.svg). For the classroom headband version, mount the micro:bit upright at the forehead with LEDs facing out. Secure the battery at the back.
+   - Flash `beard-organ-hands-free-beanie-universal.hex` (hands-free `LEG` mode—no wires needed!) onto micro:bit #1, and `beard-organ-receiver-harmoneasy-usb-universal.hex` (or `receiver-usb-bridge`) onto micro:bit #2.
+   - Plug Receiver micro:bit #2 into the computer USB port and connect to **HarmonEasy** (see [`docs/INTEGRATIONS.md`](../INTEGRATIONS.md)) or click **Connect device → Connect USB micro:bit** in the Beard Organ web app.
 4. **Calibrate & Explore (15 min):**
    - Students press **A + B** while looking straight ahead to calibrate `(0°, 0°)`.
    - Challenge 1: Play a slow 5-note melody in Pentatonic (`PMA`) by tilting left/right.

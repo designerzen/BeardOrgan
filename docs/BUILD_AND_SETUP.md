@@ -1,6 +1,6 @@
 # Build, Flashing & Setup Instructions — Beard Organ
 
-Follow these steps to assemble your Beard Organ hat, flash both micro:bits, verify MIDI output, and calibrate your playing posture.
+The Beard Organ is a bowler hat with a micro:bit inside its rounded crown. A second micro:bit receives its radio messages. [Try the demo](https://designerzen.github.io/BeardOrgan/) to hear how your movements map to notes.
 
 ---
 
@@ -78,13 +78,22 @@ uflash dist/receiver_standalone.py
 
 ---
 
-## Step 4: Mount Electronics Inside Your Hat
+## Step 4. Fit the bowler hat
 
-Different hat styles work best with slightly different placements. Choose the `MOUNT_ORIENTATION` in `firmware/hat/main.py` that matches how you mount micro:bit #1:
+![Side cutaway of the bowler with the battery at the back and the board facing forwards, plus front view and drum controls](diagrams/hat-ergonomics-axes.svg)
 
-| Hat Style | Recommended Mounting | `MOUNT_ORIENTATION` | Chin / Trigger Routing |
+1. Mark the **front** of the sweatband with a small piece of tape. The bowler has a brim all the way round, so use this mark to align the electronics each time.
+2. Fit a flat support inside the curved crown. Secure the board level on it with hook-and-loop strips. For the default `crown_up` setting, the LEDs face the top of the hat and the gold edge points towards your forehead.
+3. Secure the two-AAA pack at the rear sweatband. Check that neither the board nor the battery presses on your head or shifts when you tilt.
+4. For the chin switch or pressure pad, run the leads along the sweatband to the sensor. For hands-free legato, leave P0 disconnected and choose `LEG` with button A.
+5. Put the bowler on before calibrating. If you remove the board, line it up with the front mark again before repeating calibration.
+
+### Adapting the mount to other headwear
+
+Choose `MOUNT_ORIENTATION` to match the board position. The preset named `hands_free_beanie` expects an upright board, unlike the standard bowler build.
+
+| Hat style | Board position | `MOUNT_ORIENTATION` | Trigger options |
 |---|---|---|---|
-| **Top Hat / Bowler / Fedora** | Flat inside top crown using adhesive Velcro (LEDs facing up, gold edge connector pointing forward toward brim). Tuck 2×AAA pack into rear sweatband for counterweight! | `"crown_up"` *(default)* | Route flexible silicone wires down left/right sweatband to a chin strap (`SW` or `FSR`), OR go hands-free (`NOD`/`LEG`/`MIC`). |
 | **Baseball Cap** | Flat against inside top crown (`"crown_up"`) **OR** upright behind the front foam panel (`"front_vertical"`, LEDs facing forward). | `"crown_up"` or `"front_vertical"` | Great for **Brim Shadow (`OPT`)**, **Inertia (`NOD`)**, or **Piezo Temple Flex** tucked into the sweatband! |
 | **Beanie / Knit Hat** | Sew a small felt pocket on the forehead band (`"front_vertical"`, LEDs outward—looks awesome glowing through loose knit!) and clip battery pack at the back rim. | `"front_vertical"` | Temple piezo or hands-free `LEG` / `NOD` / `MIC`. |
 | **Helmet / Costume Hat** | Rigid foam recess at crown or forehead. | `"crown_up"` or `"front_vertical"` | Chin strap buckle switch (`SW`) or Velostat chin-cup pad (`FSR`). |

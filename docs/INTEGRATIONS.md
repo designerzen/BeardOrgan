@@ -49,7 +49,7 @@ Because the BBC micro:bit exposes USB Serial (COM / `/dev/ttyACM*`) rather than 
 - **Option 2 (GUI Bridge — Hairless MIDI↔Serial):**
   Flash `beard-organ-receiver-harmoneasy-usb-universal.hex` (`OUTPUT_MODE = "usb_raw"`), open Hairless MIDI, set **Baud rate = `115200`**, pick your micro:bit COM/tty port as **Serial port**, and route **MIDI Out** to `Beard Organ` (loopMIDI / IAC Driver).
 - **Option 3 (Zero Installs — Chrome/Edge WebSerial + WebMIDI):**
-  Open the **Beard Organ Web App** (`web/index.html` or GitHub Pages), click **Connect USB micro:bit (WebSerial)**, and select `Beard Organ` / your virtual MIDI port in the **WebMIDI Out** dropdown!
+  Open [Beard Organ](https://designerzen.github.io/BeardOrgan/) and choose **Connect device → Connect USB micro:bit**. Choose **Find MIDI outputs** and select your virtual MIDI port.
 
 #### Step 3 — Configure & Jam in HarmonEasy
 1. Launch **HarmonEasy** (web or local dev build) and select **`Beard Organ`** as the **MIDI Input Device**.
@@ -69,8 +69,8 @@ Because the BBC micro:bit exposes USB Serial (COM / `/dev/ttyACM*`) rather than 
 For schools where students cannot install Python or desktop software:
 1. Flash Receiver micro:bit #2 with `beard-organ-receiver-usb-bridge-universal.hex` (`OUTPUT_MODE = "usb"`).
 2. Plug it into a **Chromebook** (or Windows/Mac running Chrome or Edge).
-3. Open the **Beard Organ GitHub Pages Web App** and click **Connect USB micro:bit (WebSerial)**:
-   - Plays live polyphonic WebAudio Organ / Saw / Electric Piano / Drums immediately!
+3. Open [Beard Organ](https://designerzen.github.io/BeardOrgan/) and choose **Connect device → Connect USB micro:bit**.
+   - Choose **Organ**, **Piano**, **Lead** or **Pad**. Tilt the bowler and trigger a note.
    - Optionally mirrors incoming live hat notes out through **WebMIDI** to other open browser music studios like **BandLab for Education**, **WebSynths**, or **HarmonEasy**!
 
 ---

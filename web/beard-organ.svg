@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="230" viewBox="0 0 1100 230">
+  <title>Beard Organ · A musical bowler hat</title>
+  <defs>
+    <linearGradient id="fade"><stop stop-color="#252143" offset=".48"/><stop stop-color="#252143" stop-opacity="0" offset=".71"/></linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffeb9e"/><stop stop-color="#ff9961" offset="1"/></linearGradient>
+  </defs>
+  <g transform="translate(510 -24) scale(0.737500000)" fill-rule="evenodd" stroke-linejoin="round"><defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#252143"/>
+      <stop offset=".38" stop-color="#655895"/>
+      <stop offset=".66" stop-color="#cf839c"/>
+      <stop offset=".82" stop-color="#ffad73"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2="0" y2="1">
+      <stop stop-color="#534572"/>
+      <stop offset="1" stop-color="#2c284e"/>
+    </linearGradient>
+    <path id="star" fill="#ffeabc" d="M0-7Q0 0 5 0Q0 0 0 7Q0 0-5 0Q0 0 0-7"/>
+    <path id="pine" d="M0 0l7-13h-4l6-12h-4l6-15 6 15h-4l6 12h-4l7 13zM9-4h4v20H9z"/>
+    <g id="forest">
+      <use href="#pine" transform="translate(0 0) scale(.7)"/>
+      <use href="#pine" transform="translate(10 1)"/>
+      <use href="#pine" transform="translate(28 1) scale(.52)"/>
+      <use href="#pine" transform="translate(34 2) scale(.81)"/>
+      <use href="#pine" transform="translate(46 4) scale(.45)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v400H0z"/>
+  <g fill="#fff1cf">
+    <use href="#star" x="105" y="94"/><use href="#star" x="268" y="66"/>
+    <use href="#star" x="541" y="116"/><use href="#star" x="698" y="63"/>
+    <use href="#star" x="206" y="169"/><use href="#star" x="620" y="177"/>
+    <circle cx="65" cy="48" r="1.5"/><circle cx="170" cy="69" r="1.4"/>
+    <circle cx="310" cy="109" r="1.8"/><circle cx="451" cy="36" r="1"/>
+    <circle cx="89" cy="155" r="1"/><circle cx="235" cy="122" r="1"/>
+    <circle cx="583" cy="60" r="1.4"/><circle cx="755" cy="135" r="1.6"/>
+    <circle cx="333" cy="42" r="1"/><circle cx="643" cy="98" r="1"/>
+    <circle cx="150" cy="134" r="1.3"/><circle cx="672" cy="152" r="1"/>
+  </g>
+  <g fill="#ffc7a8" opacity=".44">
+    <path d="M0 202h156l-24-5-36-1-21-8H51l-10-4H0zM166 210h90l-36-5h-28z"/>
+    <path d="M800 180H655l30-7h20l30-8h65zM510 226h114l-28-6h-40z"/>
+  </g>
+  <path fill="#956080" d="M0 245L114 211 193 260 221 252 280 279 323 268 390 304 480 274 507 280 636 219 656 224 728 203 800 225V400H0Z"/>
+  <path fill="url(#ridge)" d="M0 193L75 234 106 239 153 270 171 266 218 290 240 288 306 307 421 330 502 301 578 292 661 252 682 254 770 206 800 200V400H0Z"/>
+  <path fill="#302a52" d="M0 244L104 271 193 312 244 324 361 342 483 351 583 319 612 317 695 270 800 248V400H0Z"/>
+  <g fill="#1c1b35">
+    <use href="#forest" transform="translate(-14 290) scale(1.7)"/>
+    <use href="#forest" transform="translate(62 301) scale(1.12)"/>
+    <use href="#forest" transform="translate(112 324) scale(1.25)"/>
+    <use href="#forest" transform="translate(169 337) scale(.73)"/>
+    <use href="#forest" transform="translate(202 344) scale(.56)"/>
+    <use href="#forest" transform="translate(810 275) scale(-1.6 1.6)"/>
+    <use href="#forest" transform="translate(748 298) scale(-1.4 1.4)"/>
+    <use href="#forest" transform="translate(677 317) scale(-1.05 1.05)"/>
+    <use href="#forest" transform="translate(628 333) scale(-.85 .85)"/>
+    <use href="#forest" transform="translate(592 342) scale(-.67 .67)"/>
+    <path d="M0 262Q68 277 133 305T336 353Q454 360 530 342T698 287L800 243V400H0Z"/>
+  </g></g>
+  <rect width="1100" height="230" fill="url(#fade)"/>
+  <circle cx="805" cy="108" r="81" fill="url(#sun)"/>
+  <g transform="translate(729 32) scale(0.148437500)" fill-rule="evenodd" stroke-linejoin="round"><path d="M888.662 657.215l-.002.753C888.002 786.102 719.479 890.005 512 890.005c-207.885 0-376.662-104.31-376.662-232.79v-62.329h62.33v62.329h62.329V385.998c0-139.084 112.919-252.003 252.003-252.003s252.003 112.919 252.003 252.003v271.217h124.659zm0 0h-62.33v-62.329h62.33v62.329zM657.215 385.998c0 80.147-65.069 145.215-145.215 145.215s-145.215-65.068-145.215-145.215c0-80.146 65.069-145.215 145.215-145.215s145.215 65.069 145.215 145.215z"/>
+  <circle cx="463.438" cy="525.39" r="252.003" stroke="#ffe3e3" stroke-width="3.73" transform="rotate(90 195.5 457.301) scale(.26799)"/></g>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#fff9eb">
+    <text x="54" y="115" font-size="80" font-weight="700" letter-spacing="-4">Beard Organ<tspan fill="#ff895c">.</tspan></text>
+    <text x="58" y="165" font-size="28">A wireless MIDI bowler hat</text>
+  </g>
+</svg>

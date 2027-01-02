@@ -68,6 +68,7 @@ jobs:
               compile(pathlib.Path(py).read_text(encoding="utf-8"), py, "exec")
               print("Bundle Syntax OK:", py)
           EOF
+          python tools/brand_diagrams.py --check
           node --check web/app.js
           node --check tools/build_hex.mjs
 

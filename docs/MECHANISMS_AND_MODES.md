@@ -1,6 +1,6 @@
 # Trigger Mechanisms & Control Modes — Beard Organ
 
-The original Beard Organ used a **chin-controlled resistive switch ("chinterface")** to gate notes while head motion selected pitch and octave. This version preserves and refines that classic mechanism while adding **5 alternate trigger mechanisms** and **7 musical control modes** so you can play with any hat style—chin strap or completely hands-free!
+The original bowler used a chin switch, nicknamed the **chinterface**. Tilt the bowler to pick a note and press the switch to play it. You can also choose a hands-free trigger. The firmware has six trigger settings and eight play modes.
 
 ![Hat Ergonomics and Motion Axes](diagrams/hat-ergonomics-axes.svg)
 
